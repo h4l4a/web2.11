@@ -1,3 +1,73 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+footer {
+    background-color: #bfbfbf;
+    text-align: center;
+    padding: 10px;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+}
+.footerContainer{
+    width: 100%;
+    padding: 70px 30px 20px;
+}
+.socialIcons{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+.socialIcons a{
+    text-decoration: none;
+    padding: 10px;
+    margin: 10px;
+   background-color: #9a9191;
+    border-radius: 50%;
+    color: #000000;
+    font-size: 30px;
+}
+.socialIcons a i{
+    font-size: 2em;
+    color: #000000;
+    opacity: 0.9;
+
+}
+.socialIcons a:hover{
+    background-color: #ebebeb;
+   transition: 0.5s;
+}
+.socialIcons a:hover i{
+    color: #000000;
+    transition: 0.5s;
+}
+.footerNav{
+    margin-top: 30px 0;
+}
+.footerNav ul{
+    
+    display: flex;
+    justify-content: center; 
+}
+.footerNav ul li a{
+   color: #000000;
+   margin: 0 10px;
+   text-decoration: none;
+   font-size: 1.3em;
+   opacity: 0.7;
+   transition: 0.5s;
+}
+.footerNav ul li a:hover{
+    opacity: 1;
+}
+.footerBottum{
+    background-color: #beb9b9;
+    padding: 10px;
+}
 body {
     background-color: #ffffff;
     margin: 0;
@@ -30,3 +100,4 @@ h1 {
 .navbar li{
     float: left;
 }
+
