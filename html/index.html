@@ -24,9 +24,61 @@
       </ul>
     </nav>
     <main>
-        <h1> this is the home page</h1>
-        <h1> this is the home page</h1>
-        <p>p ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+      <section class="hero" id="home">
+        <!-- Decorative background -->
+        <div class="hero-pattern"></div>
+
+        <!-- Animation video -->
+        <div class="hero-animation">
+          <video
+            id="heroVideo"
+            class="hero-video"
+            autoplay
+            muted
+            playsinline
+            preload="auto"
+            poster="images/books-poster.png"
+            data-reveal-at="4.5"
+          >
+            <source src="videos/books-animation.webm" type="video/webm" />
+
+            <source src="videos/books-animation.mp4" type="video/mp4" />
+
+            Your browser does not support video.
+          </video>
+        </div>
+
+        <!-- Text content -->
+        <div class="hero-content" id="heroContent">
+          <h1 class="hero-title">
+            Find Your
+            <span>Next Book</span>
+          </h1>
+
+          <p class="hero-description">
+            Discover a world where every page brings a new adventure.
+            <br />
+            At UniBooks, we bring stories and knowledge together.
+          </p>
+
+          <a href="#search" class="hero-button">
+            <span>Explore Now</span>
+            <span class="button-arrow">→</span>
+          </a>
+        </div>
+
+        <!-- Optional scroll indicator -->
+        <div class="scroll-indicator">
+          <span>SCROLL TO EXPLORE</span>
+          <div class="scroll-line"></div>
+        </div>
+      </section>
+
+      <!-- Search section: will be developed later -->
+      <section class="search-section" id="search">
+        <h2>Find Your Next Read</h2>
+        <p>Explore our collection and discover your next favorite book.</p>
+      </section>
     </main>
     <footer></footer>
   </body>
