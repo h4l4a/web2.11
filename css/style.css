@@ -119,7 +119,7 @@ h1 {
   --nav-h: 84px; 
   --pad-x: clamp(1.25rem, 8.8vw, 9rem);
 
-  --font-display: "Higuen Elegant Serif", "Cormorant Garamond", Georgia, serif;
+  --font-display: "Fraunces", "Cormorant Garamond", Georgia, serif;
   --font-body: "DM Sans", system-ui, sans-serif;
   --font-btn: "Cormorant Garamond", Georgia, serif;
 
@@ -173,6 +173,7 @@ object-fit: contain;
   justify-content: center;
   align-items: flex-start;
   visibility: hidden;
+  transform: translateY(-10 vh);
 }
 .hero.is-revealed .hero_content { 
   visibility: visible; 
@@ -208,23 +209,17 @@ object-fit: contain;
 .is-revealed .hero_title .line:nth-child(2) > span { animation-delay: .12s; }
 
 .hero_lead {
-  margin: clamp(1.2rem, 3vh, 2rem) 0 0;
-  font-size: clamp(.85rem, 1.05vw, 1rem);
-  line-height: 1.55;
-  max-width: 44ch;
-}
-.hero_lead span {
-  display: block;
   opacity: 0;
   filter: blur(10px);
   transform: translateY(14px) scale(.97);
   transform-origin: left center;
 }
-.is-revealed .hero_lead span {
-  animation: emerge .9s var(--ease-out) forwards;
+.hero_lead span {
+  display: block;
 }
-.is-revealed .hero_lead span:nth-child(1) { animation-delay: .45s; }
-.is-revealed .hero_lead span:nth-child(2) { animation-delay: .6s; }
+.is-revealed .hero_lead {
+  animation: emerge .9s var(--ease-out) .45s forwards;
+}
 
 .hero_cta {
   position: relative;
@@ -286,9 +281,38 @@ object-fit: contain;
 }
 
 @media (max-width: 800px) {
-  .hero_video { object-position: 72% bottom; }
-  .hero_content { justify-content: flex-start; padding-top: calc(var(--nav-h)); }
-  .hero_title { font-size: clamp(2.6rem, 12vw, 4rem); }
+    .hero {
+    height: auto;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero_video {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 42svh;
+    object-fit: contain;
+    object-position: center;
+    flex-shrink: 0;
+  }
+
+  .hero_content {
+    height: auto;
+    flex: 1;
+    padding: 2rem var(--pad-x);
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+
+  .hero_title {
+    font-size: clamp(2.6rem, 12vw, 4rem);
+  }
+
+  .hero_lead span {
+    display: inline;
+  }
 }
 
 
