@@ -112,11 +112,11 @@ h1 {
 }
 
 :root {
-  --bg: #ffffff;            /* لازم يطابق خلفية الفيديو */
+  --bg: #ffffff;          
   --ink: #000000;
   --green: #9fc16f;
   --green-deep: #8aae5a;
-  --nav-h: 84px;            /* ارتفاع النافبار */
+  --nav-h: 84px; 
   --pad-x: clamp(1.25rem, 8.8vw, 9rem);
 
   --font-display: "Higuen Elegant Serif", "Cormorant Garamond", Georgia, serif;
@@ -128,7 +128,9 @@ h1 {
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; }
+html, body { 
+  margin: 0; 
+  overflow-x: hidden;}
 body {
   background: var(--bg);
   color: var(--ink);
@@ -136,7 +138,8 @@ body {
 }
 
 .site-nav {
-  position: fixed; inset: 0 0 auto 0;
+  position: fixed; 
+  inset: 0 0 auto 0;
   height: var(--nav-h);
   z-index: 10;
 }
@@ -151,9 +154,11 @@ body {
 }
 
 .hero_video {
-  position: absolute; inset: 0;
-  width: 100%; height: 100%;
-  object-fit: cover;
+  position: absolute; 
+  inset: 0;
+  width: 100%;
+   height: 100%;
+object-fit: contain;
   object-position: center;
   z-index: 0;
 }
@@ -169,7 +174,9 @@ body {
   align-items: flex-start;
   visibility: hidden;
 }
-.hero.is-revealed .hero_content { visibility: visible; }
+.hero.is-revealed .hero_content { 
+  visibility: visible; 
+}
 
 .hero_title {
   margin: 0 0 0 -.07em;
@@ -258,7 +265,7 @@ body {
 .hero_cta:active { transform: translateY(0) scale(.98) !important; }
 .hero_cta:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 
-/* الحركات */
+
 @keyframes rise {
   to { transform: translateY(0) rotate(0); filter: blur(0); opacity: 1; }
 }
@@ -274,14 +281,13 @@ body {
   100% { opacity: 0;  transform: scale(1.35, 1.7); }
 }
 
-/* موبايل */
 @media (max-width: 800px) {
   .hero__video { object-position: 72% bottom; }
   .hero__content { justify-content: flex-start; padding-top: calc(var(--nav-h) + 8vh); }
   .hero__title { font-size: clamp(2.6rem, 12vw, 4rem); }
 }
 
-/* تقليل الحركة */
+
 @media (prefers-reduced-motion: reduce) {
   .hero__content { visibility: visible; }
   .hero__title .line > span,
