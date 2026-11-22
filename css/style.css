@@ -173,7 +173,7 @@ object-fit: contain;
   justify-content: center;
   align-items: flex-start;
   visibility: hidden;
-  transform: translateY(-10 vh);
+  transform: translateY(-10vh);
 }
 .hero.is-revealed .hero_content { 
   visibility: visible; 
