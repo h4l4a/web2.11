@@ -101,16 +101,6 @@ h1 {
     float: left;
 }
 
-
-
-@font-face {
-  font-family: "Higuen Elegant Serif";
-  src: url("fonts/HiguenElegantSerif.woff2") format("woff2"),
-       url("fonts/HiguenElegantSerif.otf") format("opentype");
-  font-weight: 400;
-  font-display: swap;
-}
-
 :root {
   --bg: #ffffff;          
   --ink: #000000;
@@ -118,7 +108,7 @@ h1 {
   --green-deep: #8aae5a;
   --nav-h: 84px; 
   --pad-x: clamp(1.25rem, 8.8vw, 9rem);
-
+--pattern-size: 1000px; 
   --font-display: "Fraunces", "Cormorant Garamond", Georgia, serif;
   --font-body: "DM Sans", system-ui, sans-serif;
   --font-btn: "Cormorant Garamond", Georgia, serif;
@@ -132,9 +122,36 @@ html, body {
   margin: 0; 
   overflow-x: hidden;}
 body {
-  background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+}
+
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/image/pattern.png") repeat center top;
+  background-size: var(--pattern-size) auto;
+  opacity: 0;
+  transition: opacity 1.4s ease .3s;
+
+  -webkit-mask-image: radial-gradient(ellipse 30vw 42vh at 72vw 50vh, transparent 45%, #000 100%);
+  mask-image: radial-gradient(ellipse 30vw 42vh at 72vw 50vh, transparent 45%, #000 100%);
+}
+main.pattern-on::before { opacity: 1; }
+
+@media (max-width: 800px) {
+  main::before {
+    -webkit-mask-image: radial-gradient(ellipse 45vw 22svh at 50vw 21svh, transparent 45%, #000 100%);
+    mask-image: radial-gradient(ellipse 45vw 22svh at 50vw 21svh, transparent 45%, #000 100%);
+  }
 }
 
 .site-nav {
@@ -150,8 +167,32 @@ body {
   height: 100svh;
   min-height: 560px;
   overflow: hidden;
-  background: var(--bg);
 }
+
+.hero_copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.soft-white {
+  position: relative;
+  isolation: isolate;
+}
+.soft-white::before {
+  content: "";
+  position: absolute;
+  inset: -2rem -2.5rem;    
+  z-index: -1;
+  background: #fff;
+  border-radius: 2rem;
+  filter: blur(14px);    
+  pointer-events: none;
+}
+
+.hero_copy::before { opacity: 0; }
+.is-revealed .hero_copy::before { animation: halo 1s ease .1s forwards; }
+@keyframes halo { to { opacity: 1; } }
 
 .hero_video {
   position: absolute; 
@@ -317,6 +358,8 @@ object-fit: contain;
 
 
 @media (prefers-reduced-motion: reduce) {
+  main::before { opacity: 1; transition: none; }
+  .hero_copy::before { animation: none !important; opacity: 1; }
   .hero_content { visibility: visible; }
   .hero_title .line > span,
   .hero_lead span,

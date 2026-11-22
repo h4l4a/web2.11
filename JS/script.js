@@ -9,6 +9,7 @@
     if (revealed) return;
     revealed = true;
     hero.classList.add('is-revealed');
+    document.querySelector('main').classList.add('pattern-on'); 
   };
 
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
