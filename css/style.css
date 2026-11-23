@@ -33,28 +33,6 @@ h1 {
 }
 
 
-/* =========================================================
-   Navbar
-   ========================================================= */
-.navbar ul {
-  display: flex;
-  list-style: none;
-  padding: 10px;
-  background-color: var(--white);
-}
-
-.navbar a {
-  display: block;
-  padding: 15px;
-  color: var(--black);
-  text-align: center;
-  text-decoration: none;
-}
-
-.navbar a:hover {
-  background-color: var(--nav-hover);
-}
-
 
 /* =========================================================
    Footer
@@ -64,7 +42,9 @@ footer {
   left: 0;
   bottom: 0;
   width: 100%;
-  background-color: var(--cream);
+  background-color: rgba(241, 240, 240, 0.478);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
   text-align: center;
 }
 
@@ -77,7 +57,7 @@ footer {
 .mainfooter {
   display: flex;
   justify-content: space-between;
-  align-items: center;          /* brand column now sits level with the middle */
+  align-items: center;         
 }
 
 .mainfooter ul {
@@ -154,7 +134,7 @@ footer {
   padding: 8px 20px;
   border: none;
   border-radius: 4px;
-  background-color: var(--olive);
+  background-color: #9fc16f;
   color: var(--white);
   cursor: pointer;
 }
@@ -178,13 +158,9 @@ footer {
   opacity: 0.9;
 }
 
-.socialIcons a:hover {
-  background-color: var(--olive);
-  transition: 0.5s;
-}
 
 .socialIcons a:hover i {
-  color: var(--white);
+  color: rgb(0, 0, 0);
   transition: 0.5s;
 }
 
@@ -198,6 +174,7 @@ footer {
   justify-content: center;
   list-style: none;
   font-family: "Roboto", sans-serif;
+  font-weight: 600;
 }
 
 .footerNav ul li a {
@@ -217,7 +194,7 @@ footer {
 /* ---------- Copyright bar ---------- */
 .footerBottum {
   padding: 15px;
-  background-color: var(--olive);
+  background-color: #acad9eda;
   text-align: center;
 }
 
