@@ -1,3 +1,4 @@
+/* Hero: reveal the text once the video reaches REVEAL_AT (seconds) */
 (() => {
   const hero = document.getElementById("hero");
   const video = document.getElementById("heroVideo");
@@ -32,6 +33,7 @@
   setTimeout(reveal, 15000);
 })();
 
+/* Best Sellers: render the book row */
 (async () => {
   const grid = $("bestGrid");
   if (!grid) return;

@@ -1,15 +1,21 @@
-/* ============ شبكة الكتب ============ */
+/* =========================================================
+   Book grid
+   Layout for any list of books (home, search, wishlist...)
+   ========================================================= */
 .book_grid {
-  --card-w: clamp(6rem, 25vw, 17rem);      /* حجم الكرت: بيصغر مع الشاشة */
-  --gap: clamp(.5rem, 1.8vw, 1.6rem);
+  --card-w: clamp(6rem, 25vw, 17rem);
+  --gap: clamp(0.5rem, 1.8vw, 1.6rem);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: var(--gap);
 }
-.book_grid > .book { flex: 0 0 var(--card-w); min-width: 0; }
+.book_grid > .book {
+  flex: 0 0 var(--card-w);
+  min-width: 0;
+}
 
-/* سطر واحد أفقي دايماً (للرئيسية). لو الكتب أكثر من العرض بيصير سحب أفقي */
+/* ---------- Single horizontal row (home page) ---------- */
 .book_grid--row {
   flex-wrap: nowrap;
   justify-content: flex-start;
@@ -17,34 +23,52 @@
   scroll-snap-type: x proximity;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
-  padding: .6rem .6rem 1.6rem;             /* مساحة للظل عشان ما ينقص */
+  padding: 0.6rem 0.6rem 1.6rem;
 }
-.book_grid--row > .book { scroll-snap-align: center; }
-.book_grid--row > .book:first-child { margin-inline-start: auto; }   /* سنترة لما الكتب بتسع */
-.book_grid--row > .book:last-child  { margin-inline-end: auto; }
+.book_grid--row > .book {
+  scroll-snap-align: center;
+}
+.book_grid--row > .book:first-child {
+  margin-inline-start: auto;
+} /* سنترة لما الكتب بتسع */
+.book_grid--row > .book:last-child {
+  margin-inline-end: auto;
+}
 
-.book_empty { flex: 1 0 100%; text-align: center; }
+.book_empty {
+  flex: 1 0 100%;
+  text-align: center;
+}
 
-/* ============ كرت الكتاب ============ */
+/* =========================================================
+   Book card
+   ========================================================= */
 .book {
   display: flex;
   flex-direction: column;
   background: #fff;
-  border-radius: clamp(.6rem, 1.4vw, 1rem);
-  padding: clamp(.4rem, 1vw, .85rem);
-  box-shadow: 0 12px 26px -18px rgba(0, 0, 0, .28);
+  border-radius: clamp(0.6rem, 1.4vw, 1rem);
+  padding: clamp(0.4rem, 1vw, 0.85rem);
+  box-shadow: 0 12px 26px -18px rgba(0, 0, 0, 0.28);
 }
 
+/* ---------- Cover ---------- */
 .book_cover {
   position: relative;
   overflow: hidden;
   aspect-ratio: 2 / 3;
   border-radius: 3px;
   background: #ececec;
-  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, .4);
+  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, 0.4);
 }
-.book_cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.book_cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
+/* ---------- Add-to-cart overlay (hover on desktop, first tap on touch) ---------- */
 .book_add {
   position: absolute;
   inset: 0;
@@ -52,39 +76,60 @@
   place-items: center;
   padding: 0;
   border: 0;
-  background: rgba(159, 193, 111, .88);
+  background: rgba(159, 193, 111, 0.88);
   color: var(--ink);
   cursor: pointer;
   opacity: 0;
-  transition: opacity .3s ease;
+  transition: opacity 0.3s ease;
   -webkit-tap-highlight-color: transparent;
 }
-.book_add span { display: grid; place-items: center; }
+.book_add span {
+  display: grid;
+  place-items: center;
+}
 .book_add svg {
   width: clamp(1.4rem, 5vw, 2.4rem);
   height: clamp(1.4rem, 5vw, 2.4rem);
-  transform: scale(.6);
-  transition: transform .45s var(--ease-spring);
+  transform: scale(0.6);
+  transition: transform 0.45s var(--ease-spring);
 }
 @media (hover: hover) {
-  .book_cover:hover .book_add { opacity: 1; }
-  .book_cover:hover .book_add svg { transform: none; }
+  .book_cover:hover .book_add {
+    opacity: 1;
+  }
+  .book_cover:hover .book_add svg {
+    transform: none;
+  }
 }
 .book_cover.show .book_add,
-.book_add:focus-visible { opacity: 1; }
+.book_add:focus-visible {
+  opacity: 1;
+}
 .book_cover.show .book_add svg,
-.book_add:focus-visible svg { transform: none; }
-.book_add:focus-visible { outline: 3px solid var(--ink); outline-offset: -6px; }
+.book_add:focus-visible svg {
+  transform: none;
+}
+.book_add:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -6px;
+}
 
-.book_add .i-check { display: none; }
-.book_add.is-added .i-cart  { display: none; }
-.book_add.is-added .i-check { display: grid; }
+.book_add .i-check {
+  display: none;
+}
+.book_add.is-added .i-cart {
+  display: none;
+}
+.book_add.is-added .i-check {
+  display: grid;
+}
 
+/* ---------- Title, author & price ---------- */
 .book_info {
   flex: 1;
   display: flex;
   flex-direction: column;
-  margin-top: .55rem;
+  margin-top: 0.55rem;
   font-family: var(--font-arabic);
   cursor: pointer;
 }
@@ -92,52 +137,90 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: .3rem;
+  gap: 0.3rem;
 }
 .book_row:last-child {
   margin-top: auto;
-  padding-top: .25rem;
+  padding-top: 0.25rem;
   flex-wrap: wrap;
 }
 .book_name {
   flex: 1;
   min-width: 0;
   margin: 0;
-  font-size: clamp(.72rem, 2.3vw, 1.1rem);
+  font-size: clamp(0.72rem, 2.3vw, 1.1rem);
   font-weight: 500;
   line-height: 1.35;
 }
-.book_name a { color: var(--ink); text-decoration: none; }
-.book_name a:hover { text-decoration: underline; text-underline-offset: .25em; }
-.book_name a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.book_name a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.book_name a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.book_name a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
 
-.book_author { font-size: clamp(.62rem, 1.7vw, .88rem); color: #6b6b6b; }
-.book_price  { font-size: clamp(.68rem, 1.9vw, 1rem); font-weight: 500; font-variant-numeric: tabular-nums; }
+.book_author {
+  font-size: clamp(0.62rem, 1.7vw, 0.88rem);
+  color: #6b6b6b;
+}
+.book_price {
+  font-size: clamp(0.68rem, 1.9vw, 1rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
 
+/* ---------- Wishlist heart ---------- */
 .book_fav {
   flex-shrink: 0;
   display: grid;
   place-items: center;
-  padding: .15rem;
+  padding: 0.15rem;
   border: 0;
   background: none;
   color: var(--ink);
   cursor: pointer;
-  transition: color .2s;
+  transition: color 0.2s;
 }
 .book_fav svg {
-  width: clamp(.95rem, 2.6vw, 1.35rem);
-  height: clamp(.95rem, 2.6vw, 1.35rem);
+  width: clamp(0.95rem, 2.6vw, 1.35rem);
+  height: clamp(0.95rem, 2.6vw, 1.35rem);
   fill: none;
   stroke: currentColor;
 }
-.book_fav:hover { color: var(--heart); }
-.book_fav:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
-.book_fav[aria-pressed="true"] { color: var(--heart); }
-.book_fav[aria-pressed="true"] svg { fill: var(--heart); animation: beat .4s var(--ease-spring); }
-@keyframes beat { 0% { transform: scale(.6); } 100% { transform: scale(1); } }
+.book_fav:hover {
+  color: var(--heart);
+}
+.book_fav:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.book_fav[aria-pressed="true"] {
+  color: var(--heart);
+}
+.book_fav[aria-pressed="true"] svg {
+  fill: var(--heart);
+  animation: beat 0.4s var(--ease-spring);
+}
+@keyframes beat {
+  0% {
+    transform: scale(0.6);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
 
-/* ============ نافذة الكتاب ============ */
+/* =========================================================
+   Book modal
+   Details popup that opens when a card is clicked
+   ========================================================= */
 .bookmodal {
   width: min(74rem, calc(100% - 2rem));
   padding: 0;
@@ -146,35 +229,58 @@
   background: #fff;
   color: var(--ink);
   overflow: hidden;
-  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .55);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.55);
   margin: auto;
 }
-.bookmodal[open] { animation: bm_in .45s var(--ease-out); }
-.bookmodal::backdrop {
-  background: rgba(15, 15, 15, .45);
-  backdrop-filter: blur(5px);
-  animation: bm_fade .35s ease;
+.bookmodal[open] {
+  animation: bm_in 0.45s var(--ease-out);
 }
-@keyframes bm_in   { from { opacity: 0; transform: translateY(28px) scale(.96); } }
-@keyframes bm_fade { from { opacity: 0; } }
-body:has(dialog[open]) { overflow: hidden; }
+.bookmodal::backdrop {
+  background: rgba(15, 15, 15, 0.45);
+  backdrop-filter: blur(5px);
+  animation: bm_fade 0.35s ease;
+}
+@keyframes bm_in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+}
+@keyframes bm_fade {
+  from {
+    opacity: 0;
+  }
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
 
+/* ---------- Close button ---------- */
 .bm_close {
   position: absolute;
-  top: .9rem; right: .9rem;
+  top: 0.9rem;
+  right: 0.9rem;
   z-index: 2;
-  width: 2.3rem; height: 2.3rem;
-  display: grid; place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  display: grid;
+  place-items: center;
   border: 0;
   border-radius: 50%;
   background: #f1f1f1;
   color: var(--ink);
   cursor: pointer;
-  transition: background-color .2s;
+  transition: background-color 0.2s;
 }
-.bm_close:hover { background: #e2e2e2; }
-.bm_close:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.bm_close:hover {
+  background: #e2e2e2;
+}
+.bm_close:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
 
+/* ---------- Layout: side / main / table ---------- */
 .bm_body {
   display: grid;
   grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 17rem);
@@ -184,78 +290,174 @@ body:has(dialog[open]) { overflow: hidden; }
   overflow-y: auto;
 }
 
-/* --- العمود الشمال: الغلاف + السعر + السلة --- */
-.bm_side { display: flex; flex-direction: column; align-self: start; }
+/* ---------- Left column: cover, price, quantity & cart ---------- */
+.bm_side {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+}
 .bm_cover {
   aspect-ratio: 2 / 3;
   overflow: hidden;
   border-radius: 4px;
   background: #ececec;
-  box-shadow: 0 14px 26px -14px rgba(0, 0, 0, .5);
+  box-shadow: 0 14px 26px -14px rgba(0, 0, 0, 0.5);
 }
-.bm_cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bm_cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
 .bm_price {
   margin: 1.3rem 0 1rem;
   display: flex;
   align-items: baseline;
   justify-content: center;
-  gap: .9rem;
+  gap: 0.9rem;
   font-family: var(--font-btn);
   font-size: 1.6rem;
   font-weight: 500;
 }
-.bm_price strong { font-size: 2.1rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.bm_price strong {
+  font-size: 2.1rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
 
-/* زر السلة: نفس تأثير غلاف الكتاب (أخضر + أيقونة سلة بنطة) */
+/* ---------- Quantity stepper + Add To Cart (one combined button) ---------- */
+.bm_buyrow {
+  display: flex;
+  align-items: stretch;
+  min-height: 2.9rem;
+  border: 3px solid var(--green);
+  border-radius: 0.45rem;
+  overflow: hidden;
+  background: #fff;
+}
+
+.bm_qty {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: stretch;
+  border-right: 3px solid var(--green);
+}
+.bm_qty button {
+  width: 1.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 500 1.25rem var(--font-btn);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.bm_qty button:hover {
+  background: rgba(159, 193, 111, 0.35);
+}
+.bm_qty button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+
+.bm_qty input {
+  width: 1.8rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  text-align: center;
+  font: 500 1.15rem var(--font-btn);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.bm_qty input:focus-visible {
+  outline: none;
+  background: rgba(159, 193, 111, 0.2);
+}
+
+.bm_buyrow .bm_cart {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0.5rem 0.6rem;
+  font-size: 1.2rem;
+}
 .bm_cart {
   position: relative;
   overflow: hidden;
   display: grid;
   place-items: center;
-  width: 100%;
-  min-height: 3.4rem;
-  padding: .6rem 1rem;
-  border: 3px solid var(--green);
-  border-radius: .45rem;
+  flex: 1 1 8rem;
+  padding: 0.6rem 1rem;
+  border-radius: 0.45rem;
   background: #fff;
   color: var(--ink);
-  font: 500 1.5rem var(--font-btn);
+  font: 500 1.3rem var(--font-btn);
   cursor: pointer;
-  transition: background-color .3s ease;
+  transition: background-color 0.3s ease;
 }
-.bm_cart .t-add { transition: opacity .2s; }
+.bm_cart .t-add {
+  transition: opacity 0.2s;
+}
 .bm_ico {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
   opacity: 0;
-  transition: opacity .25s;
+  transition: opacity 0.25s;
 }
 .bm_ico svg {
-  width: 1.8rem; height: 1.8rem;
-  transform: scale(.6);
-  transition: transform .45s var(--ease-spring);
+  width: 1.8rem;
+  height: 1.8rem;
+  transform: scale(0.6);
+  transition: transform 0.45s var(--ease-spring);
 }
 @media (hover: hover) {
-  .bm_cart:hover { background: var(--green); }
-  .bm_cart:hover .t-add { opacity: 0; }
-  .bm_cart:hover .i-cart { opacity: 1; }
-  .bm_cart:hover .i-cart svg { transform: none; }
+  .bm_cart:hover {
+    background: var(--green);
+  }
+  .bm_cart:hover .t-add {
+    opacity: 0;
+  }
+  .bm_cart:hover .i-cart {
+    opacity: 1;
+  }
+  .bm_cart:hover .i-cart svg {
+    transform: none;
+  }
 }
-@media (hover: none) { .bm_cart { background: var(--green); } }   /* تلفون: أخضر ثابت */
-.bm_cart:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (hover: none) {
+  .bm_cart {
+    background: var(--green);
+  }
+}
+.bm_cart:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
 
-/* بعد الإضافة (لازم يضل آخر شي بالقسم) */
-.bm_cart.is-added { background: var(--green); }
+.bm_cart.is-added {
+  background: var(--green);
+}
 .bm_cart.is-added .t-add,
-.bm_cart.is-added .i-cart { opacity: 0; }
-.bm_cart.is-added .i-check { opacity: 1; }
-.bm_cart.is-added .i-check svg { transform: none; }
+.bm_cart.is-added .i-cart {
+  opacity: 0;
+}
+.bm_cart.is-added .i-check {
+  opacity: 1;
+}
+.bm_cart.is-added .i-check svg {
+  transform: none;
+}
 
-/* --- العمود الأوسط: العنوان + الوصف --- */
-.bm_main { min-width: 0; }
+/* ---------- Middle column: title & description ---------- */
+.bm_main {
+  min-width: 0;
+}
 .bm_titlerow {
   display: flex;
   align-items: center;
@@ -269,22 +471,39 @@ body:has(dialog[open]) { overflow: hidden; }
   font-weight: 500;
   line-height: 1.3;
 }
-.book_fav.bm_fav { padding: .3rem; }
-.book_fav.bm_fav svg { width: 2.1rem; height: 2.1rem; }
+.book_fav.bm_fav {
+  padding: 0.3rem;
+}
+.book_fav.bm_fav svg {
+  width: 2.1rem;
+  height: 2.1rem;
+}
 
-.bm_sechead { display: flex; align-items: center; gap: 1.2rem; margin-top: .9rem; }
-.bm_sechead h3 { margin: 0; font: 500 clamp(1.4rem, 2.2vw, 1.9rem)/1 var(--font-btn); }
-.bm_sechead span { flex: 1; height: 1.5px; background: var(--ink); }
+.bm_sechead {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-top: 0.9rem;
+}
+.bm_sechead h3 {
+  margin: 0;
+  font: 500 clamp(1.4rem, 2.2vw, 1.9rem)/1 var(--font-btn);
+}
+.bm_sechead span {
+  flex: 1;
+  height: 1.5px;
+  background: var(--ink);
+}
 
 .bm_desc {
   margin: 1.3rem 0 0;
   font-family: var(--font-arabic);
-  font-size: clamp(.98rem, 1.3vw, 1.12rem);
+  font-size: clamp(0.98rem, 1.3vw, 1.12rem);
   line-height: 1.95;
-  white-space: pre-line;          /* بيحافظ على الفقرات الي بالداتا بيز */
+  white-space: pre-line;
 }
 
-/* --- العمود اليمين: الجدول بحواف دايرية --- */
+/* ---------- Right column: details table ---------- */
 .bm_tablewrap {
   align-self: start;
   margin-top: 3.4rem;
@@ -292,36 +511,143 @@ body:has(dialog[open]) { overflow: hidden; }
   border-radius: 1rem;
   background: #f1f1f1;
 }
-.bm_table { width: 100%; border-collapse: collapse; }
+.bm_table {
+  width: 100%;
+  border-collapse: collapse;
+}
 .bm_table th,
-.bm_table td { padding: 1rem .8rem; text-align: center; vertical-align: middle; }
+.bm_table td {
+  padding: 1rem 0.8rem;
+  text-align: center;
+  vertical-align: middle;
+}
 .bm_table th {
   width: 42%;
   background: #e0e0e0;
-  font: 600 .98rem var(--font-body);
+  font: 600 0.98rem var(--font-body);
 }
 .bm_table td {
   background: #f1f1f1;
   font-family: var(--font-arabic);
-  font-size: .98rem;
+  font-size: 0.98rem;
   overflow-wrap: anywhere;
 }
 
-/* تابلت */
+/* ---------- Responsive ---------- */
 @media (max-width: 980px) {
-  .bm_body { grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); }
-  .bm_titlerow { padding-right: 2.6rem; }       /* مساحة لزر الإغلاق */
-  .bm_tablewrap { grid-column: 1 / -1; margin-top: 0; }
-}
-/* تلفون */
-@media (max-width: 640px) {
-  .bm_body { grid-template-columns: 1fr; }
-  .bm_side { width: min(13rem, 70%); margin-inline: auto; }
-  .bm_titlerow { padding-right: 0; }
+  .bm_body {
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  }
+  .bm_titlerow {
+    padding-right: 2.6rem;
+  }
+  .bm_tablewrap {
+    grid-column: 1 / -1;
+    margin-top: 0;
+  }
 }
 
+@media (max-width: 640px) {
+  .bm_body {
+    grid-template-columns: 1fr;
+  }
+  .bm_side {
+    width: min(13rem, 70%);
+    margin-inline: auto;
+  }
+  .bm_titlerow {
+    padding-right: 0;
+  }
+  .bm_buyrow .bm_cart {
+    font-size: 1.05rem;
+  }
+  .bm_qty button {
+    width: 1.3rem;
+  }
+  .bm_qty input {
+    width: 1.5rem;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .book_add, .book_add svg, .bm_ico, .bm_ico svg { transition: none; }
-  .book_fav[aria-pressed="true"] svg { animation: none; }
-  .bookmodal[open], .bookmodal::backdrop { animation: none; }
+  .book_add,
+  .book_add svg,
+  .bm_ico,
+  .bm_ico svg {
+    transition: none;
+  }
+  .book_fav[aria-pressed="true"] svg {
+    animation: none;
+  }
+  .bookmodal[open],
+  .bookmodal::backdrop {
+    animation: none;
+  }
+}
+
+/* =========================================================
+   Stock states
+   Unavailable books and the stock limit
+   ========================================================= */
+/* ---------- Unavailable book card ---------- */
+.book_badge {
+  position: absolute;
+  top: 0.4rem;
+  inset-inline-start: 0.4rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(20, 20, 20, 0.82);
+  color: #fff;
+  font: 500 clamp(0.6rem, 1.6vw, 0.78rem) var(--font-body);
+}
+.book--out .book_cover img {
+  filter: grayscale(0.85);
+  opacity: 0.65;
+}
+
+/* ---------- Cover overlay when the stock limit is reached (small shake) ---------- */
+.book_add.is-full {
+  background: rgba(110, 110, 110, 0.85);
+}
+.book_add.is-full svg {
+  animation: nope 0.4s;
+}
+@keyframes nope {
+  0%,
+  100% {
+    transform: none;
+  }
+  25% {
+    transform: translateX(-0.3rem);
+  }
+  75% {
+    transform: translateX(0.3rem);
+  }
+}
+
+/* ---------- Modal: locked buy button (unavailable, or every copy is in the cart). Never turns green ---------- */
+.bm_buyrow.is-disabled {
+  border-color: #cfcfcf;
+  background: #f3f3f3;
+}
+.bm_buyrow.is-disabled .bm_qty {
+  border-color: #cfcfcf;
+}
+.bm_buyrow.is-disabled button,
+.bm_buyrow.is-disabled input {
+  color: #9a9a9a;
+  cursor: not-allowed;
+}
+.bm_buyrow.is-disabled .bm_qty button:hover {
+  background: none;
+}
+.bm_buyrow.is-disabled .bm_cart:not(.is-added) {
+  background: #f3f3f3;
+}
+.bm_buyrow.is-disabled .bm_cart:not(.is-added) .t-add {
+  opacity: 1;
+}
+.bm_buyrow.is-disabled .bm_cart:not(.is-added) .i-cart {
+  opacity: 0;
 }

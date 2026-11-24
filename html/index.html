@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400"
       rel="stylesheet"
     />
     <link
@@ -33,28 +33,32 @@
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/books.css" />
     <link rel="stylesheet" href="../css/home.css" />
-    
   </head>
 
   <body>
     <!-- Navigation -->
-  <div class="navbar__inner">
-<a href="index.html" class="navbar__logo gradiant">UniBooks</a> 
+    <nav>
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo gradiant">UniBooks</a>
 
-    <ul class="navbar__links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="Categories.html">Categories</a></li>
-      <li><a href="auction.html">Auction</a></li>
-      <li><a href="arrivials.html">New Arrivals</a></li>
-      <li><a href="about.html">About Us</a></li>
-    </ul>
+        <ul class="navbar__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="Categories.html">Categories</a></li>
+          <li><a href="auction.html">Auction</a></li>
+          <li><a href="arrivials.html">New Arrivals</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
 
-    <div class="navbar__actions">
-      <a href="search.html" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
-      <a href="cart.html" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i></a>
-    </div>
-  </div>
-</nav>
+        <div class="navbar__actions">
+          <a href="search.html" aria-label="Search"
+            ><i class="fa-solid fa-magnifying-glass"></i
+          ></a>
+          <a href="cart.html" aria-label="Cart"
+            ><i class="fa-solid fa-bag-shopping"></i
+          ></a>
+        </div>
+      </div>
+    </nav>
 
     <main class="home">
       <!-- Hero -->
@@ -83,7 +87,9 @@
             </h1>
 
             <p class="hero_lead">
-              <span>Discover a world where every page brings a new adventure.</span>
+              <span
+                >Discover a world where every page brings a new adventure.</span
+              >
               <span>At UniBooks, we curate a diverse collection of books.</span>
             </p>
 
@@ -95,13 +101,9 @@
         <div class="best_head">
           <h2 class="best_title soft-white">Best Sellers</h2>
           <span class="best_rule"></span>
-          <a
-            class="best_all soft-white"
-            href="search.html?sort=bestsellers"
-            aria-label="View all best sellers"
-          >
+          <a class="best_all soft-white" href="search.html?sort=bestsellers">
             <span class="best_all_text">View all</span>
-            <span class="best_all_arrow" aria-hidden="true">→</span>
+            <span class="best_all_arrow">→</span>
           </a>
         </div>
 
@@ -134,11 +136,32 @@
           <p class="bm_price">
             <span>Price:</span><strong id="bmPrice"></strong><span>JOD</span>
           </p>
-          <button class="bm_cart" id="bmCart" type="button">
-            <span class="t-add">Add To Cart</span>
-            <span class="bm_ico i-cart"></span>
-            <span class="bm_ico i-check"></span>
-          </button>
+          <div class="bm_buyrow">
+            <div class="bm_qty" role="group" aria-label="Quantity">
+              <button type="button" id="bmMinus" aria-label="Decrease quantity">
+                −
+              </button>
+              <input
+                id="bmQty"
+                type="text"
+                inputmode="numeric"
+                maxlength="2"
+                value="1"
+                lang="en"
+                dir="ltr"
+                aria-label="Quantity"
+              />
+              <button type="button" id="bmPlus" aria-label="Increase quantity">
+                +
+              </button>
+            </div>
+
+            <button class="bm_cart" id="bmCart" type="button">
+              <span class="t-add">Add To Cart</span>
+              <span class="bm_ico i-cart"></span>
+              <span class="bm_ico i-check"></span>
+            </button>
+          </div>
         </div>
 
         <div class="bm_main">
