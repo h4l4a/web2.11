@@ -1,12 +1,59 @@
+:root {
+  --bg: #ffffff;
+  --ink: #000000;
+  --green: #9fc16f;
+  --green-deep: #8aae5a;
+  --heart: #e2475d;
+  --nav-h: 84px;
+  --pad-x: clamp(1.25rem, 8.8vw, 9rem);
+  --pattern-size: 1000px;
+  --font-display: "Fraunces", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Lato", system-ui, sans-serif;
+  --font-btn: "Cormorant Garamond", Georgia, serif;
+  --font-arabic: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: hidden; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+  background: var(--bg);
+}
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/image/pattern.png") repeat center top;
+  background-size: var(--pattern-size) auto;
+}
+
+.soft-white { position: relative; }
+.soft-white::before {
+  content: "";
+  position: absolute;
+  inset: -2rem -2.5rem;
+  z-index: -1;
+  background: #fff;
+  border-radius: 2rem;
+  filter: blur(14px);
+  pointer-events: none;
+}
 
 body {
     background-color: #ffffff;
     margin: 0;
 }
-main {
-    margin-left: 20px;
-    margin-right: 20px;
-}
+
 h1 {
     text-align: center;
 }
