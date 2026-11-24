@@ -5,10 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>UniBooks</title>
 
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
       rel="stylesheet"
     />
     <link
@@ -23,6 +24,8 @@
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Icons -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
@@ -30,18 +33,31 @@
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/books.css" />
     <link rel="stylesheet" href="../css/home.css" />
+    
   </head>
+
   <body>
-    <nav class="navbar">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="Categories.html">Categories</a></li>
-        <li><a href="auction.html">Auction</a></li>
-        <li><a href="arrivials.html">New Arrivals</a></li>
-        <li><a href="about.html">About Us</a></li>
-      </ul>
-    </nav>
+    <!-- Navigation -->
+  <div class="navbar__inner">
+<a href="index.html" class="navbar__logo gradiant">UniBooks</a> 
+
+    <ul class="navbar__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="Categories.html">Categories</a></li>
+      <li><a href="auction.html">Auction</a></li>
+      <li><a href="arrivials.html">New Arrivals</a></li>
+      <li><a href="about.html">About Us</a></li>
+    </ul>
+
+    <div class="navbar__actions">
+      <a href="search.html" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
+      <a href="cart.html" aria-label="Cart"><i class="fa-solid fa-bag-shopping"></i></a>
+    </div>
+  </div>
+</nav>
+
     <main class="home">
+      <!-- Hero -->
       <section class="hero" id="hero">
         <video
           class="hero_video"
@@ -50,7 +66,7 @@
           muted
           playsinline
           preload="auto"
-          poster="../assets/image/Color_specifications_for_arrange…_c4130a37_2K.jpg"
+          poster="../assets/image/hero-poster.jpg"
           aria-hidden="true"
         >
           <source
@@ -67,10 +83,8 @@
             </h1>
 
             <p class="hero_lead">
-              <span
-                >Discover a world where every page brings a new adventure.</span
-              >
-              <span>At UniBooks, we curate a diverse collection of book</span>
+              <span>Discover a world where every page brings a new adventure.</span>
+              <span>At UniBooks, we curate a diverse collection of books.</span>
             </p>
 
             <a class="hero_cta" href="search.html">Explore Now</a>
