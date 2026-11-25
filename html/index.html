@@ -235,6 +235,100 @@
           </div>
         </div>
       </section>
+      <section class="trust" id="trust">
+        <!-- Reviews -->
+        <div class="rev" id="revBlock">
+          <h2 class="rev_title soft-white">What our readers say</h2>
+          <div
+            class="rev_carousel"
+            id="revCarousel"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Reader reviews"
+          >
+            <div class="rev_avatars" id="revAvatars"></div>
+            <div
+              class="rev_stage soft-white"
+              id="revSlides"
+              aria-live="polite"
+            ></div>
+            <div class="rev_nav soft-white">
+              <button
+                class="rev_arrow"
+                id="revPrev"
+                type="button"
+                aria-label="Previous review"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 12H4M10 6l-6 6 6 6" />
+                </svg>
+              </button>
+              <p class="rev_count">
+                <span id="revNow">1</span
+                ><span class="rev_total">/<span id="revTotal">4</span></span>
+              </p>
+              <button
+                class="rev_arrow"
+                id="revNext"
+                type="button"
+                aria-label="Next review"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 12h16M14 6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="features">
+          <article class="feature">
+            <img
+              class="feature_icon"
+              src="../assets/image/home/correct.png"
+              alt=""
+            />
+            <h3>Original Books 100%</h3>
+            <p>Authentic editions guaranteed</p>
+          </article>
+
+          <article class="feature">
+            <img
+              class="feature_icon"
+              src="../assets/image/home/express-delivery.png"
+              alt=""
+            />
+            <h3>Fast Nationwide Delivery</h3>
+            <p>To your home or university across Jordan</p>
+          </article>
+
+          <article class="feature">
+            <img
+              class="feature_icon"
+              src="../assets/image/home/bookshelf.png"
+              alt=""
+            />
+            <h3>Thousands of Titles</h3>
+            <p>Huge collection of novels &amp; books</p>
+          </article>
+        </div>
+      </section>
     </main>
     <footer>
       <div class="footerContainer">
@@ -434,5 +528,6 @@
     <script src="../JS/shelf.js"></script>
     <script src="../JS/auction.js"></script>
     <script src="../JS/nav.js"></script>
+    <script src="../JS/reviews.js"></script>
   </body>
 </html>

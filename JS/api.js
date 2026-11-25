@@ -125,3 +125,26 @@ async function subscribeAuctionAlerts(email) {
   // });
   // if (!res.ok) throw new Error("Request failed");
 }
+
+/* =========================================================
+   Reviews (sample data)
+   Backend later: only reviews you approved, newest first
+   (reviews table: id, name, role, avatar, text, approved, created_at)
+   ========================================================= */
+const SAMPLE_REVIEWS = [
+  { id: 1, name: "Sarah M.", role: "University student", avatar: "../assets/image/reviews/1.jpg",
+    text: "I found a rare edition here I'd been hunting for years! Safe bidding and a smooth experience from start to finish." },
+  { id: 2, name: "Ahmed K.", role: "Software engineer", avatar: "../assets/image/reviews/2.jpg",
+    text: "Awesome platform! The interface is so smooth and reading on my tablet is seamless." },
+  { id: 3, name: "Jessica L.", role: "Book blogger", avatar: "../assets/image/reviews/3.jpg",
+    text: "Great collection of e-books and the customer support is top-notch!" },
+  { id: 4, name: "Omar H.", role: "Teacher", avatar: "../assets/image/reviews/4.jpg",
+    text: "My order reached the university in two days, and the book was exactly as described." },
+];
+
+async function getReviews() {
+  // const res = await fetch("api/reviews.php?limit=8");
+  // if (!res.ok) throw new Error("Request failed");
+  // return await res.json();
+  return SAMPLE_REVIEWS;
+}
