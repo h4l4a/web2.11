@@ -37,7 +37,7 @@
 
   <body>
     <!-- Navigation -->
-    <nav>
+    <nav class="site-nav">
       <div class="navbar__inner">
         <a href="index.html" class="navbar__logo gradiant">UniBooks</a>
 
@@ -113,7 +113,175 @@
 
         <div class="book_grid book_grid--row" id="bestGrid"></div>
       </section>
+      <section class="cats" id="categories">
+        <button
+          class="new_ribbon"
+          id="newRibbon"
+          type="button"
+          aria-haspopup="dialog"
+          aria-label="New releases"
+        >
+          <img src="../assets/image/home/new.png" />
+        </button>
+        <div class="cats_head">
+          <h2 class="cats_title soft-white">Explore by Category</h2>
+          <p class="cats_sub soft-white">
+            Click a book to find your next favorite read.
+          </p>
+        </div>
+
+        <div class="shelf" id="shelf">
+          <img
+            class="shelf_base"
+            src="../assets/image/categories/shelf-base.png"
+            alt=""
+          />
+          <video
+            class="shelf_video"
+            muted
+            playsinline
+            preload="auto"
+            poster="../assets/image/categories/shelf-poster.png"
+            aria-hidden="true"
+          >
+            <source
+              src="../assets/video/shelf.mov"
+              type='video/mp4; codecs="hvc1"'
+            />
+            <source src="../assets/video/shelf.webm" type="video/webm" />
+          </video>
+          <nav
+            class="shelf_books"
+            id="shelfBooks"
+            aria-label="Book categories"
+          ></nav>
+        </div>
+      </section>
+      <section class="auction" id="auction">
+        <!-- No live auction (default; the script switches to the live one when there is a live auction) -->
+        <div class="auction_inner auction_inner--past" id="auctionPast">
+          <div class="auction_text">
+            <h2 class="auction_title">Past Auction Treasures</h2>
+            <p class="auction_lead">
+              Our live auctions are currently closed, but you can explore some
+              of the rarest, legendary collector's editions previously sold to
+              lucky readers!
+            </p>
+            <button class="auction_btn" id="notifyBtn" type="button">
+              Get Notified for Next Auction
+            </button>
+          </div>
+          <div class="auction_media">
+            <img
+              class="auction_photo"
+              src="../assets/image/auction/past-auctions.jpg"
+              alt="Antique collector's editions on a shelf"
+            />
+            <a class="auction_more" href="auction.html?tab=past"
+              >View Past Auction Results <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </div>
+
+        <!-- Live auction -->
+        <div class="auction_inner auction_inner--live" id="auctionLive" hidden>
+          <div class="auction_text">
+            <h2 class="auction_title">
+              Live <span class="auction_gold">Rare</span> Book Auction
+            </h2>
+            <p class="auction_lead">
+              Own a piece of history. Bid on extremely rare collector's
+              editions!
+            </p>
+          </div>
+
+          <button
+            class="auction_book"
+            id="auctionBook"
+            type="button"
+            aria-label="View book details"
+          >
+            <img id="auctionCover" alt="" />
+          </button>
+
+          <div class="auction_panel">
+            <h3 class="auction_label">Ends in:</h3>
+            <div class="auction_timer" role="timer">
+              <span class="auction_box" id="tA">--</span>
+              <span class="auction_colon" aria-hidden="true">:</span>
+              <span class="auction_box" id="tB">--</span>
+            </div>
+            <h3 class="auction_label">Current bid:</h3>
+            <p class="auction_bid" id="auctionBid" aria-live="polite"></p>
+            <button
+              class="auction_btn auction_btn--caps"
+              id="bidBtn"
+              type="button"
+            >
+              Place a bid
+            </button>
+          </div>
+        </div>
+      </section>
     </main>
+    <footer>
+      <div class="footerContainer">
+        <div class="mainfooter">
+          <!-- Brand (left) -->
+          <ul>
+            <li>
+              <p class="gradiant">UniBooks</p>
+              <p class="fedya">
+                Your ultimate gateway to digital<br />
+                shopping, rare auctions, and endless<br />
+                knowledge.
+              </p>
+            </li>
+          </ul>
+
+          <!-- Subscribe + social (right) -->
+          <ul class="subscribeBox">
+            <li>
+              <p class="fedya">Stay updated</p>
+              <input type="email" placeholder="Your email address" />
+              <button class="btn">Subscribe</button>
+
+              <div class="socialIcons">
+                <a href="#" aria-label="Facebook"
+                  ><i class="fa-brands fa-facebook"></i
+                ></a>
+                <a href="#" aria-label="X"
+                  ><i class="fa-brands fa-x-twitter"></i
+                ></a>
+                <a href="#" aria-label="Instagram"
+                  ><i class="fa-brands fa-instagram"></i
+                ></a>
+                <a href="#" aria-label="LinkedIn"
+                  ><i class="fa-brands fa-linkedin"></i
+                ></a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer navigation -->
+      <nav class="footerNav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="Categories.html">News</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="auction.html">Contact Us</a></li>
+          <li><a href="arrivials.html">Arrivials</a></li>
+        </ul>
+      </nav>
+
+      <!-- Copyright -->
+      <div class="footerBottum">
+        <hr />
+        <p>&copy; 2024 UNIBOOKS. All rights reserved</p>
+      </div>
+    </footer>
     <dialog class="bookmodal" id="bookModal" aria-labelledby="bmTitle">
       <button class="bm_close" type="button" aria-label="Close">
         <svg
@@ -189,8 +357,69 @@
         </div>
       </div>
     </dialog>
+    <dialog class="newmodal" id="newModal" aria-labelledby="newTitle">
+      <div class="new_body">
+        <h2 class="new_title">
+          <a id="newTitle" href="new-arrivals.html">New Releases</a>
+        </h2>
+        <p class="new_sub">
+          Fresh off the digital press! Explore the latest addition to our
+          library.
+        </p>
+        <div class="book_grid book_grid--row" id="newGrid"></div>
+      </div>
+      <button
+        class="new_ribbon new_ribbon--close"
+        type="button"
+        aria-label="Close"
+      >
+        <img src="../assets/image/home/new.png" alt="" />
+      </button>
+    </dialog>
+    <dialog class="minimodal" id="bidModal" aria-labelledby="bidTitle">
+      <form class="mini_form" id="bidForm" novalidate>
+        <button class="mini_close" type="button" aria-label="Close">×</button>
+        <h2 id="bidTitle">Place a bid</h2>
+        <p class="mini_info">
+          Current bid: <strong id="bidCurrent"></strong> JOD<br />
+          Minimum bid: <strong id="bidMin"></strong> JOD
+        </p>
+        <div class="mini_quick" id="bidQuick"></div>
+        <label class="mini_field">
+          <span>Your bid (JOD)</span>
+          <input
+            id="bidAmount"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+          />
+        </label>
+        <p class="mini_msg" id="bidError" role="alert" hidden></p>
+        <button class="auction_btn" id="bidSubmit" type="submit">
+          Confirm bid
+        </button>
+      </form>
+    </dialog>
+
+    <dialog class="minimodal" id="notifyModal" aria-labelledby="notifyTitle">
+      <form class="mini_form" id="notifyForm" novalidate>
+        <button class="mini_close" type="button" aria-label="Close">×</button>
+        <h2 id="notifyTitle">Get notified</h2>
+        <p class="mini_info">
+          We’ll email you when the next rare book auction goes live.
+        </p>
+        <label class="mini_field">
+          <span>Email</span>
+          <input id="notifyEmail" type="email" autocomplete="email" />
+        </label>
+        <p class="mini_msg" id="notifyMsg" role="status" hidden></p>
+        <button class="auction_btn" type="submit">Notify me</button>
+      </form>
+    </dialog>
     <script src="../JS/api.js"></script>
     <script src="../JS/books.js"></script>
     <script src="../JS/home.js"></script>
+    <script src="../JS/shelf.js"></script>
+    <script src="../JS/auction.js"></script>
   </body>
 </html>

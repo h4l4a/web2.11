@@ -183,7 +183,7 @@ async function openBook(id) {
       return tr;
     }),
   );
-
+  modal.classList.toggle("is-auction", !!b.auction); // auction books: no price / cart
   setFav($("bmFav"), store.get(KEYS.wish, []).includes(currentId));
   $("bmCart").classList.remove("is-added");
   const q = $("bmQty");

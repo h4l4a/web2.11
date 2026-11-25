@@ -23,11 +23,85 @@
    Base styles
    ========================================================= */
 *, *::before, *::after { box-sizing: border-box; }
-html, body { margin: 0; overflow-x: hidden; }
+html, body { margin: 0; overflow-x: clip; }
 body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-body);
+}
+
+
+/* =========================================================
+   Navbar
+   ========================================================= */
+.site-nav {
+  position: sticky;
+  top: 0;
+  height: var(--nav-h);
+  z-index: 1000;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1024px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+/*--------------- Logo---------------------------------------- */
+.navbar__logo {
+  padding: 20px;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  text-decoration: none;
+}
+
+.navbar__links {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 36px;
+  list-style: none;
+}
+
+/* ---------- Links & actions ---------- */
+.navbar__links a,
+.navbar__actions a {
+  color: #1d1d1f;
+  font-family: "DM Sans", "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  text-decoration: none;
+  opacity: 0.7;
+  transition: opacity 0.3s;
+}
+
+.navbar__links a:hover,
+.navbar__actions a:hover {
+  opacity: 1;
+}
+
+.navbar__actions {
+  display: flex;
+  gap: 20px;
+}
+
+.navbar__actions i {
+  font-size: 14px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .navbar__links {
+    display: none;
+  }
 }
 
 /* ---------- Page background pattern (sits behind all content) ---------- */
@@ -71,12 +145,13 @@ h1 {
    Footer
    ========================================================= */
 footer {
-  position: fixed;
+  position: relative;
   left: 0;
   bottom: 0;
   width: 100%;
   background-color: rgba(241, 240, 240, 0.478);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
   backdrop-filter: saturate(180%) blur(20px);
   text-align: center;
 }

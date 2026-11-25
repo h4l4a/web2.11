@@ -651,3 +651,7 @@ body:has(dialog[open]) {
 .bm_buyrow.is-disabled .bm_cart:not(.is-added) .i-cart {
   opacity: 0;
 }
+
+/* Auction books: sold through bids, so no price / Add To Cart in the popup */
+.bookmodal.is-auction .bm_price,
+.bookmodal.is-auction .bm_buyrow { display: none; }

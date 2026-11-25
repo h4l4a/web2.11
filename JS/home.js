@@ -47,3 +47,33 @@
       '<p class="book_empty">Couldn’t load the books. Please refresh the page.</p>';
   }
 })();
+
+/* =========================================================
+   New releases popup
+   ========================================================= */
+(() => {
+  const ribbon = $("newRibbon");
+  const modal = $("newModal");
+  const grid = $("newGrid");
+  if (!ribbon || !modal || !grid) return;
+
+  initBookGrid(grid);
+  let loaded = false;
+
+  ribbon.addEventListener("click", async () => {
+    modal.showModal();
+    if (loaded) return;
+    try {
+      renderBooks(grid, await getNewReleases());
+      loaded = true;
+    } catch (err) {
+      console.error(err);
+      grid.innerHTML = '<p class="book_empty">Couldn’t load the new releases.</p>';
+    }
+  });
+
+  /* Close: click the backdrop or the ribbon on the popup */
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal || e.target.closest(".new_ribbon--close")) modal.close();
+  });
+})();

@@ -15,7 +15,7 @@ const SAMPLE_BOOKS = [
     description: `خلال رحلة إلى براغ لإلقاء محاضرة، يجد روبرت لانغدون نفسه متورطًا في دوامة من الغموض عندما تختفي العالمة المرموقة كاثرين سولومون من غرفتهما في الفندق بشكل غامض، بعيدًا عن وطنه وعن محيطه المألوف. المدينة العريقة، براغ، التي امتزجت تاريخها بالأساطير والأسرار على مدى ألفي عام، تصبح مسرحًا لأحداث مشوقة تحركها مؤامرات خفية وطيف من ماضي المدينة المظلم يراقب كل خطوة.
 بين شوارعها الضيقة وقصورها القديمة، يكتشف لانغدون شبكة من الرموز والألغاز التي تقوده إلى مدينة سرية مخفية في وضح النهار، مدينة احتفظت بأسرارها قرونًا طويلة ولن تفصح عنها بسهولة. في مواجهة تهدد فيها كل المعارف التي يعتز بها، سيضطر لانغدون إلى استثمار كل خبراته ومعارفه الغامضة لفك شفرة المؤامرة وإنقاذ كاثرين قبل أن تُبتلع في دوامة الخيانة والخطر، وليكون صراعهم في قلب هذه المدينة القديمة اختبارًا حقيقيًا لعبقريته وشجاعته، في مغامرة تشهد صراعًا بين التاريخ والحداثة، بين المعرفة والقوة، وبين الخداع والحقيقة.
 "انغمس في مغامرة دان براون الجديدة، حيث الرموز القديمة والخيانة الغامضة تصنع سباقًا مثيرًا لإنقاذ ما هو أعز على قلبك… هل تجرؤ على كشف الأسرار؟"`,
-stock: 5,
+stock: 10,
   },
   {
     id: 2,
@@ -52,7 +52,7 @@ stock: 0,
 لم يكونوا يدركون أن الأبواب مفتوحة وبإمكانهم الفرار، فقد ألفوا هذه الزنازين وصنعها لهم أحباؤهم (آباء، أمهات، أو رموز مجتمعية) باسم الحب أو المصلحة.
 حتى تجاسر أحدهم يوماً ودفع الباب لينفرج ودخل نور التعافي، ثم خرج للممر وصاح في المحبوسين أن الحياة خارج الأقفاص ممكنة وليست محرّمة عليهم.
 حينها فُتحت الأبواب وخرج الحبيسون ليلتقوا في رحلة الهروب من "السجن الناعم"، ونقشوا حكايات تشافيهم على الجدران لتكون دليلاً للهروب لكل من يلقي به القدر في سجن كهذا، ومن تلك النقوش وُلد هذا الكتاب.`,
-stock: 1,
+stock: 20,
   },
 ];
 
@@ -68,5 +68,82 @@ async function getBook(id) {
   // const res = await fetch('api/book.php?id=' + encodeURIComponent(id));
   // if (!res.ok) throw new Error('Request failed');
   // return await res.json();
-  return SAMPLE_BOOKS.find((b) => String(b.id) === String(id)) ?? null;
+  return [...SAMPLE_BOOKS, SAMPLE_AUCTION_BOOK].find((b) => String(b.id) === String(id)) ?? null;
+}
+
+/* New releases: books added in the last 30 days.
+   Backend later: SELECT ... FROM books
+                  WHERE created_at >= NOW() - INTERVAL 30 DAY
+                  ORDER BY created_at DESC LIMIT ?                         */
+async function getNewReleases(limit = 8) {
+  // const res = await fetch("api/new-releases.php?days=30&limit=" + limit);
+  // if (!res.ok) throw new Error("Request failed");
+  // return await res.json();
+  return SAMPLE_BOOKS.slice(0, limit);
+}
+
+/* =========================================================
+   Auction (sample data)
+   ========================================================= */
+const DEMO_AUCTION_LIVE = true; // false = preview the "no live auction" state
+
+/* The auctioned book. getBook() also finds it, so the details popup works */
+const SAMPLE_AUCTION_BOOK = {
+  id: 101,
+  auction: true, // hides the price and "Add To Cart" in the popup
+  title: "The Harvard Classics",
+  author: "Charles W. Eliot",
+  cover: "../assets/image/auction/live-book.jpg",
+  pages: 420,
+  year: 1910,
+  publisher: "P.F. Collier & Son",
+  language: "English",
+  category: "Rare Books",
+  description: "Deluxe edition in its original binding. Put the real description here.",
+};
+
+let sampleAuction = {
+  id: 1,
+  bookId: SAMPLE_AUCTION_BOOK.id,
+  title: SAMPLE_AUCTION_BOOK.title,
+  cover: SAMPLE_AUCTION_BOOK.cover,
+  currentBid: 15,
+  minIncrement: 1,
+  endsAt: new Date(Date.now() + (102 * 60 + 30) * 1000).toISOString(), // 24h after it is created, later
+};
+
+/* The live auction, or null when there is none.
+   serverNow = the server's clock (the timer is calculated from it) */
+async function getAuction() {
+  // const res = await fetch("api/auction.php");
+  // if (!res.ok) throw new Error("Request failed");
+  // return await res.json();
+  return DEMO_AUCTION_LIVE ? { ...sampleAuction, serverNow: new Date().toISOString() } : null;
+}
+
+/* The server decides everything (login, minimum bid, ended or not).
+   On refusal it answers { code: "LOGIN" | "LOW_BID" | "ENDED", currentBid } */
+async function placeBid(auctionId, amount) {
+  // const res = await fetch("api/bid.php", {
+  //   method: "POST",
+  //   headers: { "Content-Type": "application/json" },
+  //   body: JSON.stringify({ auctionId, amount }),
+  // });
+  // const data = await res.json();
+  // if (!res.ok) throw Object.assign(new Error(data.message), { code: data.code, currentBid: data.currentBid });
+  // return data; // { currentBid }
+  if (amount < sampleAuction.currentBid + sampleAuction.minIncrement) {
+    throw Object.assign(new Error("Low bid"), { code: "LOW_BID", currentBid: sampleAuction.currentBid });
+  }
+  sampleAuction.currentBid = amount;
+  return { currentBid: amount };
+}
+
+async function subscribeAuctionAlerts(email) {
+  // const res = await fetch("api/auction-alerts.php", {
+  //   method: "POST",
+  //   headers: { "Content-Type": "application/json" },
+  //   body: JSON.stringify({ email }),
+  // });
+  // if (!res.ok) throw new Error("Request failed");
 }
