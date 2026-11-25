@@ -1,0 +1,64 @@
+
+const navbar = document.querySelector(".site-nav");
+const navToggle = document.getElementById("navToggle");
+const navLinks = document.getElementById("navLinks");
+
+navToggle.addEventListener("click", () => {
+
+  const isOpen = navLinks.classList.toggle("is-open");
+
+  navToggle.setAttribute("aria-expanded", isOpen);
+
+  navToggle.setAttribute(
+    "aria-label",
+    isOpen ? "Close navigation menu" : "Open navigation menu"
+  );
+
+  navToggle.innerHTML = isOpen
+    ? '<i class="fa-solid fa-xmark"></i>'
+    : '<i class="fa-solid fa-bars"></i>';
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    navLinks.classList.remove("is-open");
+
+    navToggle.setAttribute("aria-expanded", "false");
+
+    navToggle.setAttribute(
+      "aria-label",
+      "Open navigation menu"
+    );
+
+    navToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+
+  });
+
+});
+
+window.addEventListener("scroll", () => {
+
+  navbar.classList.toggle("is-scrolled", window.scrollY > 50);
+
+});
+
+// Navbar cart icon
+const navbarCart = document.querySelector(".navbar__cart .i-cart");
+
+if (navbarCart) {
+  navbarCart.innerHTML = `
+    <svg viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true">
+      <circle cx="9" cy="21" r="1"/>
+      <circle cx="20" cy="21" r="1"/>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+    </svg>
+  `;
+}

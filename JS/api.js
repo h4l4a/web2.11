@@ -15,7 +15,7 @@ const SAMPLE_BOOKS = [
     description: `خلال رحلة إلى براغ لإلقاء محاضرة، يجد روبرت لانغدون نفسه متورطًا في دوامة من الغموض عندما تختفي العالمة المرموقة كاثرين سولومون من غرفتهما في الفندق بشكل غامض، بعيدًا عن وطنه وعن محيطه المألوف. المدينة العريقة، براغ، التي امتزجت تاريخها بالأساطير والأسرار على مدى ألفي عام، تصبح مسرحًا لأحداث مشوقة تحركها مؤامرات خفية وطيف من ماضي المدينة المظلم يراقب كل خطوة.
 بين شوارعها الضيقة وقصورها القديمة، يكتشف لانغدون شبكة من الرموز والألغاز التي تقوده إلى مدينة سرية مخفية في وضح النهار، مدينة احتفظت بأسرارها قرونًا طويلة ولن تفصح عنها بسهولة. في مواجهة تهدد فيها كل المعارف التي يعتز بها، سيضطر لانغدون إلى استثمار كل خبراته ومعارفه الغامضة لفك شفرة المؤامرة وإنقاذ كاثرين قبل أن تُبتلع في دوامة الخيانة والخطر، وليكون صراعهم في قلب هذه المدينة القديمة اختبارًا حقيقيًا لعبقريته وشجاعته، في مغامرة تشهد صراعًا بين التاريخ والحداثة، بين المعرفة والقوة، وبين الخداع والحقيقة.
 "انغمس في مغامرة دان براون الجديدة، حيث الرموز القديمة والخيانة الغامضة تصنع سباقًا مثيرًا لإنقاذ ما هو أعز على قلبك… هل تجرؤ على كشف الأسرار؟"`,
-stock: 10,
+stock: 50,
   },
   {
     id: 2,
@@ -88,29 +88,7 @@ async function getNewReleases(limit = 8) {
 const DEMO_AUCTION_LIVE = true; // false = preview the "no live auction" state
 
 /* The auctioned book. getBook() also finds it, so the details popup works */
-const SAMPLE_AUCTION_BOOK = {
-  id: 101,
-  auction: true, // hides the price and "Add To Cart" in the popup
-  title: "The Harvard Classics",
-  author: "Charles W. Eliot",
-  cover: "../assets/image/auction/live-book.jpg",
-  pages: 420,
-  year: 1910,
-  publisher: "P.F. Collier & Son",
-  language: "English",
-  category: "Rare Books",
-  description: "Deluxe edition in its original binding. Put the real description here.",
-};
 
-let sampleAuction = {
-  id: 1,
-  bookId: SAMPLE_AUCTION_BOOK.id,
-  title: SAMPLE_AUCTION_BOOK.title,
-  cover: SAMPLE_AUCTION_BOOK.cover,
-  currentBid: 15,
-  minIncrement: 1,
-  endsAt: new Date(Date.now() + (102 * 60 + 30) * 1000).toISOString(), // 24h after it is created, later
-};
 
 /* The live auction, or null when there is none.
    serverNow = the server's clock (the timer is calculated from it) */
