@@ -62,3 +62,41 @@ if (navbarCart) {
     </svg>
   `;
 }
+
+// Categories dropdown
+const categoryItem = document.querySelector(".nav-category");
+const categoryToggle = document.querySelector(".category-toggle");
+
+categoryToggle?.addEventListener("click", () => {
+  categoryItem.classList.toggle("is-open");
+});
+
+// Close dropdown when clicking outside
+document.addEventListener("click", (e) => {
+  if (categoryItem && !categoryItem.contains(e.target)) {
+    categoryItem.classList.remove("is-open");
+  }
+});
+document.getElementById("subscribeForm")
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("subscribeForm");
+  const emailInput = document.getElementById("emailInput");
+  const emailMsg = document.getElementById("emailMsg");
+
+  if (!form) return;
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    const email = emailInput.value.trim();
+    const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!isValid) {
+      emailMsg.textContent = "Please enter a valid email address.";
+      emailMsg.style.color = "red";
+    } else {
+      emailMsg.textContent = "Subscribed successfully!";
+      emailMsg.style.color = "#41d224";
+      emailInput.value = "";
+    }
+  });
+});
