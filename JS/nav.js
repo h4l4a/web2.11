@@ -62,3 +62,18 @@ if (navbarCart) {
     </svg>
   `;
 }
+
+// Categories dropdown
+const categoryItem = document.querySelector(".nav-category");
+const categoryToggle = document.querySelector(".category-toggle");
+
+categoryToggle?.addEventListener("click", () => {
+  categoryItem.classList.toggle("is-open");
+});
+
+// Close dropdown when clicking outside
+document.addEventListener("click", (e) => {
+  if (categoryItem && !categoryItem.contains(e.target)) {
+    categoryItem.classList.remove("is-open");
+  }
+});
