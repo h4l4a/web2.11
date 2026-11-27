@@ -762,3 +762,7 @@ gap: 0;
   .cd-item img { width: 56px; }
   .cd-qty, .cd-line { grid-column: 2; justify-self: start; }
 }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px; /* a bit more than the navbar height */
+}

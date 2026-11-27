@@ -102,11 +102,34 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 
+// Scroll to the #section in the link after the page has finished loading
+window.addEventListener("load", () => {
+  const id = location.hash.slice(1);
+  if (!id) return;
+  setTimeout(() => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+  }, 300);
+});
 
 
 
 
 
+
+
+
+
+
+
+// index.html#new opens the New Releases popup
+function openNewReleases() {
+  if (location.hash !== "#new") return;
+  document.getElementById("newRibbon")?.click();
+  // clear the #new so clicking the link again works
+  history.replaceState(null, "", location.pathname + location.search);
+}
+window.addEventListener("load", () => setTimeout(openNewReleases, 400));
+window.addEventListener("hashchange", openNewReleases);
 
 
 

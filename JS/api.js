@@ -205,6 +205,62 @@ async function getAuction() {
   return DEMO_AUCTION_LIVE ? { ...sampleAuction, serverNow: new Date().toISOString() } : null;
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Past auctions. Backend later: SELECT ... WHERE ends_at < NOW()
+   bidders = different people who bid, bids = total number of bids */
+const SAMPLE_PAST_AUCTIONS = [
+  { id: 90, title: "Encyclopaedia Britannica, 11th Edition", cover: "../assets/image/auction/past-1.jpg",
+    endedAt: daysAgo(12), finalBid: 210, bidders: 21, bids: 58 },
+  { id: 89, title: "Arabian Nights, Illustrated Edition", cover: "../assets/image/auction/past-2.jpg",
+    endedAt: daysAgo(40), finalBid: 120, bidders: 9, bids: 22 },
+  { id: 88, title: "The Complete Works of Shakespeare (1923)", cover: "../assets/image/auction/past-3.jpg",
+    endedAt: daysAgo(75), finalBid: 85, bidders: 14, bids: 37 },
+];
+
+async function getPastAuctions() {
+  // const res = await fetch("api/past-auctions.php");
+  // if (!res.ok) throw new Error("Request failed");
+  // return await res.json();
+  return SAMPLE_PAST_AUCTIONS;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* The server decides everything (login, minimum bid, ended or not).
    On refusal it answers { code: "LOGIN" | "LOW_BID" | "ENDED", currentBid } */
 async function placeBid(auctionId, amount) {

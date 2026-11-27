@@ -201,5 +201,46 @@
     }),
   );
 
+
+   /* ---------- Past auctions popup ---------- */
+  const pastModal = $("pastModal");
+  const pastList = $("pastList");
+
+  if (pastModal && pastList) {
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const when = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+
+    async function openPast(e) {
+      e?.preventDefault(); // stops the link from leaving the page
+      pastList.innerHTML = '<p class="past_empty">Loading…</p>';
+      pastModal.showModal();
+      try {
+        const items = await getPastAuctions();
+        pastList.innerHTML = items.length
+          ? items.map((a) => `
+            <article class="past_item">
+              <img src="${esc(a.cover)}" alt="" onerror="this.remove()">
+              <div class="past_info">
+                <h3 dir="auto">${esc(a.title)}</h3>
+                <p class="past_date">Ended ${when(a.endedAt)}</p>
+                <ul class="past_stats">
+                  <li><b>${fmt(a.finalBid)} JOD</b><span>Winning bid</span></li>
+                  <li><b>${a.bidders}</b><span>People bid</span></li>
+                  <li><b>${a.bids}</b><span>Total bids</span></li>
+                </ul>
+              </div>
+            </article>`).join("")
+          : '<p class="past_empty">No past auctions yet.</p>';
+      } catch (err) {
+        console.error(err);
+        pastList.innerHTML = '<p class="past_empty">Couldn’t load past auctions. Please try again.</p>';
+      }
+    }
+
+    // the small button (live auction) and the link (no live auction) open the same popup
+    $("pastBtn")?.addEventListener("click", openPast);
+    $("pastLink")?.addEventListener("click", openPast);
+  }
+
   load();
 })();
