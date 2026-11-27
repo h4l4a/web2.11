@@ -92,7 +92,7 @@ const mk = (id, title, author, slug, price, year, language, publisher, sold, sto
   author,
   translator: "",
   price,
-  cover: `../assets/image/home/book${(id % 3) + 1}.jpg`,
+  cover: `../assets/image/cov.jpg`,
   pages,
   year,
   publisher,
@@ -176,7 +176,7 @@ const SAMPLE_AUCTION_BOOK = {
   auction: true, // hides the price and "Add To Cart" in the popup
   title: "The Harvard Classics",
   author: "Charles W. Eliot",
-  cover: "../assets/image/auction/live-book.jpg",
+  cover: "../assets/image/home/live-book.jpg",
   pages: 420,
   year: 1910,
   publisher: "P.F. Collier & Son",

@@ -406,100 +406,80 @@ right: var(--pad-x);
 }
 
 /* ---------- Shelf ---------- */
+/* wraps books + platform so they scale together */
 .shelf {
+  zoom: clamp(
+    0.15,
+    calc(0.15 + ((100vw - 320px) / 1180px) * 0.35),
+    0.5
+  );
+
+  width: fit-content;
+  margin-inline-start: auto;
+  margin-inline-end: 0;
+  margin-top: clamp(3rem, 5vw, 4.5rem);
+
+  transform: translateX(calc(var(--pad-x) * -1 - 2rem));
+}
+
+.image-container {
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
   position: relative;
-  width: min(100%, 82rem);
-  margin: clamp(1.5rem, 4vw, 3rem) auto 0;
-  aspect-ratio: 13 / 7; /* the script sets the exact ratio from CANVAS */
-}
-.shelf_base,
-.shelf_video,
-.shelf_books {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.shelf_base,
-.shelf_video {
-  display: block;
-  object-fit: contain;
-}
-/* before the video ends: only the video is visible */
-.shelf_base { opacity: 0; }
-.shelf_books { visibility: hidden; }
-/* after: the video is swapped for the base image + clickable books (instant) */
-.shelf.is-ready .shelf_base { opacity: 1; }
-.shelf.is-ready .shelf_video { visibility: hidden; }
-.shelf.is-ready .shelf_books { visibility: visible; }
-
-/* ---------- Shelf books ---------- */
-.shelf_book {
-  position: absolute;
-  display: block;
-  -webkit-tap-highlight-color: transparent;
-}
-.shelf_book:hover,
-.shelf_book:focus-visible { z-index: 3; }
-.shelf_book:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 4px;
-}
-.shelf_label { /* text for screen readers (the name is also drawn on the spine) */
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  z-index: 2; /* books are always above the platform */
 }
 
-/* The link box stays still; only .shelf_art moves, so the hover never flickers */
-.shelf_art {
-  position: absolute;
-  inset: 0;
-  transform-origin: 50% 100%;
-  transition: transform 0.45s var(--ease-spring), filter 0.35s ease;
-}
-.shelf_rest,
-.shelf_out {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
+.image-container img {
+  width: auto;
   height: auto;
-  display: block;
-  -webkit-user-drag: none;
-  user-select: none;
-  transition: opacity 0.25s;
-}
-.shelf_out {
-  opacity: 0;
-  pointer-events: none;
+  position: relative;
 }
 
-/* Pull the book towards you. With a "-out" picture it also swaps to it */
-.shelf_book:focus-visible .shelf_art {
-  transform: translateY(-3%) scale(1.05);
-  filter: drop-shadow(0 0.9rem 1rem rgba(0, 0, 0, 0.28));
-}
-.shelf_book:focus-visible .shelf_out { opacity: 1; }
-.shelf_book.has-out:focus-visible .shelf_rest { opacity: 0; }
-
-@media (hover: hover) {
-  .shelf_book:hover .shelf_art {
-    transform: translateY(-3%) scale(1.05);
-    filter: drop-shadow(0 0.9rem 1rem rgba(0, 0, 0, 0.28));
-  }
-  .shelf_book:hover .shelf_out { opacity: 1; }
-  .shelf_book.has-out:hover .shelf_rest { opacity: 0; }
+.lift-img {
+  transition: transform 0.5s ease-out;
 }
 
-/* ?debug shows the clickable boxes */
-.shelf.is-debug .shelf_book {
-  outline: 2px dashed var(--heart);
-  background: rgba(226, 71, 93, 0.1);
+.lift-img:hover {
+  transform: translateY(-80px);
+  filter: brightness(1.2) drop-shadow(0 0 15px rgba(255, 219, 120, 0.385));
 }
+
+/* PLATFORM: no hover, no transition, sits behind the books */
+.platform {
+  display: block; /* removes the tiny gap under images */
+  position: relative;
+  z-index: 0; /* lower than the books */
+  margin-top: -80rem; /* how far the books sink into the platform */
+  margin-left: -30em;
+  pointer-events: none; /* hovering it does nothing */
+}
+
+/* GAP BEFORE EACH BOOK (positive = gap, negative = overlap) */
+.b1 {
+  margin-left: 200px;
+} /* science */
+.b2 {
+  margin-left: -70px;
+} /* self */
+.b3 {
+  margin-left: -10px;
+} /* business */
+.b4 {
+  margin-left: -5px;
+} /* religion */
+.b5 {
+  margin-left: -30px;
+} /* history */
+.b6 {
+  margin-left: -20px;
+} /* fiction */
+.b7 {
+  margin-left: -20px;
+} /* kids */
+.b8 {
+  margin-left: -13px;
+} /* notebook */
 
 /* =========================================================
    New releases popup
@@ -562,9 +542,30 @@ right: var(--pad-x);
   margin: 0.9rem 0 0;
   font-size: clamp(0.9rem, 1.3vw, 1.15rem);
 }
+
 .newmodal .book_grid {
-  --card-w: clamp(6rem, 22vw, 14.5rem);
+  --card-w: clamp(5rem, 12vw, 10rem);
+
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(0.6rem, 2vw, 1.8rem);
+
   margin-top: clamp(1.2rem, 3vw, 2.2rem);
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .newmodal .book_grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+  .newmodal .book_grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.8rem;
+  }
 }
 
 /* the ribbon on the popup = close button, sticking out of the top-right corner */
@@ -572,15 +573,6 @@ right: var(--pad-x);
   width: clamp(4rem, 8vw, 7rem);
   top: -1.6rem;
   right: -0.3rem;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .new_ribbon,
-  .shelf_art,
-  .shelf_rest,
-  .shelf_out { transition: none; }
-  .newmodal[open],
-  .newmodal::backdrop { animation: none; }
 }
 
 /* =========================================================
