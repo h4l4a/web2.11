@@ -207,3 +207,24 @@
 .msg.error, .msg.invalid { color: var(--heart); }
 .msg.success, .msg.ok, .msg.valid { color: #4d7a1f; }
 .fld input.error, .fld input.invalid { border-color: var(--heart); }
+
+
+
+
+
+
+
+
+.steps li {
+  font-size: 12px;
+  padding: 0 4px;
+}
+.order .ohead,
+.order .steps {
+  width: 100%;
+}
+
+.order .steps {
+  max-width: 560px; /* stops it stretching too far on wide screens */
+  margin: 14px 0 6px;
+}
