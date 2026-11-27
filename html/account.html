@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account | UniBooks</title>
+</head>
+<body>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/books.css" />
+    <link rel="stylesheet" href="../css/home.css" />
+    <link rel="stylesheet" href="../css/account.css" />
+    <script src="../JS/account.js"></script>
+  </head>
+
+  <body>
+    
+    <!-- Navigation -->
+
+    <nav class="site-nav">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo gradiant"> UniBooks </a>
+
+        <ul class="navbar__links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+                <li class="nav-category">
+            <button class="category-toggle" type="button">
+              Categories
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <ul class="category-dropdown">
+              <li>
+                <a href="search.html?category=fiction-novels"
+                  >Fiction & Novels</a
+                >
+              </li>
+              <li>
+                <a href="search.html?category=self-development"
+                  >Self-Development</a
+                >
+              </li>
+              <li>
+                <a href="search.html?category=business-finance"
+                  >Business & Finance</a
+                >
+              </li>
+              <li><a href="search.html?category=religion">Religion</a></li>
+              <li>
+                <a href="search.html?category=history-politics"
+                  >History & Politics</a
+                >
+              </li>
+              <li>
+                <a href="search.html?category=science-tech">Science & Tech</a>
+              </li>
+              <li><a href="search.html?category=kids-ya">Kids & YA</a></li>
+              <li><a href="search.html?category=notebook">Notebook</a></li>
+            </ul>
+          </li>
+          <li><a href="auction.html">Auction</a></li>
+          <li><a href="arrivials.html">New Arrivals</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+
+        <div class="navbar__actions">
+          <a href="search.html" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </a>
+          <a href="account.html" aria-label="Account">
+              <i class="fa-regular fa-user"></i>
+            </a>
+          <a href="cart.html" aria-label="Cart" class="navbar__cart">
+            <span class="i-cart"></span>
+          </a>
+
+          <button
+            class="navbar__toggle"
+            id="navToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav> 
+
+
+  <!-- ===== ACCOUNT PAGE: p ===== -->
+<main class="acc">
+  <input type="radio" name="view" id="v-in" class="acc-r" checked>
+  <input type="radio" name="view" id="v-acc" class="acc-r">
+
+  <!-- ================= LOGGED OUT: SIGN IN / CREATE ACCOUNT ================= -->
+  <section class="auth">
+    <div class="auth-card">
+      <input type="radio" name="auth" id="a-in" class="acc-r" checked>
+      <input type="radio" name="auth" id="a-up" class="acc-r">
+
+      <div class="auth-side">
+        <h2>Welcome to UniBooks</h2>
+        <p>Your library, your orders and your rare finds in one place.</p>
+        <ul>
+          <li><i class="fa-solid fa-heart"></i> Save your favorite books</li>
+          <li><i class="fa-solid fa-truck"></i> Track every order</li>
+          <li><i class="fa-solid fa-crown"></i> Earn points and perks</li>
+        </ul>
+      </div>
+
+      <div class="auth-main">
+        <div class="auth-tabs">
+          <label for="a-in">Sign in</label>
+          <label for="a-up">Create account</label>
+        </div>
+
+        <!-- Sign in -->
+        <form class="f f-in" id="loginForm" action="#" novalidate>
+          <label class="fld">Email<input type="email" id="loginEmail" placeholder="you@email.com" autocomplete="email" required></label>
+          <p class="msg" id="loginMsg"></p>
+          <label class="fld">Password<input type="password" placeholder="••••••••" autocomplete="current-password"></label>
+          <div class="row">
+            <label class="chk"><input type="checkbox"> Remember me</label>
+            <a href="#">Forgot password?</a>
+          </div>
+          <!-- demo: swap this label for a real <button type="submit"> when you connect a backend -->
+          <label for="v-acc" class="btn" role="button">Sign in</label>
+          <p class="or"><span>or continue with</span></p>
+          <div class="social">
+            <a href="#"><i class="fa-brands fa-google"></i> Google</a>
+            <a href="#"><i class="fa-brands fa-apple"></i> Apple</a>
+          </div>
+        </form>
+
+        <!-- Create account -->
+        <form class="f f-up" id="signupForm" action="#" novalidate>
+          <label class="fld">Full name<input type="text" placeholder="Your name" autocomplete="name"></label>
+          <label class="fld">Email<input type="email" id="signupEmail" placeholder="you@email.com" autocomplete="email" required></label>
+          <p class="msg" id="signupMsg"></p>
+          <label class="fld">Password<input type="password" placeholder="At least 8 characters" autocomplete="new-password"></label>
+          <label class="chk"><input type="checkbox"> I agree to the Terms and Privacy Policy</label>
+          <label for="v-acc" class="btn" role="button">Create account</label>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOGGED IN: DASHBOARD ================= -->
+  <section class="dash">
+    <input type="radio" name="tab" id="t-orders" class="acc-r" checked>
+    <input type="radio" name="tab" id="t-recent" class="acc-r">
+    <input type="radio" name="tab" id="t-favs" class="acc-r">
+    <input type="radio" name="tab" id="t-member" class="acc-r">
+    <input type="radio" name="tab" id="t-set" class="acc-r">
+
+    <header class="hero1">
+      <div class="av">LH</div>
+      <div class="who">
+        <h1>Welcome back!</h1>
+        <p>Member since March 2024</p>
+      </div>
+      <span class="badge"><i class="fa-solid fa-crown"></i> Bookworm</span>
+      <ul class="stats">
+        <li><b>12</b>Orders</li>
+        <li><b>3</b>Favorites</li>
+        <li><b>1,240</b>Points</li>
+      </ul>
+    </header>
+
+    <div class="layout">
+      <nav class="side" aria-label="Account sections">
+        <label for="t-orders"><i class="fa-solid fa-box"></i> My Orders</label>
+        <label for="t-recent"><i class="fa-solid fa-clock-rotate-left"></i> Recently Bought</label>
+        <label for="t-favs"><i class="fa-solid fa-heart"></i> Favorites</label>
+        <label for="t-member"><i class="fa-solid fa-crown"></i> Membership</label>
+        <label for="t-set"><i class="fa-solid fa-gear"></i> Settings</label>
+        <label for="v-in" class="out"><i class="fa-solid fa-right-from-bracket"></i> Log out</label>
+      </nav>
+
+      <div class="panels">
+
+        <!-- MY ORDERS -->
+        <article class="panel p-orders">
+          <h2>My Orders</h2>
+
+          <div class="card track">
+            <div class="ohead"><b>Order #UB-20418</b><span class="chip ship">Shipped</span></div>
+            <p class="muted">Expected delivery: 29 Nov 2026</p>
+            <ol class="steps">
+              <li class="done">Placed</li>
+              <li class="done">Packed</li>
+              <li class="now">Shipped</li>
+              <li>Delivered</li>
+            </ol>
+          </div>
+
+          <div class="card order">
+            <div class="ohead"><b>Order #UB-20377</b><span class="chip ok">Delivered</span></div>
+            <p class="muted">12 Nov 2026 · 2 items · <b>26.50 JOD</b></p>
+            <div class="mini">
+              <span class="cov" style="--a:#2f4858;--b:#33658a">السلاحف لا تحلم بالطيران</span>
+              <span class="cov" style="--a:#6a4c93;--b:#1982c4"> طائر النمنمة </span>
+            </div>
+            <a href="#" class="btn sm">View order</a>
+          </div>
+
+          <div class="card order">
+            <div class="ohead"><b>Order #UB-20291</b><span class="chip ok">Delivered</span></div>
+            <p class="muted">2 Oct 2026 · 1 item · <b>10.00 JOD</b></p>
+            <div class="mini">
+              <span class="cov" style="--a:#5a7d3a;--b:#9fc16f">العلاج و الشفاء</span>
+            </div>
+            <a href="#" class="btn sm">View order</a>
+          </div>
+        </article>
+
+        <!-- RECENTLY BOUGHT -->
+        <article class="panel p-recent">
+          <h2>Recently Bought</h2>
+          <div class="grid">
+            <div class="card book">
+              <span class="cov" style="--a:#2f4858;--b:#33658a">السلاحف لا تحلم بالطيران</span>
+              <h3>السلاحف لا تحلم بالطيران</h3><p class="muted">Bought 12 Nov</p>
+              <a href="#" class="btn sm">Buy again</a>
+            </div>
+            <div class="card book">
+              <span class="cov" style="--a:#6a4c93;--b:#1982c4">طائر النمنمة</span>
+              <h3>طائر النمنمة</h3><p class="muted">Bought 12 Nov</p>
+              <a href="#" class="btn sm">Buy again</a>
+            </div>
+            <div class="card book">
+              <span class="cov" style="--a:#5a7d3a;--b:#9fc16f">العلاج و الشفاء</span>
+              <h3>العلاج و الشفاء</h3><p class="muted">Bought 2 Oct</p>
+              <a href="#" class="btn sm">Buy again</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- FAVORITES -->
+        <article class="panel p-favs">
+          <h2>Favorites</h2>
+          <div class="grid">
+            <div class="card book">
+              <span class="cov" style="--a:#b5651d;--b:#e9b44c">قوة الارادة</span>
+              <h3>قوة الارادة</h3><p class="muted">11.50 JOD</p>
+              <div class="acts"><a href="#" class="btn sm">Add to cart</a><i class="fa-solid fa-heart heart"></i></div>
+            </div>
+            <div class="card book">
+              <span class="cov" style="--a:#1d3557;--b:#457b9d">لالغاز الكلامية</span>
+              <h3>لالغاز الكلامية </h3><p class="muted">6.00 JOD</p>
+              <div class="acts"><a href="#" class="btn sm">Add to cart</a><i class="fa-solid fa-heart heart"></i></div>
+            </div>
+            <div class="card book">
+              <span class="cov" style="--a:#7b2d26;--b:#c8553d">سودوكو</span>
+              <h3>سودوكو</h3><p class="muted">8.50 JOD</p>
+              <div class="acts"><a href="#" class="btn sm">Add to cart</a><i class="fa-solid fa-heart heart"></i></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- MEMBERSHIP -->
+        <article class="panel p-member">
+          <h2>Membership</h2>
+          <div class="card tier">
+            <span class="badge"><i class="fa-solid fa-crown"></i> Bookworm</span>
+            <h3>1,240 points</h3>
+            <div class="bar"><i style="width:62%"></i></div>
+            <p class="muted">760 points to reach Collector</p>
+          </div>
+          <div class="plans">
+            <div class="card plan"><h3>Reader</h3><p class="price">Free</p><ul><li>Wishlist</li><li>Order tracking</li></ul></div>
+            <div class="card plan cur"><h3>Bookworm</h3><p class="price">3 JOD/mo</p><ul><li>Free shipping over 15 JOD</li><li>Double points</li></ul><span class="chip ok">Current plan</span></div>
+            <div class="card plan"><h3>Collector</h3><p class="price">7 JOD/mo</p><ul><li>Always free shipping</li><li>Early auction access</li></ul><a href="#" class="btn sm">Upgrade</a></div>
+          </div>
+        </article>
+
+        <!-- SETTINGS -->
+        <article class="panel p-set">
+          <h2>Settings</h2>
+          <form class="card f" action="#">
+            <h3>Personal info</h3>
+            <div class="two">
+              <label class="fld">Full name<input type="text" value="Lina Haddad"></label>
+              <label class="fld">Phone<input type="tel" value="+962 7 9000 0000"></label>
+            </div>
+            <label class="fld">Email<input type="email" value="lina@email.com"></label>
+            <label class="fld">Delivery address<input type="text" value="Abdoun, Amman, Jordan"></label>
+            <label class="chk"><input type="checkbox" checked> Email me about new arrivals and auctions</label>
+            <button type="submit" class="btn">Save changes</button>
+          </form>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+
+
+
+
+
+
+
+<!-- Footer navigation  =====================================    -->
+<footer> 
+      <div class="footerContainer">
+        <div class="mainfooter">
+          <!-- Brand (left) -->
+          <ul>
+            <li>
+              <p class="gradiant">UniBooks</p>
+              <p class="fedya">
+                Your ultimate gateway to digital<br />
+                shopping, rare auctions, and endless<br />
+                knowledge.
+              </p>
+            </li>
+          </ul>
+
+          <!-- Subscribe + social (right) -->
+          <ul class="subscribeBox">
+                <li><!-- Footer navigation explore -->
+      <nav class="footerNav">
+        <ul>
+          <li class="hfn"><p p>Explore</p></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="Categories.html">Categories</a></li>
+          <li><a href="bestsellers.html">Bestsellers</a></li>
+          <li><a href="auction.html">Live Auctions</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+        </ul>
+      </nav></li>
+        <li><!-- Footer navigation support -->
+      <nav class="footerNav">
+        <ul>
+          <li class="hfn"><p p>Support</p></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="FAQs.html">FAQs</a></li>
+          <li><a href="">Privacy Policy</a></li>
+          <li><a href=""></a></li>
+        </ul>
+      </nav></li>
+                          <li>
+                            <p class="fedya">Stay updated</p>
+                            <form id="subscribeForm" novalidate>
+                <input type="email" id="emailInput" placeholder="Your email address" required>
+                <button type="submit" class="btn">Subscribe</button>
+                <p id="emailMsg"></p>
+              </form>
+              
+              <div class="socialIcons">
+                <a href="#" aria-label="Facebook"
+                  ><i class="fa-brands fa-facebook"></i
+                ></a>
+                <a href="#" aria-label="X"
+                  ><i class="fa-brands fa-x-twitter"></i
+                ></a>
+                <a href="#" aria-label="Instagram"
+                  ><i class="fa-brands fa-instagram"></i
+                ></a>
+                <a href="#" aria-label="LinkedIn"
+                  ><i class="fa-brands fa-linkedin"></i
+                ></a>
+              </div>
+            </li>
+        
+          </ul>
+        </div>
+      </div>
+
+
+      <!-- Copyright -->
+      <div class="footerBottum">
+        <hr />
+        <p>&copy; 2024 UNIBOOKS. All rights reserved</p>
+      </div>
+    </footer>
+    <dialog class="bookmodal" id="bookModal" aria-labelledby="bmTitle">
+      <button class="bm_close" type="button" aria-label="Close">
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+
+      <div class="bm_body">
+        <div class="bm_side">
+          <div class="bm_cover"><img id="bmCover" alt="" /></div>
+          <p class="bm_price">
+            <span>Price:</span><strong id="bmPrice"></strong><span>JOD</span>
+          </p>
+          <div class="bm_buyrow">
+            <div class="bm_qty" role="group" aria-label="Quantity">
+              <button type="button" id="bmMinus" aria-label="Decrease quantity">
+                −
+              </button>
+              <input
+                id="bmQty"
+                type="text"
+                inputmode="numeric"
+                maxlength="2"
+                value="1"
+                lang="en"
+                dir="ltr"
+                aria-label="Quantity"
+              />
+              <button type="button" id="bmPlus" aria-label="Increase quantity">
+                +
+              </button>
+            </div>
+
+            <button class="bm_cart" id="bmCart" type="button">
+              <span class="t-add">Add To Cart</span>
+              <span class="bm_ico i-cart"></span>
+              <span class="bm_ico i-check"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bm_main">
+          <div class="bm_titlerow">
+            <h2 class="bm_title" id="bmTitle" dir="auto"></h2>
+            <button
+              class="book_fav bm_fav"
+              id="bmFav"
+              type="button"
+              aria-pressed="false"
+              aria-label="Add to wishlist"
+            ></button>
+          </div>
+          <div class="bm_sechead">
+            <h3>Description</h3>
+            <span aria-hidden="true"></span>
+          </div>
+          <p class="bm_desc" id="bmDesc" dir="auto"></p>
+        </div>
+
+        <div class="bm_tablewrap">
+          <table class="bm_table">
+            <tbody id="bmMeta"></tbody>
+          </table>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="newmodal" id="newModal" aria-labelledby="newTitle">
+      <div class="new_body">
+        <h2 class="new_title">
+          <a id="newTitle" href="new-arrivals.html">New Releases</a>
+        </h2>
+        <p class="new_sub">
+          Fresh off the digital press! Explore the latest addition to our
+          library.
+        </p>
+        <div class="book_grid book_grid--row" id="newGrid"></div>
+      </div>
+      <button
+        class="new_ribbon new_ribbon--close"
+        type="button"
+        aria-label="Close"
+      >
+        <img src="../assets/image/home/new.png" alt="" />
+      </button>
+    </dialog>
+    <dialog class="minimodal" id="bidModal" aria-labelledby="bidTitle">
+      <form class="mini_form" id="bidForm" novalidate>
+        <button class="mini_close" type="button" aria-label="Close">×</button>
+        <h2 id="bidTitle">Place a bid</h2>
+        <p class="mini_info">
+          Current bid: <strong id="bidCurrent"></strong> JOD<br />
+          Minimum bid: <strong id="bidMin"></strong> JOD
+        </p>
+        <div class="mini_quick" id="bidQuick"></div>
+        <label class="mini_field">
+          <span>Your bid (JOD)</span>
+          <input
+            id="bidAmount"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+          />
+        </label>
+        <p class="mini_msg" id="bidError" role="alert" hidden></p>
+        <button class="auction_btn" id="bidSubmit" type="submit">
+          Confirm bid
+        </button>
+      </form>
+    </dialog>
+
+    <dialog class="minimodal" id="notifyModal" aria-labelledby="notifyTitle">
+      <form class="mini_form" id="notifyForm" novalidate>
+        <button class="mini_close" type="button" aria-label="Close">×</button>
+        <h2 id="notifyTitle">Get notified</h2>
+        <p class="mini_info">
+          We’ll email you when the next rare book auction goes live.
+        </p>
+        <label class="mini_field">
+          <span>Email</span>
+          <input id="notifyEmail" type="email" autocomplete="email" />
+        </label>
+        <p class="mini_msg" id="notifyMsg" role="status" hidden></p>
+        <button class="auction_btn" type="submit">Notify me</button>
+      </form>
+    </dialog>
+    <script src="../JS/api.js"></script>
+    <script src="../JS/books.js"></script>
+    <script src="../JS/home.js"></script>
+    <script src="../JS/shelf.js"></script>
+    <script src="../JS/auction.js"></script>
+    <script src="../JS/nav.js"></script>
+    <script src="../JS/reviews.js"></script>
+</body>
+</html>

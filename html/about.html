@@ -14,12 +14,91 @@
       referrerpolicy="no-referrer"
     />
 
+    <nav class="site-nav">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo gradiant"> UniBooks </a>
+
+        <ul class="navbar__links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+                <li class="nav-category">
+            <button class="category-toggle" type="button">
+              Categories
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <ul class="category-dropdown">
+              <li>
+                <a href="search.html?category=fiction-novels"
+                  >Fiction & Novels</a
+                >
+              </li>
+              <li>
+                <a href="search.html?category=self-development"
+                  >Self-Development</a
+                >
+              </li>
+              <li>
+                <a href="search.html?category=business-finance"
+                  >Business & Finance</a
+                >
+              </li>
+              <li><a href="search.html?category=religion">Religion</a></li>
+              <li>
+                <a href="search.html?category=history-politics"
+                  >History & Politics</a
+                >
+              </li>
+              <li>
+                <a href="search.html?category=science-tech">Science & Tech</a>
+              </li>
+              <li><a href="search.html?category=kids-ya">Kids & YA</a></li>
+              <li><a href="search.html?category=notebook">Notebook</a></li>
+            </ul>
+          </li>
+          <li><a href="auction.html">Auction</a></li>
+          <li><a href="arrivials.html">New Arrivals</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+
+        <div class="navbar__actions">
+          <a href="search.html" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </a>
+          <a href="account.html" aria-label="Account">
+              <i class="fa-regular fa-user"></i>
+            </a>
+          <a href="cart.html" aria-label="Cart" class="navbar__cart">
+            <span class="i-cart"></span>
+          </a>
+
+          <button
+            class="navbar__toggle"
+            id="navToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav> 
     <!-- Styles -->
     <link rel="stylesheet" href="../css/style.css" />
   </head>
 
-  <body>
-    <footer>
+
+
+
+
+
+
+
+
+
+
+<!-- Footer navigation  =====================================    -->
+<footer> 
       <div class="footerContainer">
         <div class="mainfooter">
           <!-- Brand (left) -->
@@ -36,32 +115,56 @@
 
           <!-- Subscribe + social (right) -->
           <ul class="subscribeBox">
-            <li>
-              <p class="fedya">Stay updated</p>
-              <input type="email" placeholder="Your email address" />
-              <button class="btn">Subscribe</button>
-
+                <li><!-- Footer navigation explore -->
+      <nav class="footerNav">
+        <ul>
+          <li class="hfn"><p p>Explore</p></li>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="Categories.html">Categories</a></li>
+          <li><a href="bestsellers.html">Bestsellers</a></li>
+          <li><a href="auction.html">Live Auctions</a></li>
+          <li><a href="aboutus.html">About Us</a></li>
+        </ul>
+      </nav></li>
+        <li><!-- Footer navigation support -->
+      <nav class="footerNav">
+        <ul>
+          <li class="hfn"><p p>Support</p></li>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="FAQs.html">FAQs</a></li>
+          <li><a href="">Privacy Policy</a></li>
+          <li><a href=""></a></li>
+        </ul>
+      </nav></li>
+                          <li>
+                            <p class="fedya">Stay updated</p>
+                            <form id="subscribeForm" novalidate>
+                <input type="email" id="emailInput" placeholder="Your email address" required>
+                <button type="submit" class="btn">Subscribe</button>
+                <p id="emailMsg"></p>
+              </form>
+              
               <div class="socialIcons">
-                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-                <a href="#" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
-                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#" aria-label="Facebook"
+                  ><i class="fa-brands fa-facebook"></i
+                ></a>
+                <a href="#" aria-label="X"
+                  ><i class="fa-brands fa-x-twitter"></i
+                ></a>
+                <a href="#" aria-label="Instagram"
+                  ><i class="fa-brands fa-instagram"></i
+                ></a>
+                <a href="#" aria-label="LinkedIn"
+                  ><i class="fa-brands fa-linkedin"></i
+                ></a>
               </div>
             </li>
+        
           </ul>
         </div>
       </div>
 
-      <!-- Footer navigation -->
-      <nav class="footerNav">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="Categories.html">News</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="auction.html">Contact Us</a></li>
-          <li><a href="arrivials.html">Arrivials</a></li>
-        </ul>
-      </nav>
 
       <!-- Copyright -->
       <div class="footerBottum">
@@ -69,5 +172,146 @@
         <p>&copy; 2024 UNIBOOKS. All rights reserved</p>
       </div>
     </footer>
-  </body>
+    <dialog class="bookmodal" id="bookModal" aria-labelledby="bmTitle">
+      <button class="bm_close" type="button" aria-label="Close">
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+
+      <div class="bm_body">
+        <div class="bm_side">
+          <div class="bm_cover"><img id="bmCover" alt="" /></div>
+          <p class="bm_price">
+            <span>Price:</span><strong id="bmPrice"></strong><span>JOD</span>
+          </p>
+          <div class="bm_buyrow">
+            <div class="bm_qty" role="group" aria-label="Quantity">
+              <button type="button" id="bmMinus" aria-label="Decrease quantity">
+                −
+              </button>
+              <input
+                id="bmQty"
+                type="text"
+                inputmode="numeric"
+                maxlength="2"
+                value="1"
+                lang="en"
+                dir="ltr"
+                aria-label="Quantity"
+              />
+              <button type="button" id="bmPlus" aria-label="Increase quantity">
+                +
+              </button>
+            </div>
+
+            <button class="bm_cart" id="bmCart" type="button">
+              <span class="t-add">Add To Cart</span>
+              <span class="bm_ico i-cart"></span>
+              <span class="bm_ico i-check"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bm_main">
+          <div class="bm_titlerow">
+            <h2 class="bm_title" id="bmTitle" dir="auto"></h2>
+            <button
+              class="book_fav bm_fav"
+              id="bmFav"
+              type="button"
+              aria-pressed="false"
+              aria-label="Add to wishlist"
+            ></button>
+          </div>
+          <div class="bm_sechead">
+            <h3>Description</h3>
+            <span aria-hidden="true"></span>
+          </div>
+          <p class="bm_desc" id="bmDesc" dir="auto"></p>
+        </div>
+
+        <div class="bm_tablewrap">
+          <table class="bm_table">
+            <tbody id="bmMeta"></tbody>
+          </table>
+        </div>
+      </div>
+    </dialog>
+    <dialog class="newmodal" id="newModal" aria-labelledby="newTitle">
+      <div class="new_body">
+        <h2 class="new_title">
+          <a id="newTitle" href="new-arrivals.html">New Releases</a>
+        </h2>
+        <p class="new_sub">
+          Fresh off the digital press! Explore the latest addition to our
+          library.
+        </p>
+        <div class="book_grid book_grid--row" id="newGrid"></div>
+      </div>
+      <button
+        class="new_ribbon new_ribbon--close"
+        type="button"
+        aria-label="Close"
+      >
+        <img src="../assets/image/home/new.png" alt="" />
+      </button>
+    </dialog>
+    <dialog class="minimodal" id="bidModal" aria-labelledby="bidTitle">
+      <form class="mini_form" id="bidForm" novalidate>
+        <button class="mini_close" type="button" aria-label="Close">×</button>
+        <h2 id="bidTitle">Place a bid</h2>
+        <p class="mini_info">
+          Current bid: <strong id="bidCurrent"></strong> JOD<br />
+          Minimum bid: <strong id="bidMin"></strong> JOD
+        </p>
+        <div class="mini_quick" id="bidQuick"></div>
+        <label class="mini_field">
+          <span>Your bid (JOD)</span>
+          <input
+            id="bidAmount"
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+          />
+        </label>
+        <p class="mini_msg" id="bidError" role="alert" hidden></p>
+        <button class="auction_btn" id="bidSubmit" type="submit">
+          Confirm bid
+        </button>
+      </form>
+    </dialog>
+
+    <dialog class="minimodal" id="notifyModal" aria-labelledby="notifyTitle">
+      <form class="mini_form" id="notifyForm" novalidate>
+        <button class="mini_close" type="button" aria-label="Close">×</button>
+        <h2 id="notifyTitle">Get notified</h2>
+        <p class="mini_info">
+          We’ll email you when the next rare book auction goes live.
+        </p>
+        <label class="mini_field">
+          <span>Email</span>
+          <input id="notifyEmail" type="email" autocomplete="email" />
+        </label>
+        <p class="mini_msg" id="notifyMsg" role="status" hidden></p>
+        <button class="auction_btn" type="submit">Notify me</button>
+      </form>
+    </dialog>
+    <script src="../JS/api.js"></script>
+    <script src="../JS/books.js"></script>
+    <script src="../JS/home.js"></script>
+    <script src="../JS/shelf.js"></script>
+    <script src="../JS/auction.js"></script>
+    <script src="../JS/nav.js"></script>
+    <script src="../JS/reviews.js"></script>
+</body>
 </html>
