@@ -699,3 +699,66 @@ gap: 0;
         .b7 { margin-left: -20px; }   /* kids */
         .b8 { margin-left:-13px; }  /* notebook */
    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        /* =========================================================
+   Cart detail (shared) -- 
+   Classes: .cd-wrap .cd-list .cd-item .cd-qty .cd-sum .cd-btn
+   ========================================================= */
+.cd-wrap { display: grid; grid-template-columns: 1fr 300px; gap: 16px; align-items: start; }
+.cd-list { display: grid; gap: 12px; }
+.cd-item {
+  display: grid; grid-template-columns: 64px 1fr auto auto; gap: 14px; align-items: center;
+  padding: 12px 14px; background: #fff; border: 1px solid #eee; border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+.cd-item img { width: 64px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 3px 8px 8px 3px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18); }
+.cd-info h3 { margin: 0; font: 600 16px var(--font-display); text-align: left; }
+.cd-info p { margin: 2px 0 6px; color: #6b6b6b; font-size: 13px; }
+.cd-rm { padding: 0; border: 0; background: none; color: var(--heart); font: 700 12px var(--font-body); cursor: pointer; }
+.cd-rm:hover { text-decoration: underline; }
+.cd-qty { display: flex; align-items: center; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; }
+.cd-qty button { width: 30px; height: 32px; border: 0; background: #f7f7f3; font-size: 16px; cursor: pointer; }
+.cd-qty button:hover { background: #ecece4; }
+.cd-qty span { min-width: 30px; text-align: center; font-size: 14px; font-weight: 700; }
+.cd-line { min-width: 80px; text-align: right; font-size: 14px; }
+
+.cd-sum {
+  position: sticky; top: 90px; display: grid; gap: 10px; padding: 20px;
+  background: #fff; border: 1px solid #eee; border-radius: 16px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+}
+.cd-sum h3 { margin: 0 0 4px; font: 600 20px var(--font-display); text-align: left; }
+.cd-sum p { display: flex; justify-content: space-between; margin: 0; font-size: 14px; }
+.cd-sum .tot { padding-top: 10px; border-top: 1px solid #eee; font-size: 17px; font-weight: 700; }
+.cd-bar { height: 8px; border-radius: 99px; background: #eee; overflow: hidden; }
+.cd-bar i { display: block; height: 100%; border-radius: 99px; background: var(--green); transition: width 0.4s; }
+.cd-sum small { color: #6b6b6b; font-size: 12px; }
+.cd-btn {
+  display: block; padding: 12px; border: 0; border-radius: 8px; background: var(--green);
+  color: #fff; font: 700 15px var(--font-body); text-align: center; text-decoration: none; transition: background 0.25s;
+}
+.cd-btn:hover { background: var(--green-deep); }
+.cd-link { text-align: center; color: var(--green-deep); font-size: 13px; font-weight: 700; text-decoration: none; }
+.cd-empty { display: grid; gap: 12px; justify-items: center; padding: 48px 20px; background: #fff; border-radius: 16px; text-align: center; }
+.cd-empty i { font-size: 34px; color: #ccc; }
+.cd-empty h3 { margin: 0; font-family: var(--font-display); }
+.cd-empty .cd-btn { padding: 10px 24px; }
+
+@media (max-width: 860px) { .cd-wrap { grid-template-columns: 1fr; } .cd-sum { position: static; } }
+@media (max-width: 520px) {
+  .cd-item { grid-template-columns: 56px 1fr; }
+  .cd-item img { width: 56px; }
+  .cd-qty, .cd-line { grid-column: 2; justify-self: start; }
+}

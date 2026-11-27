@@ -95,7 +95,7 @@
           <a href="account.html" aria-label="Account">
               <i class="fa-regular fa-user"></i>
             </a>
-          <a href="cart.html" aria-label="Cart" class="navbar__cart">
+          <a href="account.html#cart" aria-label="Cart" class="navbar__cart">
             <span class="i-cart"></span>
           </a>
 
@@ -113,7 +113,24 @@
     </nav> 
 
 
-  <!-- ===== ACCOUNT PAGE: p ===== -->
+
+
+
+
+
+
+
+
+
+
+    
+
+
+
+    
+
+
+<!-- ===== ACCOUNT PAGE: paste this between </nav> and <footer> ===== -->
 <main class="acc">
   <input type="radio" name="view" id="v-in" class="acc-r" checked>
   <input type="radio" name="view" id="v-acc" class="acc-r">
@@ -130,7 +147,7 @@
         <ul>
           <li><i class="fa-solid fa-heart"></i> Save your favorite books</li>
           <li><i class="fa-solid fa-truck"></i> Track every order</li>
-          <li><i class="fa-solid fa-crown"></i> Earn points and perks</li>
+          <li><i class="fa-solid fa-crown"></i> Get member perks</li>
         </ul>
       </div>
 
@@ -149,8 +166,7 @@
             <label class="chk"><input type="checkbox"> Remember me</label>
             <a href="#">Forgot password?</a>
           </div>
-          <!-- demo: swap this label for a real <button type="submit"> when you connect a backend -->
-          <label for="v-acc" class="btn" role="button">Sign in</label>
+          <button type="submit" class="btn">Sign in</button>
           <p class="or"><span>or continue with</span></p>
           <div class="social">
             <a href="#"><i class="fa-brands fa-google"></i> Google</a>
@@ -165,7 +181,7 @@
           <p class="msg" id="signupMsg"></p>
           <label class="fld">Password<input type="password" placeholder="At least 8 characters" autocomplete="new-password"></label>
           <label class="chk"><input type="checkbox"> I agree to the Terms and Privacy Policy</label>
-          <label for="v-acc" class="btn" role="button">Create account</label>
+          <button type="submit" class="btn">Create account</button>
         </form>
       </div>
     </div>
@@ -176,8 +192,12 @@
     <input type="radio" name="tab" id="t-orders" class="acc-r" checked>
     <input type="radio" name="tab" id="t-recent" class="acc-r">
     <input type="radio" name="tab" id="t-favs" class="acc-r">
+    <input type="radio" name="tab" id="t-cart" class="acc-r">
     <input type="radio" name="tab" id="t-member" class="acc-r">
     <input type="radio" name="tab" id="t-set" class="acc-r">
+    <input type="radio" name="tab" id="t-o1" class="acc-r">
+    <input type="radio" name="tab" id="t-o2" class="acc-r">
+    <input type="radio" name="tab" id="t-o3" class="acc-r">
 
     <header class="hero1">
       <div class="av">LH</div>
@@ -187,9 +207,9 @@
       </div>
       <span class="badge"><i class="fa-solid fa-crown"></i> Bookworm</span>
       <ul class="stats">
-        <li><b>12</b>Orders</li>
-        <li><b>3</b>Favorites</li>
-        <li><b>1,240</b>Points</li>
+        <li><b id="stOrders">0</b>Orders</li>
+        <li><b id="stFavs">0</b>Favorites</li>
+        <li><b id="stCart">0</b>In cart</li>
       </ul>
     </header>
 
@@ -198,104 +218,33 @@
         <label for="t-orders"><i class="fa-solid fa-box"></i> My Orders</label>
         <label for="t-recent"><i class="fa-solid fa-clock-rotate-left"></i> Recently Bought</label>
         <label for="t-favs"><i class="fa-solid fa-heart"></i> Favorites</label>
+        <label for="t-cart"><i class="fa-solid fa-cart-shopping"></i> My Cart <span class="cnt" id="cartCnt"></span></label>
         <label for="t-member"><i class="fa-solid fa-crown"></i> Membership</label>
         <label for="t-set"><i class="fa-solid fa-gear"></i> Settings</label>
         <label for="v-in" class="out"><i class="fa-solid fa-right-from-bracket"></i> Log out</label>
       </nav>
 
       <div class="panels">
-
-        <!-- MY ORDERS -->
-        <article class="panel p-orders">
-          <h2>My Orders</h2>
-
-          <div class="card track">
-            <div class="ohead"><b>Order #UB-20418</b><span class="chip ship">Shipped</span></div>
-            <p class="muted">Expected delivery: 29 Nov 2026</p>
-            <ol class="steps">
-              <li class="done">Placed</li>
-              <li class="done">Packed</li>
-              <li class="now">Shipped</li>
-              <li>Delivered</li>
-            </ol>
-          </div>
-
-          <div class="card order">
-            <div class="ohead"><b>Order #UB-20377</b><span class="chip ok">Delivered</span></div>
-            <p class="muted">12 Nov 2026 · 2 items · <b>26.50 JOD</b></p>
-            <div class="mini">
-              <span class="cov" style="--a:#2f4858;--b:#33658a">السلاحف لا تحلم بالطيران</span>
-              <span class="cov" style="--a:#6a4c93;--b:#1982c4"> طائر النمنمة </span>
-            </div>
-            <a href="#" class="btn sm">View order</a>
-          </div>
-
-          <div class="card order">
-            <div class="ohead"><b>Order #UB-20291</b><span class="chip ok">Delivered</span></div>
-            <p class="muted">2 Oct 2026 · 1 item · <b>10.00 JOD</b></p>
-            <div class="mini">
-              <span class="cov" style="--a:#5a7d3a;--b:#9fc16f">العلاج و الشفاء</span>
-            </div>
-            <a href="#" class="btn sm">View order</a>
-          </div>
-        </article>
-
-        <!-- RECENTLY BOUGHT -->
-        <article class="panel p-recent">
-          <h2>Recently Bought</h2>
-          <div class="grid">
-            <div class="card book">
-              <span class="cov" style="--a:#2f4858;--b:#33658a">السلاحف لا تحلم بالطيران</span>
-              <h3>السلاحف لا تحلم بالطيران</h3><p class="muted">Bought 12 Nov</p>
-              <a href="#" class="btn sm">Buy again</a>
-            </div>
-            <div class="card book">
-              <span class="cov" style="--a:#6a4c93;--b:#1982c4">طائر النمنمة</span>
-              <h3>طائر النمنمة</h3><p class="muted">Bought 12 Nov</p>
-              <a href="#" class="btn sm">Buy again</a>
-            </div>
-            <div class="card book">
-              <span class="cov" style="--a:#5a7d3a;--b:#9fc16f">العلاج و الشفاء</span>
-              <h3>العلاج و الشفاء</h3><p class="muted">Bought 2 Oct</p>
-              <a href="#" class="btn sm">Buy again</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- FAVORITES -->
-        <article class="panel p-favs">
-          <h2>Favorites</h2>
-          <div class="grid">
-            <div class="card book">
-              <span class="cov" style="--a:#b5651d;--b:#e9b44c">قوة الارادة</span>
-              <h3>قوة الارادة</h3><p class="muted">11.50 JOD</p>
-              <div class="acts"><a href="#" class="btn sm">Add to cart</a><i class="fa-solid fa-heart heart"></i></div>
-            </div>
-            <div class="card book">
-              <span class="cov" style="--a:#1d3557;--b:#457b9d">لالغاز الكلامية</span>
-              <h3>لالغاز الكلامية </h3><p class="muted">6.00 JOD</p>
-              <div class="acts"><a href="#" class="btn sm">Add to cart</a><i class="fa-solid fa-heart heart"></i></div>
-            </div>
-            <div class="card book">
-              <span class="cov" style="--a:#7b2d26;--b:#c8553d">سودوكو</span>
-              <h3>سودوكو</h3><p class="muted">8.50 JOD</p>
-              <div class="acts"><a href="#" class="btn sm">Add to cart</a><i class="fa-solid fa-heart heart"></i></div>
-            </div>
-          </div>
-        </article>
+        <!-- Everything below that is empty is filled by JS/account.js from JS/api.js -->
+        <article class="panel p-orders"><h2>My Orders</h2><div class="stack" id="ordersList"></div></article>
+        <article class="panel p-recent"><h2>Recently Bought</h2><div class="grid" id="recentGrid"></div></article>
+        <article class="panel p-favs"><h2>Favorites</h2><div class="grid" id="favsGrid"></div></article>
+        <article class="panel p-cart"><h2>My Cart</h2><div id="cartBox"></div></article>
+        <article class="panel p-o1" id="od-o1"></article>
+        <article class="panel p-o2" id="od-o2"></article>
+        <article class="panel p-o3" id="od-o3"></article>
 
         <!-- MEMBERSHIP -->
         <article class="panel p-member">
           <h2>Membership</h2>
           <div class="card tier">
             <span class="badge"><i class="fa-solid fa-crown"></i> Bookworm</span>
-            <h3>1,240 points</h3>
-            <div class="bar"><i style="width:62%"></i></div>
-            <p class="muted">760 points to reach Collector</p>
+            <h3>Your plan: Bookworm</h3>
+            <p class="muted">3 JOD / month · renews on 1 Dec 2026</p>
           </div>
           <div class="plans">
             <div class="card plan"><h3>Reader</h3><p class="price">Free</p><ul><li>Wishlist</li><li>Order tracking</li></ul></div>
-            <div class="card plan cur"><h3>Bookworm</h3><p class="price">3 JOD/mo</p><ul><li>Free shipping over 15 JOD</li><li>Double points</li></ul><span class="chip ok">Current plan</span></div>
+            <div class="card plan cur"><h3>Bookworm</h3><p class="price">3 JOD/mo</p><ul><li>Free shipping over 15 JOD</li><li>Early access to new arrivals</li></ul><span class="chip ok">Current plan</span></div>
             <div class="card plan"><h3>Collector</h3><p class="price">7 JOD/mo</p><ul><li>Always free shipping</li><li>Early auction access</li></ul><a href="#" class="btn sm">Upgrade</a></div>
           </div>
         </article>
@@ -315,11 +264,20 @@
             <button type="submit" class="btn">Save changes</button>
           </form>
         </article>
-
       </div>
     </div>
   </section>
 </main>
+
+
+
+
+
+
+
+
+
+
 
 
 
