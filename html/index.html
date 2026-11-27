@@ -89,8 +89,8 @@
             <i class="fa-solid fa-magnifying-glass"></i>
           </a>
           <a href="account.html" aria-label="Account">
-              <i class="fa-regular fa-user"></i>
-            </a>
+            <i class="fa-regular fa-user"></i>
+          </a>
           <a href="cart.html" aria-label="Cart" class="navbar__cart">
             <span class="i-cart"></span>
           </a>
@@ -177,69 +177,62 @@
             Click a book to find your next favorite read.
           </p>
         </div>
-
-        <div class="shelf" id="shelf">
-          <video
-            class="shelf_video"
-            muted
-            playsinline
-            preload="auto"
-            poster="../assets/image/categories/shelf-poster.png"
-            aria-hidden="true"
-          >
-            <source
-              src="../assets/video/shelf.mov"
-              type='video/mp4; codecs="hvc1"'
-            />
-            <source src="../assets/video/shelf.webm" type="video/webm" />
-          </video>
-
-          <nav
-            class="shelf_books"
-            id="shelfBooks"
-            aria-label="Book categories"
-          ></nav>
-          <div class="shelf1">
-            <div class="image-container">
-              <a href="search.html?category=science-tech" class="b1"
-                ><img src="../pngs/science.png" alt="Science" class="lift-img"
-              /></a>
-              <a href="search.html?category=self-development" class="b2"
-                ><img
-                  src="../pngs/self.png"
-                  alt="Self development"
-                  class="lift-img"
-              /></a>
-              <a href="search.html?category=business-finance" class="b3"
-                ><img
-                  src="../pngs/business.png"
-                  alt="Business"
-                  class="lift-img"
-              /></a>
-              <a href="search.html?category=religion" class="b4"
-                ><img
-                  src="../pngs/religion.png"
-                  alt="Religion"
-                  class="lift-img"
-              /></a>
-              <a href="search.html?category=history-politics" class="b5"
-                ><img src="../pngs/history.png" alt="History" class="lift-img"
-              /></a>
-              <a href="search.html?category=fiction-novels" class="b6"
-                ><img src="../pngs/fiction.png" alt="Fiction" class="lift-img"
-              /></a>
-              <a href="search.html?category=kids-ya" class="b7"
-                ><img src="../pngs/kids.png" alt="Kids" class="lift-img"
-              /></a>
-              <a href="search.html?category=notebook" class="b8"
-                ><img
-                  src="../pngs/notebook.png"
-                  alt="Notebooks"
-                  class="lift-img"
-              /></a>
-            </div>
-            <img src="../pngs/platform.png" alt="Platform" class="platform" />
+        <div class="shelf">
+          <div class="image-container">
+            <a href="search.html?category=science-tech" class="b1"
+              ><img
+                src="../assets/image/home/categories/science.png"
+                alt="Science"
+                class="lift-img"
+            /></a>
+            <a href="search.html?category=self-development" class="b2"
+              ><img
+                src="../assets/image/home/categories/self.png"
+                alt="Self development"
+                class="lift-img"
+            /></a>
+            <a href="search.html?category=business-finance" class="b3"
+              ><img
+                src="../assets/image/home/categories/business.png"
+                alt="Business"
+                class="lift-img"
+            /></a>
+            <a href="search.html?category=religion" class="b4"
+              ><img
+                src="../assets/image/home/categories/religion.png"
+                alt="Religion"
+                class="lift-img"
+            /></a>
+            <a href="search.html?category=history-politics" class="b5"
+              ><img
+                src="../assets/image/home/categories/history.png"
+                alt="History"
+                class="lift-img"
+            /></a>
+            <a href="search.html?category=fiction-novels" class="b6"
+              ><img
+                src="../assets/image/home/categories/fiction.png"
+                alt="Fiction"
+                class="lift-img"
+            /></a>
+            <a href="search.html?category=kids-ya" class="b7"
+              ><img
+                src="../assets/image/home/categories/kids.png"
+                alt="Kids"
+                class="lift-img"
+            /></a>
+            <a href="search.html?category=notebook" class="b8"
+              ><img
+                src="../assets/image/home/categories/notebook.png"
+                alt="Notebooks"
+                class="lift-img"
+            /></a>
           </div>
+          <img
+            src="../assets/image/home/categories/platform.png"
+            alt="Platform"
+            class="platform"
+          />
         </div>
       </section>
 
@@ -261,7 +254,7 @@
           <div class="auction_media">
             <img
               class="auction_photo"
-              src="../assets/image/auction/past-auctions.jpg"
+              src="../assets/image/home/past-auctions.jpg"
               alt="Antique collector's editions on a shelf"
             />
             <a class="auction_more" href="auction.html?tab=past"
@@ -564,7 +557,7 @@
     <dialog class="newmodal" id="newModal" aria-labelledby="newTitle">
       <div class="new_body">
         <h2 class="new_title">
-          <a id="newTitle" href="new-arrivals.html">New Releases</a>
+          <a id="newTitle" href="../html/new-arrivials.html">New Releases</a>
         </h2>
         <p class="new_sub">
           Fresh off the digital press! Explore the latest addition to our
@@ -623,7 +616,6 @@
     <script src="../JS/api.js"></script>
     <script src="../JS/books.js"></script>
     <script src="../JS/home.js"></script>
-    <script src="../JS/shelf.js"></script>
     <script src="../JS/auction.js"></script>
     <script src="../JS/nav.js"></script>
     <script src="../JS/reviews.js"></script>
