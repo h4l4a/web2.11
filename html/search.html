@@ -36,75 +36,7 @@
   </head>
 
   <body>
-    <nav class="site-nav">
-      <div class="navbar__inner">
-        <a href="index.html" class="navbar__logo gradiant"> UniBooks </a>
-
-        <ul class="navbar__links" id="navLinks">
-          <li><a href="index.html">Home</a></li>
-          <li class="nav-category">
-            <button class="category-toggle" type="button">
-              Categories
-              <i class="fa-solid fa-chevron-down"></i>
-            </button>
-
-            <ul class="category-dropdown">
-              <li>
-                <a href="search.html?category=fiction-novels"
-                  >Fiction & Novels</a
-                >
-              </li>
-              <li>
-                <a href="search.html?category=self-development"
-                  >Self-Development</a
-                >
-              </li>
-              <li>
-                <a href="search.html?category=business-finance"
-                  >Business & Finance</a
-                >
-              </li>
-              <li><a href="search.html?category=religion">Religion</a></li>
-              <li>
-                <a href="search.html?category=history-politics"
-                  >History & Politics</a
-                >
-              </li>
-              <li>
-                <a href="search.html?category=science-tech">Science & Tech</a>
-              </li>
-              <li><a href="search.html?category=kids-ya">Kids & YA</a></li>
-              <li><a href="search.html?category=notebook">Notebook</a></li>
-            </ul>
-          </li>
-          <li><a href="auction.html">Auction</a></li>
-          <li><a href="arrivials.html">New Arrivals</a></li>
-          <li><a href="about.html">About Us</a></li>
-        </ul>
-
-        <div class="navbar__actions">
-          <a href="search.html" aria-label="Search">
-            <i class="fa-solid fa-magnifying-glass"></i>
-          </a>
-          <a href="account.html" aria-label="Account">
-            <i class="fa-regular fa-user"></i>
-          </a>
-          <a href="account.html#cart" aria-label="Cart" class="navbar__cart">
-            <span class="i-cart"></span>
-          </a>
-
-          <button
-            class="navbar__toggle"
-            id="navToggle"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-            aria-controls="navLinks"
-          >
-            <i class="fa-solid fa-bars"></i>
-          </button>
-        </div>
-      </div>
-    </nav>
+    <div data-include="components/nav.html"></div>
     <main class="search">
       <div class="s_wrap">
         <!-- Heading -->
@@ -383,97 +315,10 @@
       <div class="f_backdrop" id="fBackdrop" hidden></div>
     </main>
 
-    <<<<<<< HEAD
-    <!-- Footer navigation  =====================================    -->
-    <footer>
-      <div class="footerContainer">
-        <div class="mainfooter">
-          <!-- Brand (left) -->
-          <ul>
-            <li>
-              <p class="gradiant">UniBooks</p>
-              <p class="fedya">
-                Your ultimate gateway to digital<br />
-                shopping, rare auctions, and endless<br />
-                knowledge.
-              </p>
-            </li>
-          </ul>
-
-          <!-- Subscribe + social (right) -->
-          <ul class="subscribeBox">
-            <li>
-              <!-- Footer navigation explore -->
-              <nav class="footerNav">
-                <ul>
-                  <li class="hfn"><p p>Explore</p></li>
-                  <li><a href="index.html">Home</a></li>
-                  <li><a href="Categories.html">Categories</a></li>
-                  <li><a href="bestsellers.html">Bestsellers</a></li>
-                  <li><a href="auction.html">Live Auctions</a></li>
-                  <li><a href="aboutus.html">About Us</a></li>
-                </ul>
-              </nav>
-            </li>
-            <li>
-              <!-- Footer navigation support -->
-              <nav class="footerNav">
-                <ul>
-                  <li class="hfn"><p p>Support</p></li>
-                  <li><a href="#">Help Center</a></li>
-                  <li><a href="#">Contact Us</a></li>
-                  <li><a href="FAQs.html">FAQs</a></li>
-                  <li><a href="">Privacy Policy</a></li>
-                  <li><a href=""></a></li>
-                </ul>
-              </nav>
-            </li>
-            <li>
-              <p class="fedya">Stay updated</p>
-              <form id="subscribeForm" novalidate>
-                <input
-                  type="email"
-                  id="emailInput"
-                  placeholder="Your email address"
-                  required
-                />
-                <button type="submit" class="btn">Subscribe</button>
-                <p id="emailMsg"></p>
-              </form>
-
-              <div class="socialIcons">
-                <a href="#" aria-label="Facebook"
-                  ><i class="fa-brands fa-facebook"></i
-                ></a>
-                <a href="#" aria-label="X"
-                  ><i class="fa-brands fa-x-twitter"></i
-                ></a>
-                <a href="#" aria-label="Instagram"
-                  ><i class="fa-brands fa-instagram"></i
-                ></a>
-                <a href="#" aria-label="LinkedIn"
-                  ><i class="fa-brands fa-linkedin"></i
-                ></a>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Copyright -->
-      <div class="footerBottum">
-        <hr />
-        <p>&copy; 2024 UNIBOOKS. All rights reserved</p>
-      </div>
-    </footer>
-    =======
-
     <!-- Footer navigation  =====================================    -->
 
     <div data-include="components/footer.html"></div>
 
-    <script src="../JS/include.js"></script>
-    >>>>>>> 53b11e16eca381231410bc52ac824f6808736a37
     <dialog class="bookmodal" id="bookModal" aria-labelledby="bmTitle">
       <button class="bm_close" type="button" aria-label="Close">
         <svg
@@ -608,13 +453,6 @@
         <button class="auction_btn" type="submit">Notify me</button>
       </form>
     </dialog>
-    <script src="../JS/api.js"></script>
-    <script src="../JS/books.js"></script>
-    <script src="../JS/home.js"></script>
-    <script src="../JS/shelf.js"></script>
-    <script src="../JS/auction.js"></script>
-    <script src="../JS/nav.js"></script>
-    <script src="../JS/reviews.js"></script>
 
     <dialog class="bookmodal" id="bookModal" aria-labelledby="bmTitle">
       <button class="bm_close" type="button" aria-label="Close">
@@ -692,6 +530,7 @@
       </div>
     </dialog>
     <script src="../JS/api.js"></script>
+    <script src="../JS/include.js"></script>
     <script src="../JS/search-engine.js"></script>
     <script src="../JS/books.js"></script>
     <script src="../JS/nav.js"></script>

@@ -37,49 +37,55 @@
   </head>
 
   <body>
-    
     <!-- Navigation -->
-  <div data-include="components/nav.html"></div>
+    <div data-include="components/nav.html"></div>
 
+    <main class="cart">
+      <div class="cart_in">
+        <header class="cart_head">
+          <h1>Your cart</h1>
+          <p class="muted" id="cartCount"></p>
+        </header>
 
-  <main class="cart">
-  <div class="cart_in">
-    <header class="cart_head">
-      <h1>Your cart</h1>
-      <p class="muted" id="cartCount"></p>
-    </header>
+        <div class="cart_grid" id="cartGrid">
+          <section aria-label="Items in your cart">
+            <ul class="items" id="items"></ul>
+            <a class="back" href="search.html"
+              ><i class="fa-solid fa-arrow-left"></i> Continue shopping</a
+            >
+          </section>
 
-    <div class="cart_grid" id="cartGrid">
-      <section aria-label="Items in your cart">
-        <ul class="items" id="items"></ul>
-        <a class="back" href="search.html"><i class="fa-solid fa-arrow-left"></i> Continue shopping</a>
-      </section>
+          <aside class="summary" aria-label="Order summary">
+            <h2>Order summary</h2>
+            <div class="ship" id="ship"></div>
+            <dl class="sum" id="sum"></dl>
+            <form class="promo" id="promoForm" novalidate>
+              <input
+                id="promo"
+                type="text"
+                placeholder="Promo code"
+                aria-label="Promo code"
+                autocomplete="off"
+              />
+              <button type="submit">Apply</button>
+            </form>
+            <p class="msg" id="promoMsg" role="status"></p>
+            <button class="btn_main" id="checkout" type="button">
+              Go to checkout
+            </button>
+          </aside>
+        </div>
 
-      <aside class="summary" aria-label="Order summary">
-        <h2>Order summary</h2>
-        <div class="ship" id="ship"></div>
-        <dl class="sum" id="sum"></dl>
-        <form class="promo" id="promoForm" novalidate>
-          <input id="promo" type="text" placeholder="Promo code" aria-label="Promo code" autocomplete="off">
-          <button type="submit">Apply</button>
-        </form>
-        <p class="msg" id="promoMsg" role="status"></p>
-        <button class="btn_main" id="checkout" type="button">Go to checkout</button>
-      </aside>
-    </div>
+        <div class="cart_empty" id="empty" hidden>
+          <i class="fa-solid fa-book-open"></i>
+          <h2>Your cart is empty</h2>
+          <p class="muted">Books you add will wait for you here.</p>
+          <a class="btn_main" href="search.html">Browse books</a>
+        </div>
+      </div>
+    </main>
 
-    <div class="cart_empty" id="empty" hidden>
-      <i class="fa-solid fa-book-open"></i>
-      <h2>Your cart is empty</h2>
-      <p class="muted">Books you add will wait for you here.</p>
-      <a class="btn_main" href="search.html">Browse books</a>
-    </div>
-  </div>
-</main>
-    
-       <div data-include="components/footer.html"></div>
-
-  
+    <div data-include="components/footer.html"></div>
     <script src="../JS/include.js"></script>
     <script src="../JS/nav.js"></script>
     <script src="../JS/cart.js"></script>
