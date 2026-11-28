@@ -228,3 +228,27 @@
   max-width: 560px; /* stops it stretching too far on wide screens */
   margin: 14px 0 6px;
 }
+
+
+
+
+
+
+
+
+
+
+
+.dash .panel { display: none; }
+
+#t-orders:checked ~ .layout .p-orders,
+#t-recent:checked ~ .layout .p-recent,
+#t-favs:checked   ~ .layout .p-favs,
+#t-cart:checked   ~ .layout .p-cart,
+#t-member:checked ~ .layout .p-member,
+#t-set:checked    ~ .layout .p-set,
+#t-o1:checked     ~ .layout .p-o1,
+#t-o2:checked     ~ .layout .p-o2,
+#t-o3:checked     ~ .layout .p-o3 {
+  display: block;
+}

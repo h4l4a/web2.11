@@ -260,7 +260,6 @@ async function getPastAuctions() {
 
 
 
-
 /* The server decides everything (login, minimum bid, ended or not).
    On refusal it answers { code: "LOGIN" | "LOW_BID" | "ENDED", currentBid } */
 async function placeBid(auctionId, amount) {

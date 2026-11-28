@@ -11,7 +11,7 @@
   --nav-h: 84px;
   --pad-x: clamp(1.25rem, 8.8vw, 9rem);
   --pattern-size: 1000px;
-  --font-display: "Fraunces", "Cormorant Garamond", Georgia, serif;
+  --font-display: "Cormorant Garamond", Georgia, serif;
   --font-body: "Lato", system-ui, sans-serif;
   --font-btn: "Cormorant Garamond", Georgia, serif;
   --font-arabic:
@@ -568,6 +568,71 @@ footer {
 .subscribeBox > li:last-child {
   margin-top: 50px;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[data-include="components/nav.html"] { display: block; min-height: 84px; }
+
+#subscribeForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+#subscribeForm input {
+  width: 220px;
+}
+
+#subscribeForm .btn {
+  width: 220px;            /* same width as the input */
+  padding: 10px 20px;
+}
+
+#emailMsg {
+  margin: 0;               /* removes the 40px margin it gets from ".subscribeBox li p" */
+  min-height: 1.2em;       /* keeps the footer from jumping when the message appears */
+  font-size: 13px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* ---------- Social icons ---------- */
 .socialIcons {
   display: flex;
@@ -764,4 +829,32 @@ footer {
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px; /* a bit more than the navbar height */
+}
+
+
+
+
+
+
+/* ---------- Current page in the navbar ---------- */
+.navbar__links a.is-active,
+.category-toggle.is-active {
+  opacity: 1;
+  font-weight: 700;
+  color: #000;
+  text-decoration: underline;
+  text-decoration-color: var(--green);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.navbar__actions a.is-active {
+  opacity: 1;
+  color: var(--green-deep);
+}
+
+.category-dropdown a.is-active {
+  background: #f7f5f1;
+  color: #8aae5a;
+  text-decoration: none;
 }
