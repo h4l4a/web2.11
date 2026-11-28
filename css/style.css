@@ -447,7 +447,6 @@ h1 {
   text-align: center;
 }
 
-
 /* =========================================================
    Footer
    ========================================================= */
@@ -690,7 +689,6 @@ footer {
    ========================================================= */
 
 @media (max-width: 900px) {
-
   .footerContainer {
     padding: 45px 30px 30px;
   }
@@ -704,7 +702,6 @@ footer {
     grid-template-columns: 1fr 1fr 1.3fr;
     gap: 25px;
   }
-
 }
 
 /* =========================================================
@@ -712,7 +709,6 @@ footer {
    ========================================================= */
 
 @media (max-width: 600px) {
-
   .footerContainer {
     padding: 35px 22px 30px;
   }
@@ -800,7 +796,6 @@ footer {
 /* Very small phones */
 
 @media (max-width: 360px) {
-
   .footerContainer {
     padding-right: 16px;
     padding-left: 16px;
@@ -813,7 +808,6 @@ footer {
   .footerNav ul li a {
     font-size: 12px;
   }
-
 }
 
 /* =========================================================
