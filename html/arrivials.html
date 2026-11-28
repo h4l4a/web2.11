@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>New Arrivals | UniBooks</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/books.css" />
+    <link rel="stylesheet" href="../css/search.css" />
+    <link rel="stylesheet" href="../css/arrivals.css" />
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <nav class="site-nav">
+      <div class="navbar__inner">
+        <a href="index.html" class="navbar__logo gradiant"> UniBooks </a>
+
+        <ul class="navbar__links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li class="nav-category">
+            <button class="category-toggle" type="button">
+              Categories
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+
+            <ul class="category-dropdown">
+              <li>
+                <a href="search.html?category=fiction-novels"
+                  >Fiction & Novels</a
+                >
+              </li>
+              <li>
+                <a href="search.html?category=self-development"
+                  >Self-Development</a
+                >
+              </li>
+              <li>
+                <a href="search.html?category=business-finance"
+                  >Business & Finance</a
+                >
+              </li>
+              <li><a href="search.html?category=religion">Religion</a></li>
+              <li>
+                <a href="search.html?category=history-politics"
+                  >History & Politics</a
+                >
+              </li>
+              <li>
+                <a href="search.html?category=science-tech">Science & Tech</a>
+              </li>
+              <li><a href="search.html?category=kids-ya">Kids & YA</a></li>
+              <li><a href="search.html?category=notebook">Notebook</a></li>
+            </ul>
+          </li>
+          <li><a href="auction.html">Auction</a></li>
+          <li><a href="arrivials.html">New Arrivals</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+
+        <div class="navbar__actions">
+          <a href="search.html" aria-label="Search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </a>
+          <a href="account.html" aria-label="Account">
+            <i class="fa-regular fa-user"></i>
+          </a>
+          <a href="account.html#cart" aria-label="Cart" class="navbar__cart">
+            <span class="i-cart"></span>
+          </a>
+
+          <button
+            class="navbar__toggle"
+            id="navToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="navLinks"
+          >
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <main class="search arrivals">
+      <img class="a_ribbon" src="../assets/image/home/new.png" alt="" />
+
+      <div class="s_wrap">
+        <!-- Heading -->
+        <header class="a_head">
+          <div class="s_titlebar">
+            <h1 class="s_title a_title soft-white">New Arrivals</h1>
+            <span class="s_rule" aria-hidden="true"></span>
+          </div>
+          <p class="s_sub soft-white">
+            Fresh off the digital press! Everything added to our library in the
+            last 30 days.
+          </p>
+        </header>
+
+        <!-- Categories that have new books -->
+        <div
+          class="a_cats"
+          id="aCats"
+          role="group"
+          aria-label="Filter by category"
+          hidden
+        ></div>
+
+        <section class="results" id="aResults" aria-label="New arrivals">
+          <div class="r_bar">
+            <p class="r_count" id="aCount" role="status" aria-live="polite"></p>
+            <label class="r_sort">
+              <span>Sort by</span>
+              <select id="aSort"></select>
+            </label>
+          </div>
+
+          <div class="s_grid" id="aGrid" aria-busy="true"></div>
+
+          <div class="r_empty" id="aEmpty" hidden>
+            <h2 id="aEmptyTitle">Nothing new this month yet</h2>
+            <p id="aEmptyText">
+              New books are added all the time. Check back soon!
+            </p>
+            <button class="s_btn" id="aReset" type="button">
+              Show all new arrivals
+            </button>
+            <a
+              class="s_btn s_btn--ghost"
+              id="aBrowse"
+              href="search.html?sort=newest"
+              >Browse all books</a
+            >
+          </div>
+
+          <div class="r_empty" id="aError" hidden>
+            <h2>Something went wrong</h2>
+            <p>We couldn’t load the new arrivals. Please try again.</p>
+            <button class="s_btn" id="aRetry" type="button">Try again</button>
+          </div>
+
+          <div class="r_more">
+            <button class="s_btn s_btn--ghost" id="aMore" type="button" hidden>
+              Load more
+            </button>
+            <p id="aShown"></p>
+          </div>
+
+          <noscript
+            ><p class="r_empty">
+              Please turn on JavaScript to see the new arrivals.
+            </p></noscript
+          >
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footerContainer">
+        <div class="mainfooter">
+          <!-- Brand (left) -->
+          <ul>
+            <li>
+              <p class="gradiant">UniBooks</p>
+              <p class="fedya">
+                Your ultimate gateway to digital<br />
+                shopping, rare auctions, and endless<br />
+                knowledge.
+              </p>
+            </li>
+          </ul>
+
+          <!-- Subscribe + social (right) -->
+          <ul class="subscribeBox">
+            <li>
+              <p class="fedya">Stay updated</p>
+              <input type="email" placeholder="Your email address" />
+              <button class="btn">Subscribe</button>
+
+              <div class="socialIcons">
+                <a href="#" aria-label="Facebook"
+                  ><i class="fa-brands fa-facebook"></i
+                ></a>
+                <a href="#" aria-label="X"
+                  ><i class="fa-brands fa-x-twitter"></i
+                ></a>
+                <a href="#" aria-label="Instagram"
+                  ><i class="fa-brands fa-instagram"></i
+                ></a>
+                <a href="#" aria-label="LinkedIn"
+                  ><i class="fa-brands fa-linkedin"></i
+                ></a>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Footer navigation -->
+      <nav class="footerNav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="Categories.html">News</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="auction.html">Contact Us</a></li>
+          <li><a href="arrivials.html">Arrivials</a></li>
+        </ul>
+      </nav>
+
+      <!-- Copyright -->
+      <div class="footerBottum">
+        <hr />
+        <p>&copy; 2024 UNIBOOKS. All rights reserved</p>
+      </div>
+    </footer>
+    <dialog class="bookmodal" id="bookModal" aria-labelledby="bmTitle">
+      <button class="bm_close" type="button" aria-label="Close">
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+
+      <div class="bm_body">
+        <div class="bm_side">
+          <div class="bm_cover"><img id="bmCover" alt="" /></div>
+          <p class="bm_price">
+            <span>Price:</span><strong id="bmPrice"></strong><span>JOD</span>
+          </p>
+          <div class="bm_buyrow">
+            <div class="bm_qty" role="group" aria-label="Quantity">
+              <button type="button" id="bmMinus" aria-label="Decrease quantity">
+                −
+              </button>
+              <input
+                id="bmQty"
+                type="text"
+                inputmode="numeric"
+                maxlength="2"
+                value="1"
+                lang="en"
+                dir="ltr"
+                aria-label="Quantity"
+              />
+              <button type="button" id="bmPlus" aria-label="Increase quantity">
+                +
+              </button>
+            </div>
+
+            <button class="bm_cart" id="bmCart" type="button">
+              <span class="t-add">Add To Cart</span>
+              <span class="bm_ico i-cart"></span>
+              <span class="bm_ico i-check"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bm_main">
+          <div class="bm_titlerow">
+            <h2 class="bm_title" id="bmTitle" dir="auto"></h2>
+            <button
+              class="book_fav bm_fav"
+              id="bmFav"
+              type="button"
+              aria-pressed="false"
+              aria-label="Add to wishlist"
+            ></button>
+          </div>
+          <div class="bm_sechead">
+            <h3>Description</h3>
+            <span aria-hidden="true"></span>
+          </div>
+          <p class="bm_desc" id="bmDesc" dir="auto"></p>
+        </div>
+
+        <div class="bm_tablewrap">
+          <table class="bm_table">
+            <tbody id="bmMeta"></tbody>
+          </table>
+        </div>
+      </div>
+    </dialog>
+    <script src="../JS/api.js"></script>
+    <script src="../JS/search-engine.js"></script>
+    <script src="../JS/books.js"></script>
+    <script src="../JS/nav.js"></script>
+    <script src="../JS/arrivals.js"></script>
+  </body>
+</html>

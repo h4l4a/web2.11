@@ -37,7 +37,6 @@
 
   <body>
     <!-- Navigation -->
-
     <nav class="site-nav">
       <div class="navbar__inner">
         <a href="index.html" class="navbar__logo gradiant"> UniBooks </a>
@@ -79,8 +78,9 @@
               <li><a href="search.html?category=notebook">Notebook</a></li>
             </ul>
           </li>
-          <li><a href="index.html#auction">Auction</a></li>          <li><a href="index.html#new">New Arrivals</a></li>
-          <li><a href="index.html#footer1">About Us</a></li>
+          <li><a href="auction.html">Auction</a></li>
+          <li><a href="arrivials.html">New Arrivals</a></li>
+          <li><a href="about.html">About Us</a></li>
         </ul>
 
         <div class="navbar__actions">
@@ -88,8 +88,8 @@
             <i class="fa-solid fa-magnifying-glass"></i>
           </a>
           <a href="account.html" aria-label="Account">
-              <i class="fa-regular fa-user"></i>
-            </a>
+            <i class="fa-regular fa-user"></i>
+          </a>
           <a href="account.html#cart" aria-label="Cart" class="navbar__cart">
             <span class="i-cart"></span>
           </a>
@@ -264,9 +264,6 @@
 
         <!-- Live auction -->
         <div class="auction_inner auction_inner--live" id="auctionLive" hidden>
-         
-
-
           <div class="auction_text">
             <h2 class="auction_title">
               Live <span class="auction_gold">Rare</span> Book Auction
@@ -276,7 +273,11 @@
               editions!
             </p>
 
-            <button class="auction_btn auction_btn--past" id="pastBtn" type="button">
+            <button
+              class="auction_btn auction_btn--past"
+              id="pastBtn"
+              type="button"
+            >
               <i class="fa-solid fa-clock-rotate-left"></i> Previous auctions
             </button>
           </div>
@@ -618,14 +619,20 @@
         <button class="auction_btn" type="submit">Notify me</button>
       </form>
     </dialog>
-    <dialog class="minimodal pastmodal" id="pastModal" aria-labelledby="pastTitle">
-  <div class="mini_form past_box">
-    <button class="mini_close" type="button" aria-label="Close">×</button>
-    <h2 id="pastTitle">Previous auctions</h2>
-    <p class="mini_info">See how past rare book auctions ended and how many people took part.</p>
-    <div class="past_list" id="pastList"></div>
-  </div>
-</dialog>
+    <dialog
+      class="minimodal pastmodal"
+      id="pastModal"
+      aria-labelledby="pastTitle"
+    >
+      <div class="mini_form past_box">
+        <button class="mini_close" type="button" aria-label="Close">×</button>
+        <h2 id="pastTitle">Previous auctions</h2>
+        <p class="mini_info">
+          See how past rare book auctions ended and how many people took part.
+        </p>
+        <div class="past_list" id="pastList"></div>
+      </div>
+    </dialog>
     <script src="../JS/api.js"></script>
     <script src="../JS/books.js"></script>
     <script src="../JS/home.js"></script>
