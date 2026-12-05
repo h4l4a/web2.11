@@ -75,7 +75,7 @@ main.home.pattern-on::before {
   position: relative;
   z-index: 1;
   height: 100%;
-  padding: calc(var(--nav-h) + 1rem) var(--pad-x) 4.5rem 0;
+  padding: 0 var(--pad-x) 0 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1402,6 +1402,25 @@ main.home.pattern-on::before {
   font-size: 1.05rem;
 }
 
+@media (min-width: 801px) and (orientation: landscape) {
+  .hero {
+    height: clamp(34rem, calc(100svh - 10rem), 46rem);
+    min-height: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .hero_content {
+    padding-top: 0;
+    transform: none;
+  }
+  .hero_art {
+    padding-top: 1rem;
+  }
+  .hero_art img {
+    position: relative;
+    top: 1.5rem;
+    max-height: min(calc(100% - 4.5rem), 68svh);
+  }
+}
 /* ---------- Phone: center the hero text + button (they were on the left) ----------
    Pattern to center anything on a phone, inside @media (max-width: 800px) { ... }:
      text .............. text-align: center;
