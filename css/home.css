@@ -497,17 +497,23 @@ transform: none;
   transform: none;
 }
 
-/* ---------- Shelf ---------- */
-/* wraps books + platform so they scale together */
+/* ---------- Shelf ----------
+   Built WITHOUT "zoom" (Safari on iPhone handled it differently and shifted the shelf).
+   Every size below is  (number) * --u , where --u is the size of one design pixel.
+   --u grows with the screen width: 0.15px on a small phone up to 0.5px on a wide screen. */
 .shelf {
-  zoom: clamp(0.15, calc(0.15 + ((100vw - 320px) / 1180px) * 0.35), 0.5);
+  --u: clamp(0.15px, calc(0.15px + (100vw - 320px) * 0.35 / 1180), 0.5px);
 
-  width: fit-content;
-  margin-inline-start: auto;
-  margin-inline-end: 0;
-  margin-top: clamp(3rem, 5vw, 4.5rem);
-
-  transform: translateX(calc(var(--pad-x) * -1 - 2rem));
+  position: relative;
+  direction: ltr;
+  width: calc(2128 * var(--u)); /* the visible wood of the shelf */
+  height: calc(1139 * var(--u)); /* books (828) + wood (400) - the part where books sink in (89) */
+  padding-top: calc(100 * var(--u)); /* room for a book to lift on hover */
+  box-sizing: content-box;
+  margin-inline: calc(3vw - var(--pad-x)) auto;
+  margin-top: calc(clamp(3rem, 5vw, 4.5rem) - 100 * var(--u)); /* minus the padding-top, so the books stay where they were */
+  overflow: hidden; /* fallback for old browsers */
+  overflow-x: clip; /* crops the empty sides of the platform image, lets books lift up */
 }
 
 .image-container {
@@ -516,11 +522,13 @@ transform: none;
   gap: 0;
   position: relative;
   z-index: 2; /* books are always above the platform */
+  height: calc(828 * var(--u));
 }
 
 .image-container img {
+  display: block;
   width: auto;
-  height: auto;
+  max-width: none;
   position: relative;
 }
 
@@ -529,45 +537,42 @@ transform: none;
 }
 
 .lift-img:hover {
-  transform: translateY(-80px);
+  transform: translateY(calc(-80 * var(--u)));
   filter: brightness(1.2) drop-shadow(0 0 15px rgba(255, 219, 120, 0.385));
 }
 
 /* PLATFORM: no hover, no transition, sits behind the books */
 .platform {
-  display: block; /* removes the tiny gap under images */
-  position: relative;
+  display: block;
+  position: absolute;
   z-index: 0; /* lower than the books */
-  margin-top: -80rem; /* how far the books sink into the platform */
-  margin-left: -30em;
+  left: calc(-436 * var(--u)); /* the image has empty space on its left */
+  top: calc(-352 * var(--u)); /* puts the wood just under the books */
+  width: calc(3000 * var(--u));
+  max-width: none;
+  height: auto;
   pointer-events: none; /* hovering it does nothing */
 }
 
+/* HEIGHT OF EACH BOOK */
+.b1 img { height: calc(828 * var(--u)); }
+.b2 img { height: calc(726 * var(--u)); }
+.b3 img { height: calc(722 * var(--u)); }
+.b4 img { height: calc(801 * var(--u)); }
+.b5 img { height: calc(760 * var(--u)); }
+.b6 img { height: calc(722 * var(--u)); }
+.b7 img { height: calc(608 * var(--u)); }
+.b8 img { height: calc(636 * var(--u)); }
+
 /* GAP BEFORE EACH BOOK (positive = gap, negative = overlap) */
-.b1 {
-  margin-left: 200px;
-} /* science */
-.b2 {
-  margin-left: -70px;
-} /* self */
-.b3 {
-  margin-left: -10px;
-} /* business */
-.b4 {
-  margin-left: -5px;
-} /* religion */
-.b5 {
-  margin-left: -30px;
-} /* history */
-.b6 {
-  margin-left: -20px;
-} /* fiction */
-.b7 {
-  margin-left: -20px;
-} /* kids */
-.b8 {
-  margin-left: -13px;
-} /* notebook */
+.b1 { margin-left: calc(244 * var(--u)); } /* science */
+.b2 { margin-left: calc(-70 * var(--u)); } /* self */
+.b3 { margin-left: calc(-10 * var(--u)); } /* business */
+.b4 { margin-left: calc(-5 * var(--u)); } /* religion */
+.b5 { margin-left: calc(-30 * var(--u)); } /* history */
+.b6 { margin-left: calc(-20 * var(--u)); } /* fiction */
+.b7 { margin-left: calc(-20 * var(--u)); } /* kids */
+.b8 { margin-left: calc(-13 * var(--u)); } /* notebook */
 
 /* =========================================================
    New releases popup
