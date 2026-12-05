@@ -654,4 +654,6 @@ body:has(dialog[open]) {
 
 /* Auction books: sold through bids, so no price / Add To Cart in the popup */
 .bookmodal.is-auction .bm_price,
-.bookmodal.is-auction .bm_buyrow { display: none; }
+.bookmodal.is-auction .bm_buyrow {
+  display: none;
+}

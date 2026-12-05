@@ -8,7 +8,6 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://googleapis.com" rel="stylesheet" />
     <link
       href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
       rel="stylesheet"
@@ -37,16 +36,13 @@
   <body>
     <div data-include="components/nav.html"></div>
 
-    <main class="acc">
+    <main class="acc is-loading">
       <input type="radio" name="view" id="v-in" class="acc-r" checked />
       <input type="radio" name="view" id="v-acc" class="acc-r" />
 
-      <!-- ================= LOGGED OUT: SIGN IN / CREATE ACCOUNT ================= -->
+      <!-- ================= LOGGED OUT: SIGN IN ================= -->
       <section class="auth">
         <div class="auth-card">
-          <input type="radio" name="auth" id="a-in" class="acc-r" checked />
-          <input type="radio" name="auth" id="a-up" class="acc-r" />
-
           <div class="auth-side">
             <h2>Welcome to UniBooks</h2>
             <p>Your library, your orders and your rare finds in one place.</p>
@@ -55,20 +51,15 @@
                 <i class="fa-solid fa-heart"></i> Save your favorite books
               </li>
               <li><i class="fa-solid fa-truck"></i> Track every order</li>
-              <li>
-                <i class="fa-solid fa-bolt"></i> Check out faster next time
-              </li>
+              <li><i class="fa-solid fa-gavel"></i> Bid on rare books</li>
             </ul>
           </div>
 
           <div class="auth-main">
-            <div class="auth-tabs">
-              <label for="a-in">Sign in</label>
-              <label for="a-up">Create account</label>
-            </div>
+            <h1 class="auth-title">Sign in</h1>
+            <p class="auth-note" id="nextNote" hidden></p>
 
-            <!-- Sign in -->
-            <form class="f f-in" id="loginForm" action="#" novalidate>
+            <form class="f" id="loginForm" action="#" novalidate>
               <label class="fld"
                 >Email<input
                   type="email"
@@ -91,37 +82,20 @@
               <button type="submit" class="btn">Sign in</button>
             </form>
 
-            <!-- Create account -->
-            <form class="f f-up" id="signupForm" action="#" novalidate>
-              <label class="fld"
-                >Full name<input
-                  type="text"
-                  id="signupName"
-                  placeholder="Your name"
-                  autocomplete="name"
-              /></label>
-              <label class="fld"
-                >Email<input
-                  type="email"
-                  id="signupEmail"
-                  placeholder="you@email.com"
-                  autocomplete="email"
-                  required
-              /></label>
-              <label class="fld"
-                >Password<input
-                  type="password"
-                  id="signupPass"
-                  placeholder="At least 8 characters"
-                  autocomplete="new-password"
-              /></label>
-              <label class="chk"
-                ><input type="checkbox" id="signupTerms" /> I agree to the Terms
-                and Privacy Policy</label
-              >
-              <p class="msg" id="signupMsg" role="alert"></p>
-              <button type="submit" class="btn">Create account</button>
-            </form>
+            <p class="auth-switch">
+              New to UniBooks?
+              <a id="signupLink" href="register.html">Sign up now</a>
+            </p>
+
+            <div class="auth-or"><span>or continue with</span></div>
+            <div class="auth-social" id="socialBox">
+              <button type="button" class="soc" data-provider="google">
+                <i class="fa-brands fa-google"></i> Google
+              </button>
+              <button type="button" class="soc" data-provider="apple">
+                <i class="fa-brands fa-apple"></i> Apple
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -141,6 +115,9 @@
           <div class="who">
             <h1 id="userHello">Welcome back!</h1>
             <p id="userSince"></p>
+            <p class="gem" id="userGem" hidden>
+              <i class="fa-solid fa-gem"></i> <span></span>
+            </p>
           </div>
           <ul class="stats">
             <li><b id="stOrders">0</b>Orders</li>
@@ -175,7 +152,7 @@
             <!-- Filled by JS/account.js from JS/api.js and the site's cart / wishlist -->
             <article class="panel p-orders">
               <h2>My Orders</h2>
-              <div class="stack" id="ordersList"></div>
+              <div id="ordersList"></div>
             </article>
             <article class="panel p-od" id="orderDetail"></article>
             <article class="panel p-recent">
@@ -191,7 +168,7 @@
               <div id="cartBox"></div>
             </article>
 
-            <!-- CHECKOUT (demo: cash on delivery only, no real payment) -->
+            <!-- CHECKOUT -->
             <article class="panel p-checkout">
               <label for="t-cart" class="back"
                 ><i class="fa-solid fa-arrow-left"></i> Back to cart</label
@@ -221,6 +198,12 @@
                     /></label>
                   </div>
                   <label class="fld"
+                    >Governorate<select
+                      id="ckGov"
+                      autocomplete="address-level1"
+                    ></select
+                  ></label>
+                  <label class="fld"
                     >Delivery address<input
                       type="text"
                       id="ckAddress"
@@ -234,7 +217,7 @@
                       maxlength="140"
                   /></label>
                   <h3>Payment</h3>
-                  <label class="pay on"
+                  <label class="pay on" id="payCod"
                     ><input type="radio" name="pay" value="cod" checked />
                     <i class="fa-solid fa-money-bill-wave"></i>
                     <span
@@ -244,14 +227,18 @@
                       ></span
                     ></label
                   >
-                  <label class="pay off"
-                    ><input type="radio" name="pay" value="card" disabled />
-                    <i class="fa-regular fa-credit-card"></i>
+                  <label class="pay" id="payCliq"
+                    ><input type="radio" name="pay" value="cliq" />
+                    <i class="fa-solid fa-mobile-screen-button"></i>
                     <span
-                      ><b>Credit / debit card</b
-                      ><small>Not available in this demo.</small></span
+                      ><b>CliQ / e-wallet</b
+                      ><small
+                        >Transfer the amount, then send the receipt to us on
+                        WhatsApp. We confirm it by message.</small
+                      ></span
                     ></label
                   >
+                  <p class="pay-note" id="payNote" hidden></p>
                   <p class="msg" id="ckMsg" role="alert"></p>
                 </form>
                 <aside class="cd-sum" id="ckSummary"></aside>
@@ -277,6 +264,9 @@
                 <label class="fld"
                   >Email<input type="email" id="setEmail" disabled
                 /></label>
+                <label class="fld"
+                  >Governorate<select id="setGov"></select
+                ></label>
                 <label class="fld"
                   >Delivery address<input
                     type="text"
@@ -373,10 +363,14 @@
         </div>
       </div>
     </dialog>
+    <script src="../JS/config.js"></script>
     <script src="../JS/api.js"></script>
+    <script src="../JS/core.js"></script>
     <script src="../JS/include.js"></script>
-    <script src="../JS/books.js"></script>
     <script src="../JS/nav.js"></script>
+    <script src="../JS/promo.js"></script>
+    <script src="../JS/rate.js"></script>
+    <script src="../JS/books.js"></script>
     <script src="../JS/account.js"></script>
   </body>
 </html>

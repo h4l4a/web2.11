@@ -23,28 +23,47 @@
   let active = 0;
 
   const initials = (name) =>
-    name.trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+    name
+      .trim()
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((w) => w[0])
+      .join("")
+      .toUpperCase();
 
   /* ---------- Build ---------- */
-  avatars.innerHTML = reviews.map((r, i) => `
+  avatars.innerHTML = reviews
+    .map(
+      (r, i) => `
     <button class="rev_avatar" type="button" data-i="${i}" data-initials="${esc(initials(r.name))}"
             aria-label="Show the review from ${esc(r.name)}">
       <img src="${esc(r.avatar)}" alt="" loading="lazy">
-    </button>`).join("");
+    </button>`,
+    )
+    .join("");
 
-  slides.innerHTML = reviews.map((r, i) => `
+  slides.innerHTML = reviews
+    .map(
+      (r, i) => `
     <figure class="rev_slide" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${total}">
       <figcaption>
         <strong class="rev_name">${esc(r.name)}</strong>
         <span class="rev_role">${esc(r.role || "")}</span>
+        ${r.rating ? `<span class="rev_stars" role="img" aria-label="${r.rating} out of 5 stars">${"★".repeat(r.rating)}${"☆".repeat(5 - r.rating)}</span>` : ""}
       </figcaption>
       <blockquote class="rev_quote"><p>${esc(r.text)}</p></blockquote>
-    </figure>`).join("");
+    </figure>`,
+    )
+    .join("");
 
   /* a missing photo falls back to the initials */
-  avatars.querySelectorAll("img").forEach((img) =>
-    img.addEventListener("error", () => img.parentElement.classList.add("no-img")),
-  );
+  avatars
+    .querySelectorAll("img")
+    .forEach((img) =>
+      img.addEventListener("error", () =>
+        img.parentElement.classList.add("no-img"),
+      ),
+    );
 
   const avatarEls = [...avatars.children];
   const slideEls = [...slides.children];

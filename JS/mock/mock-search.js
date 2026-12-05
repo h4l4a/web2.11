@@ -1,10 +1,9 @@
 /* =========================================================
-   Sample search engine
-   Runs in the browser ONLY while there is no backend. Later the PHP + MySQL
-   API (api/search.php) does the same work and returns the same shape, and
-   this file is deleted. Nothing else in the site depends on it.
+   MOCK SEARCH ENGINE  (demo only - delete the JS/mock/ folder when the real API is live)
+   Does what api/search.php + api/suggest.php will do with PHP + MySQL, and returns the same shape.
    ========================================================= */
 (() => {
+  const BOOKS = UBMockData.SAMPLE_BOOKS;
   /* ---------- Text normalisation (Arabic + English) ---------- */
   const AR_DIGITS = "٠١٢٣٤٥٦٧٨٩";
   const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
@@ -146,6 +145,7 @@
     yearFrom: toNum(p.yearFrom),
     yearTo: toNum(p.yearTo),
     inStock: !!p.inStock,
+    addedDays: toNum(p.addedDays),
     sort: p.sort || "relevance",
     page: Math.max(1, parseInt(p.page, 10) || 1),
     pageSize: Math.min(60, Math.max(1, parseInt(p.pageSize, 10) || 12)),
@@ -156,6 +156,7 @@
     if (skip !== "categories" && f.categories.length && !f.categories.includes(slugOf(b))) return false;
     if (skip !== "languages" && f.languages.length && !f.languages.includes(b.language)) return false;
     if (skip !== "publishers" && f.publishers.length && !f.publishers.includes(b.publisher)) return false;
+    if (f.addedDays !== null && Date.now() - Date.parse(b.added || 0) > f.addedDays * 864e5) return false; // "new arrivals" window
     if (skip !== "availability" && f.inStock && !inStock(b)) return false;
     if (skip !== "price") {
       if (f.minPrice !== null && b.price < f.minPrice) return false;
@@ -182,10 +183,10 @@
     const phrase = norm(f.q);
     const tokens = phrase ? phrase.split(" ") : [];
 
-    let text = SAMPLE_BOOKS.map((b) => ({ b, score: tokens.length ? scoreBook(b, tokens, phrase) : 0 })).filter((x) => x.score >= 0);
+    let text = BOOKS.map((b) => ({ b, score: tokens.length ? scoreBook(b, tokens, phrase) : 0 })).filter((x) => x.score >= 0);
     let fuzzy = false;
     if (tokens.length && !text.length) {
-      text = SAMPLE_BOOKS.map((b) => ({ b, score: fuzzyScoreBook(b, tokens) })).filter((x) => x.score >= 0);
+      text = BOOKS.map((b) => ({ b, score: fuzzyScoreBook(b, tokens) })).filter((x) => x.score >= 0);
       fuzzy = text.length > 0;
     }
 
@@ -212,9 +213,9 @@
     const cats = countBy("categories", slugOf);
     const langs = countBy("languages", (b) => b.language);
     const pubs = countBy("publishers", (b) => b.publisher);
-    const unique = (key) => [...new Set(SAMPLE_BOOKS.map(key).filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b)));
-    const prices = SAMPLE_BOOKS.map((b) => b.price);
-    const years = SAMPLE_BOOKS.map((b) => b.year).filter(Boolean);
+    const unique = (key) => [...new Set(BOOKS.map(key).filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b)));
+    const prices = BOOKS.map((b) => b.price);
+    const years = BOOKS.map((b) => b.year).filter(Boolean);
 
     const facets = {
       categories: CATEGORY_LIST.map((c) => ({ value: c.slug, label: c.name, count: cats.get(c.slug) || 0 })),
@@ -242,13 +243,13 @@
     if (phrase.length < 2) return { books: [], authors: [], categories: [] };
     const tokens = phrase.split(" ");
 
-    const books = SAMPLE_BOOKS.map((b) => ({ b, score: scoreBook(b, tokens, phrase) }))
+    const books = BOOKS.map((b) => ({ b, score: scoreBook(b, tokens, phrase) }))
       .filter((x) => x.score >= 0)
       .sort((a, b) => b.score - a.score || (b.b.sold || 0) - (a.b.sold || 0))
       .slice(0, limit)
       .map(({ b }) => ({ id: b.id, title: b.title, author: b.author, cover: b.cover }));
 
-    const authors = [...new Set(SAMPLE_BOOKS.map((b) => b.author).filter(Boolean))]
+    const authors = [...new Set(BOOKS.map((b) => b.author).filter(Boolean))]
       .filter((a) => norm(a).includes(phrase))
       .slice(0, 2);
 
@@ -257,5 +258,5 @@
     return { books, authors, categories };
   }
 
-  Object.assign(window, { localSearch, localSuggest });
+  window.UBMockSearch = { search: localSearch, suggest: localSuggest };
 })();

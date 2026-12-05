@@ -40,21 +40,16 @@
     <main class="home">
       <!-- Hero -->
       <section class="hero" id="hero">
-        <video
-          class="hero_video"
-          id="heroVideo"
-          autoplay
-          muted
-          playsinline
-          preload="auto"
-          poster="../assets/image/hero-poster.jpg"
-          aria-hidden="true"
-        >
-          <source
-            src="../assets/video/books_transparent_1080p.webm"
-            type="video/webm"
+        <!-- Still picture on the left of the text (it replaces the intro video) -->
+        <div class="hero_art">
+          <img
+            src="../assets/image/home/hero-books.webp"
+            alt="A stack of colorful books"
+            width="651"
+            height="842"
+            fetchpriority="high"
           />
-        </video>
+        </div>
 
         <div class="hero_content">
           <div class="hero_copy soft-white">
@@ -186,7 +181,7 @@
               src="../assets/image/home/past-auctions.jpg"
               alt="Antique collector's editions on a shelf"
             />
-            <a class="auction_more" id="pastLink" href="auction.html?tab=past"
+            <a class="auction_more" id="pastLink" href="auction.html#past"
               >View Past Auction Results <span aria-hidden="true">→</span></a
             >
           </div>
@@ -415,7 +410,7 @@
     <dialog class="newmodal" id="newModal" aria-labelledby="newTitle">
       <div class="new_body">
         <h2 class="new_title">
-          <a id="newTitle" href="../html/new-arrivials.html">New Releases</a>
+          <a id="newTitle" href="arrivials.html">New Releases</a>
         </h2>
         <p class="new_sub">
           Fresh off the digital press! Explore the latest addition to our
@@ -485,12 +480,16 @@
         <div class="past_list" id="pastList"></div>
       </div>
     </dialog>
+    <script src="../JS/config.js"></script>
     <script src="../JS/api.js"></script>
+    <script src="../JS/core.js"></script>
     <script src="../JS/include.js"></script>
+    <script src="../JS/nav.js"></script>
+    <script src="../JS/promo.js"></script>
+    <script src="../JS/rate.js"></script>
     <script src="../JS/books.js"></script>
     <script src="../JS/home.js"></script>
-    <script src="../JS/auction.js"></script>
-    <script src="../JS/nav.js"></script>
+    <script src="../JS/home-auction.js"></script>
     <script src="../JS/reviews.js"></script>
   </body>
 </html>

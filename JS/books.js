@@ -1,34 +1,4 @@
-/* ===================== Storage helpers ===================== */
-const KEYS = { wish: "unibooks_wishlist", cart: "unibooks_cart" };
-const MAX_QTY = 99;
-
-const store = {
-  get(key, fallback) {
-    try {
-      return JSON.parse(localStorage.getItem(key)) ?? fallback;
-    } catch {
-      return fallback;
-    }
-  },
-  set(key, value) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch {}
-    window.dispatchEvent(new Event("unibooks:update"));
-  },
-};
-
-const esc = (s) =>
-  String(s).replace(
-    /[&<>"']/g,
-    (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
-        c
-      ],
-  );
-
-const $ = (id) => document.getElementById(id);
-const fmt = (n) => +Number(n).toFixed(2);
+/* helpers (esc, $, fmt, store, KEYS ...) live in core.js */
 
 const ICON = {
   cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>',
@@ -80,7 +50,7 @@ function flashAdded(btn, ms = 1400, cls = "is-added") {
 
 /* ===================== Book card ===================== */
 function bookCard(b, wished) {
-  const url = `book.html?id=${encodeURIComponent(b.id)}`;
+  const url = "#book-" + encodeURIComponent(b.id); // the click opens the popup
   const out = stockOf(b) === 0;
   return `
   <article class="book${out ? " book--out" : ""}" data-id="${esc(b.id)}">
@@ -116,10 +86,6 @@ let currentId = null;
 let currentStock = MAX_QTY;
 let qtyMax = MAX_QTY;
 
-const toEn = (s) =>
-  String(s)
-    .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
-    .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
 const clampQty = (v) =>
   Math.min(qtyMax, Math.max(1, parseInt(toEn(v), 10) || 1));
 
@@ -167,7 +133,7 @@ async function openBook(id) {
     ["Publication year", b.year],
     ["Publisher", b.publisher],
     ["Language", b.language],
-    ["Categories", b.category],
+    ["Categories", b.categoryName],
   ].filter(([, v]) => v);
 
   $("bmMeta").replaceChildren(
@@ -183,7 +149,8 @@ async function openBook(id) {
       return tr;
     }),
   );
-  modal.classList.toggle("is-auction", !!b.auction); // auction books: no price / cart
+  modal.classList.toggle("is-auction", !!b.isAuction); // auction books: no price / cart
+  await Session.ready;
   setFav($("bmFav"), store.get(KEYS.wish, []).includes(currentId));
   $("bmCart").classList.remove("is-added");
   const q = $("bmQty");
@@ -223,6 +190,7 @@ if (modal) {
 
     if (e.target.closest("#bmCart")) {
       if ($("bmCart").disabled) return;
+      if (!Session.requireLogin("Sign in to add books to your cart.")) return;
       const added = addToCart(
         currentId,
         qtyInput ? clampQty(qtyInput.value) : 1,
@@ -236,6 +204,8 @@ if (modal) {
 
     const fav = e.target.closest("#bmFav");
     if (fav) {
+      if (!Session.requireLogin("Sign in to save books to your favorites."))
+        return;
       const on = toggleWish(currentId);
       setFav(fav, on);
       const cardFav = document.querySelector(
@@ -267,7 +237,7 @@ function initBookGrid(grid) {
     cover._t = setTimeout(() => cover.classList.remove("show"), ms);
   }
 
-  grid.addEventListener("click", (e) => {
+  grid.addEventListener("click", async (e) => {
     const card = e.target.closest(".book");
     if (!card) return;
     const id = card.dataset.id;
@@ -278,6 +248,7 @@ function initBookGrid(grid) {
       if (noHover.matches && !cover.classList.contains("show"))
         return showOverlay(cover);
 
+      if (!(await Session.guard("Sign in to add books to your cart."))) return;
       const b = BOOKS.get(id);
       const added = addToCart(id, 1, b ? stockOf(b) : MAX_QTY);
       if (added) flashAdded(add);
@@ -287,7 +258,11 @@ function initBookGrid(grid) {
     }
 
     const fav = e.target.closest(".book_fav");
-    if (fav) return setFav(fav, toggleWish(id));
+    if (fav) {
+      if (!(await Session.guard("Sign in to save books to your favorites.")))
+        return;
+      return setFav(fav, toggleWish(id));
+    }
 
     e.preventDefault();
     openBook(id);
@@ -300,4 +275,13 @@ document.addEventListener("click", (e) => {
       .querySelectorAll(".book_cover.show")
       .forEach((c) => c.classList.remove("show"));
   }
+});
+
+/* When the sign-in state becomes known (or changes), the hearts on screen follow the user's favorites */
+window.addEventListener("ub:session", () => {
+  const wished = store.get(KEYS.wish, []);
+  document.querySelectorAll(".book[data-id]").forEach((card) => {
+    const fav = card.querySelector(".book_fav");
+    if (fav) setFav(fav, wished.includes(card.dataset.id));
+  });
 });

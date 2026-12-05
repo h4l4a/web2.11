@@ -9,7 +9,11 @@
 
 /* ---------- Heading ---------- */
 .a_head {
-  padding-right: clamp(4.5rem, 10vw, 9rem); /* keeps the text clear of the ribbon */
+  padding-right: clamp(
+    4.5rem,
+    10vw,
+    9rem
+  ); /* keeps the text clear of the ribbon */
 }
 .a_title {
   font-family: var(--font-display);
@@ -29,7 +33,10 @@
   animation: ribbon_in 0.9s var(--ease-spring) 0.2s backwards;
 }
 @keyframes ribbon_in {
-  from { transform: translateY(-110%); opacity: 0; }
+  from {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
 }
 
 /* ---------- Category tabs ---------- */
@@ -50,7 +57,10 @@
   color: var(--ink);
   font: 500 0.95rem var(--font-body);
   cursor: pointer;
-  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
 }
 .a_cat em {
   color: #8a8a8a;
@@ -58,24 +68,37 @@
   font-style: normal;
   font-variant-numeric: tabular-nums;
 }
-.a_cat:hover { border-color: var(--ribbon); }
+.a_cat:hover {
+  border-color: var(--ribbon);
+}
 .a_cat[aria-pressed="true"] {
   border-color: var(--ribbon);
   background: var(--ribbon);
   color: #fff;
 }
-.a_cat[aria-pressed="true"] em { color: rgba(255, 255, 255, 0.8); }
+.a_cat[aria-pressed="true"] em {
+  color: rgba(255, 255, 255, 0.8);
+}
 
-.arrivals .r_bar { margin-top: clamp(1.2rem, 2.6vw, 1.8rem); }
+.arrivals .r_bar {
+  margin-top: clamp(1.2rem, 2.6vw, 1.8rem);
+}
 .arrivals .s_grid {
   /* no sidebar here, so the cards can be a bit bigger than on the search page */
-  grid-template-columns: repeat(auto-fill, minmax(clamp(10rem, 15vw, 14rem), 1fr));
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(clamp(10rem, 15vw, 14rem), 1fr)
+  );
   margin-top: 1.2rem;
 }
 
 /* ---------- Empty state buttons ---------- */
-.r_empty .s_btn + .s_btn { margin-left: 0.6rem; }
-.r_empty a.s_btn { text-decoration: none; }
+.r_empty .s_btn + .s_btn {
+  margin-left: 0.6rem;
+}
+.r_empty a.s_btn {
+  text-decoration: none;
+}
 
 /* ---------- "New" badge on a cover (books that arrived this week) ---------- */
 .book_new {
@@ -94,13 +117,28 @@
 }
 
 @media (max-width: 560px) {
-  .arrivals .s_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* 2 per row on phones */
-  .a_cat { padding: 0.35rem 0.75rem; font-size: 0.88rem; }
-  .r_empty .s_btn { display: flex; width: 100%; margin: 0.5rem 0 0; }
-  .r_empty .s_btn + .s_btn { margin-left: 0; }
+  .arrivals .s_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  } /* 2 per row on phones */
+  .a_cat {
+    padding: 0.35rem 0.75rem;
+    font-size: 0.88rem;
+  }
+  .r_empty .s_btn {
+    display: flex;
+    width: 100%;
+    margin: 0.5rem 0 0;
+  }
+  .r_empty .s_btn + .s_btn {
+    margin-left: 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .a_ribbon { animation: none; }
-  .a_cat { transition: none; }
+  .a_ribbon {
+    animation: none;
+  }
+  .a_cat {
+    transition: none;
+  }
 }

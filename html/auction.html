@@ -38,21 +38,27 @@
 
   <body>
     <div data-include="components/nav.html"></div>
+
     <main class="auc">
-      <div class="auc_in">
-        <header class="auc_head">
-          <h1>Rare Book Auction</h1>
-          <p>
-            Bid on collector's editions, and look through every rare book we
-            have sold, with photos and full details.
-          </p>
-        </header>
+      <header class="auc_head">
+        <h1>Rare Book Auction</h1>
+        <p>
+          Bid on collector's editions, and look through every rare book we have
+          sold, with photos and full details.
+        </p>
+      </header>
 
-        <!-- Live lot (filled by auction.js) -->
-        <section class="live" id="live" aria-live="polite"></section>
+      <!-- Live lot (navy stage, filled by auction.js) -->
+      <section
+        class="stage"
+        id="live"
+        aria-live="polite"
+        aria-label="Live auction"
+      ></section>
 
-        <!-- Sold before -->
-        <section class="past" id="past" aria-labelledby="pastTitle">
+      <!-- Sold before -->
+      <section class="past" id="past" aria-labelledby="pastTitle">
+        <div class="auc_in">
           <div class="sec_head">
             <div>
               <h2 id="pastTitle">Sold before</h2>
@@ -65,8 +71,8 @@
                 role="group"
                 aria-label="Filter sold books"
               ></div>
-              <label class="sort"
-                >Sort by
+              <label class="sort">
+                Sort by
                 <select id="sort">
                   <option value="new">Newest sale</option>
                   <option value="hi">Highest price</option>
@@ -77,13 +83,13 @@
             </div>
           </div>
           <div class="lots" id="lots"></div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
 
     <div data-include="components/footer.html"></div>
 
-    <!-- Book details -->
+    <!-- Details of a sold book -->
     <dialog class="amod" id="lotModal" aria-labelledby="lmTitle">
       <button class="amod_close" type="button" aria-label="Close" data-close>
         <i class="fa-solid fa-xmark"></i>
@@ -94,8 +100,8 @@
           <div class="thumbs" id="lmThumbs"></div>
         </div>
         <div class="amod_info">
-          <h2 id="lmTitle"></h2>
-          <p class="muted" id="lmAuthor"></p>
+          <h2 id="lmTitle" dir="auto"></h2>
+          <p class="muted" id="lmAuthor" dir="auto"></p>
           <p class="sold_line" id="lmSold"></p>
           <p id="lmStory"></p>
           <dl class="facts" id="lmFacts"></dl>
@@ -104,33 +110,55 @@
     </dialog>
 
     <!-- Place a bid -->
-    <dialog class="amod amod--sm" id="bidModal" aria-labelledby="bidTitle">
-      <button class="amod_close" type="button" aria-label="Close" data-close>
-        <i class="fa-solid fa-xmark"></i>
-      </button>
-      <form class="bidform" id="bidForm" novalidate>
+    <dialog class="minimodal" id="bidModal" aria-labelledby="bidTitle">
+      <form class="mini_form" id="bidForm" novalidate>
+        <button class="mini_close" type="button" aria-label="Close">×</button>
         <h2 id="bidTitle">Place a bid</h2>
-        <p class="muted">
-          Current bid: <strong id="bidCur"></strong><br />Minimum bid:
-          <strong id="bidMin"></strong>
+        <p class="mini_info">
+          Current bid: <strong id="bidCurrent"></strong> JOD<br />
+          Minimum bid: <strong id="bidMin"></strong> JOD
         </p>
-        <div class="quick" id="bidQuick"></div>
-        <label class="f"
-          >Your bid (JOD)
+        <div class="mini_quick" id="bidQuick"></div>
+        <label class="mini_field">
+          <span>Your bid (JOD)</span>
           <input
-            id="bidAmt"
+            id="bidAmount"
             type="text"
             inputmode="decimal"
             autocomplete="off"
           />
         </label>
-        <p class="msg" id="bidMsg" role="alert"></p>
-        <button class="btn_main" type="submit">Confirm bid</button>
+        <p class="mini_msg" id="bidError" role="alert" hidden></p>
+        <button class="auction_btn" id="bidSubmit" type="submit">
+          Confirm bid
+        </button>
       </form>
     </dialog>
 
+    <!-- Next auction alert -->
+    <dialog class="minimodal" id="notifyModal" aria-labelledby="notifyTitle">
+      <form class="mini_form" id="notifyForm" novalidate>
+        <button class="mini_close" type="button" aria-label="Close">×</button>
+        <h2 id="notifyTitle">Get notified</h2>
+        <p class="mini_info">
+          We’ll email you when the next rare book auction goes live.
+        </p>
+        <label class="mini_field">
+          <span>Email</span>
+          <input id="notifyEmail" type="email" autocomplete="email" />
+        </label>
+        <p class="mini_msg" id="notifyMsg" role="status" hidden></p>
+        <button class="auction_btn" type="submit">Notify me</button>
+      </form>
+    </dialog>
+
+    <script src="../JS/config.js"></script>
+    <script src="../JS/api.js"></script>
+    <script src="../JS/core.js"></script>
     <script src="../JS/include.js"></script>
     <script src="../JS/nav.js"></script>
+    <script src="../JS/promo.js"></script>
+    <script src="../JS/rate.js"></script>
     <script src="../JS/auction.js"></script>
   </body>
 </html>

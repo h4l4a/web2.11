@@ -1,36 +1,13 @@
-/* Hero: reveal the text once the video reaches REVEAL_AT (seconds) */
+/* Hero: the text appears a moment after the picture (there is no intro video anymore) */
 (() => {
   const hero = document.getElementById("hero");
-  const video = document.getElementById("heroVideo");
+  if (!hero) return;
 
-  const REVEAL_AT = 5.2;
-  let revealed = false;
-
-  const reveal = () => {
-    if (revealed) return;
-    revealed = true;
+  const REVEAL_DELAY = 450; // ms after the page is ready
+  setTimeout(() => {
     hero.classList.add("is-revealed");
     document.querySelector("main").classList.add("pattern-on");
-  };
-
-  const watch = () => {
-    if (revealed) return;
-    if (video.currentTime >= REVEAL_AT) {
-      reveal();
-      return;
-    }
-    requestAnimationFrame(watch);
-  };
-
-  video.addEventListener("play", () => {
-    requestAnimationFrame(watch);
-  });
-
-  video.addEventListener("ended", reveal);
-  video.addEventListener("error", reveal);
-
-  video.play().catch(reveal);
-  setTimeout(reveal, 15000);
+  }, REVEAL_DELAY);
 })();
 
 /* Best Sellers: render the book row */
@@ -68,12 +45,14 @@
       loaded = true;
     } catch (err) {
       console.error(err);
-      grid.innerHTML = '<p class="book_empty">Couldn’t load the new releases.</p>';
+      grid.innerHTML =
+        '<p class="book_empty">Couldn’t load the new releases.</p>';
     }
   });
 
   /* Close: click the backdrop or the ribbon on the popup */
   modal.addEventListener("click", (e) => {
-    if (e.target === modal || e.target.closest(".new_ribbon--close")) modal.close();
+    if (e.target === modal || e.target.closest(".new_ribbon--close"))
+      modal.close();
   });
 })();

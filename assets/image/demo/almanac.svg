@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" role="img" aria-label="The Almanac of Stars">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#256da0"/><stop offset="1" stop-color="#194b6e"/></linearGradient>
+<linearGradient id="s" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".5" stop-color="#000" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/></linearGradient></defs>
+<rect width="600" height="800" fill="url(#g)"/><rect width="70" height="800" fill="url(#s)"/>
+<rect x="64" y="44" width="492" height="712" fill="none" stroke="#e8cf86" stroke-width="3" opacity=".9"/>
+<rect x="78" y="58" width="464" height="684" fill="none" stroke="#e8cf86" stroke-width="1" opacity=".6"/>
+<g transform="translate(310 150)" fill="none" stroke="#e8cf86" stroke-width="2" opacity=".9"><path d="M0-34L34 0 0 34-34 0Z"/><path d="M0-18L18 0 0 18-18 0Z"/></g>
+<text x="300" y="296" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="58" font-weight="600" fill="#fff6dc">The Almanac</text><text x="300" y="364" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="58" font-weight="600" fill="#fff6dc">of Stars</text>
+<path d="M200 412h200" stroke="#e8cf86" stroke-width="2" opacity=".8"/>
+<text x="310" y="640" text-anchor="middle" font-family="Lato, sans-serif" font-size="22" letter-spacing="5" fill="#f3e2ae">IDRIS MANSOUR</text>
+<text x="310" y="690" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="30" fill="#e8cf86">1887</text>
+</svg>

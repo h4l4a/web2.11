@@ -1,0 +1,283 @@
+/* =========================================================
+   About page (tokens from style.css)
+   ========================================================= */
+.about {
+  --navy: #2f4a1c;
+  --gold: #e3bf5b;
+  --line: #e8e6df;
+} /* dark green: the navy is only for the auction */
+.ab_wrap {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+.about h1,
+.about h2,
+.about h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  text-align: left;
+}
+.about p {
+  margin: 0;
+  line-height: 1.7;
+}
+.about h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  margin-bottom: 18px;
+}
+
+/* ---------- Hero ---------- */
+.ab_hero {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(3.5rem, 8vw, 6rem) 22px clamp(2.5rem, 5vw, 4rem);
+  text-align: center;
+}
+.ab_ar {
+  font: 500 clamp(2rem, 4.6vw, 3.3rem)/1.4 var(--font-arabic);
+  color: var(--navy);
+  text-wrap: balance;
+}
+.ab_hero h1 {
+  margin: 14px auto 0;
+  max-width: 30ch;
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-style: italic;
+  color: #3b3b37;
+}
+.ab_cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 28px;
+}
+.ab_btn {
+  display: inline-block;
+  padding: 0.8rem 1.5rem;
+  border: 2px solid var(--green);
+  border-radius: 8px;
+  background: var(--green);
+  color: #1c1c1c;
+  font: 600 1.15rem var(--font-btn);
+  text-decoration: none;
+  transition:
+    background-color 0.25s,
+    transform 0.25s var(--ease-out);
+}
+.ab_btn:hover {
+  background: var(--green-deep);
+  transform: translateY(-2px);
+}
+.ab_btn--ghost {
+  background: #fff;
+}
+.ab_btn--ghost:hover {
+  background: #f1f6e8;
+}
+
+/* ---------- Story ---------- */
+.ab_story {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+  padding-block: 2rem 4rem;
+}
+.ab_text {
+  padding: 1.6rem 1.8rem;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 18px;
+}
+.ab_text p + p {
+  margin-top: 12px;
+}
+.ab_facts {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ab_facts li {
+  display: grid;
+  gap: 2px;
+  padding: 16px 20px;
+  background: #e6f1d8;
+  color: #24361a;
+  border-radius: 14px;
+  border: 1px solid #d3e4bd;
+}
+.ab_facts b {
+  font: 600 1.7rem/1.1 var(--font-display);
+  color: #2f4a1c;
+}
+.ab_facts span {
+  color: #4a5f36;
+  font-size: 0.92rem;
+}
+
+/* ---------- Offer ---------- */
+.ab_offer {
+  padding-bottom: 4rem;
+}
+.ab_cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 18px;
+}
+.ab_cards article {
+  padding: 22px 20px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 12px 26px -22px rgba(0, 0, 0, 0.4);
+}
+.ab_cards i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: #eef4e4;
+  color: #5b7a35;
+  font-size: 18px;
+}
+.ab_cards article:last-child i {
+  background: #f3ecd2;
+  color: #8a6a10;
+}
+.ab_cards h3 {
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+.ab_cards p {
+  color: #55554f;
+  font-size: 0.95rem;
+}
+
+/* ---------- How ---------- */
+.ab_how {
+  padding-bottom: 4rem;
+}
+.ab_how ol {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: s;
+}
+.ab_how li {
+  position: relative;
+  padding: 16px 18px 16px 64px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 14px;
+  counter-increment: s;
+}
+.ab_how li::before {
+  content: counter(s);
+  position: absolute;
+  left: 16px;
+  top: 14px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #1c1c1c;
+  font: 700 1rem var(--font-body);
+}
+
+/* ---------- FAQ ---------- */
+.ab_faq {
+  max-width: 820px;
+  padding-bottom: 4rem;
+}
+.ab_faq details {
+  margin-bottom: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.ab_faq summary {
+  padding: 14px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style-position: inside;
+}
+.ab_faq details[open] summary {
+  border-bottom: 1px solid var(--line);
+}
+.ab_faq details p {
+  padding: 14px 18px 16px;
+  color: #4a4a45;
+}
+.ab_faq summary:focus-visible,
+.ab_btn:focus-visible {
+  outline: 3px solid var(--navy);
+  outline-offset: 2px;
+}
+
+/* ---------- Contact ---------- */
+.ab_contact {
+  padding: 3.2rem 0;
+  background: var(--navy);
+  color: #fff;
+}
+.ab_contact h2 {
+  color: #fff;
+}
+.ab_contact p {
+  color: #e4eed6;
+}
+.ab_contact ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ab_contact li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+}
+.ab_contact li[hidden] {
+  display: none;
+}
+.ab_contact i {
+  color: var(--gold);
+}
+.ab_contact a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+}
+.ab_contact a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .ab_story {
+    grid-template-columns: 1fr;
+  }
+  .ab_text {
+    padding: 1.2rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ab_btn {
+    transition: none;
+  }
+}

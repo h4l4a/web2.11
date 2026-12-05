@@ -50,19 +50,10 @@
             <span class="s_rule" aria-hidden="true"></span>
           </div>
           <p class="s_sub soft-white">
-            Fresh off the digital press! Everything added to our library in the
-            last 30 days.
+            Fresh off the shelf! Everything added to our library in the last six
+            months, newest first.
           </p>
         </header>
-
-        <!-- Categories that have new books -->
-        <div
-          class="a_cats"
-          id="aCats"
-          role="group"
-          aria-label="Filter by category"
-          hidden
-        ></div>
 
         <section class="results" id="aResults" aria-label="New arrivals">
           <div class="r_bar">
@@ -76,13 +67,10 @@
           <div class="s_grid" id="aGrid" aria-busy="true"></div>
 
           <div class="r_empty" id="aEmpty" hidden>
-            <h2 id="aEmptyTitle">Nothing new this month yet</h2>
+            <h2 id="aEmptyTitle">Nothing new in the last six months</h2>
             <p id="aEmptyText">
               New books are added all the time. Check back soon!
             </p>
-            <button class="s_btn" id="aReset" type="button">
-              Show all new arrivals
-            </button>
             <a
               class="s_btn s_btn--ghost"
               id="aBrowse"
@@ -190,11 +178,14 @@
         </div>
       </div>
     </dialog>
+    <script src="../JS/config.js"></script>
     <script src="../JS/api.js"></script>
+    <script src="../JS/core.js"></script>
     <script src="../JS/include.js"></script>
-    <script src="../JS/search-engine.js"></script>
-    <script src="../JS/books.js"></script>
     <script src="../JS/nav.js"></script>
+    <script src="../JS/promo.js"></script>
+    <script src="../JS/rate.js"></script>
+    <script src="../JS/books.js"></script>
     <script src="../JS/arrivals.js"></script>
   </body>
 </html>

@@ -27,7 +27,8 @@
 
   const input = $("sInput");
   const filters = $("filters");
-  const nameOf = (slug) => CATEGORY_LIST.find((c) => c.slug === slug)?.name ?? slug;
+  const nameOf = (slug) =>
+    CATEGORY_LIST.find((c) => c.slug === slug)?.name ?? slug;
 
   /* ---------- State <-> URL ---------- */
   const toNum = (v) => {
@@ -38,10 +39,17 @@
 
   function readURL() {
     const u = new URLSearchParams(location.search);
-    const slugs = u.getAll("category").flatMap((v) => v.split(",")).map((s) => s.trim());
+    const slugs = u
+      .getAll("category")
+      .flatMap((v) => v.split(","))
+      .map((s) => s.trim());
     return {
       q: (u.get("q") || "").trim().slice(0, 100),
-      categories: [...new Set(slugs.filter((s) => CATEGORY_LIST.some((c) => c.slug === s)))], // unknown slugs are ignored
+      categories: [
+        ...new Set(
+          slugs.filter((s) => CATEGORY_LIST.some((c) => c.slug === s)),
+        ),
+      ], // unknown slugs are ignored
       languages: u.getAll("lang"),
       publishers: u.getAll("publisher"),
       minPrice: toNum(u.get("min")),
@@ -82,12 +90,32 @@
   };
 
   /* ---------- Filter controls ---------- */
-  function renderGroup(host, name, options, limit = Infinity) {
+  function renderGroup(
+    host,
+    name,
+    options,
+    limit = Infinity,
+    sortByCount = false,
+  ) {
     const selected = new Set(state[name]);
     /* a selected value that no longer exists in the list (e.g. typed in the URL) stays visible so it can be removed */
+    /* options that have books in the current results come first (the list shows only the first few, the rest is behind "Show all") */
+    const ordered = sortByCount
+      ? options
+          .map((o, i) => [o, i])
+          .sort(
+            (a, b) =>
+              (b[0].count > 0) - (a[0].count > 0) ||
+              b[0].count - a[0].count ||
+              a[1] - b[1],
+          )
+          .map((x) => x[0])
+      : options;
     const all = [
-      ...options,
-      ...[...selected].filter((v) => !options.some((o) => o.value === v)).map((v) => ({ value: v, label: nameOf(v), count: 0 })),
+      ...ordered,
+      ...[...selected]
+        .filter((v) => !options.some((o) => o.value === v))
+        .map((v) => ({ value: v, label: nameOf(v), count: 0 })),
     ];
 
     const sig = all.map((o) => o.value).join("|");
@@ -118,8 +146,14 @@
 
   function renderFacets(f) {
     renderGroup($("fCategories"), "categories", f.categories);
-    renderGroup($("fLanguages"), "languages", f.languages, FACET_LIMIT);
-    renderGroup($("fPublishers"), "publishers", f.publishers, FACET_LIMIT);
+    renderGroup($("fLanguages"), "languages", f.languages, FACET_LIMIT, true);
+    renderGroup(
+      $("fPublishers"),
+      "publishers",
+      f.publishers,
+      FACET_LIMIT,
+      true,
+    );
     $("fStockCount").textContent = f.inStock;
     $("fMin").placeholder = f.price.min;
     $("fMax").placeholder = f.price.max;
@@ -143,27 +177,64 @@
     });
     document.querySelectorAll(".f_preset").forEach((b) => {
       const p = PRICE_PRESETS[b.dataset.i];
-      b.setAttribute("aria-pressed", p.min === state.minPrice && p.max === state.maxPrice);
+      b.setAttribute(
+        "aria-pressed",
+        p.min === state.minPrice && p.max === state.maxPrice,
+      );
     });
   }
 
   /* ---------- Active filters (chips) ---------- */
   function activeFilters() {
     const list = [];
-    state.categories.forEach((s) => list.push({ label: nameOf(s), clear: () => (state.categories = state.categories.filter((x) => x !== s)) }));
-    state.languages.forEach((v) => list.push({ label: v, clear: () => (state.languages = state.languages.filter((x) => x !== v)) }));
-    state.publishers.forEach((v) => list.push({ label: v, clear: () => (state.publishers = state.publishers.filter((x) => x !== v)) }));
+    state.categories.forEach((s) =>
+      list.push({
+        label: nameOf(s),
+        clear: () =>
+          (state.categories = state.categories.filter((x) => x !== s)),
+      }),
+    );
+    state.languages.forEach((v) =>
+      list.push({
+        label: v,
+        clear: () => (state.languages = state.languages.filter((x) => x !== v)),
+      }),
+    );
+    state.publishers.forEach((v) =>
+      list.push({
+        label: v,
+        clear: () =>
+          (state.publishers = state.publishers.filter((x) => x !== v)),
+      }),
+    );
     if (state.minPrice !== null || state.maxPrice !== null) {
       const { minPrice: a, maxPrice: b } = state;
-      const label = a !== null && b !== null ? `${fmt(a)} – ${fmt(b)} JOD` : a !== null ? `From ${fmt(a)} JOD` : `Up to ${fmt(b)} JOD`;
-      list.push({ label, clear: () => ((state.minPrice = null), (state.maxPrice = null)) });
+      const label =
+        a !== null && b !== null
+          ? `${fmt(a)} – ${fmt(b)} JOD`
+          : a !== null
+            ? `From ${fmt(a)} JOD`
+            : `Up to ${fmt(b)} JOD`;
+      list.push({
+        label,
+        clear: () => ((state.minPrice = null), (state.maxPrice = null)),
+      });
     }
     if (state.yearFrom !== null || state.yearTo !== null) {
       const { yearFrom: a, yearTo: b } = state;
-      const label = a !== null && b !== null ? `${a} – ${b}` : a !== null ? `Since ${a}` : `Until ${b}`;
-      list.push({ label, clear: () => ((state.yearFrom = null), (state.yearTo = null)) });
+      const label =
+        a !== null && b !== null
+          ? `${a} – ${b}`
+          : a !== null
+            ? `Since ${a}`
+            : `Until ${b}`;
+      list.push({
+        label,
+        clear: () => ((state.yearFrom = null), (state.yearTo = null)),
+      });
     }
-    if (state.inStock) list.push({ label: "In stock", clear: () => (state.inStock = false) });
+    if (state.inStock)
+      list.push({ label: "In stock", clear: () => (state.inStock = false) });
     return list;
   }
 
@@ -182,7 +253,10 @@
         <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>`,
         )
-        .join("") + (list.length > 1 ? '<button class="chip_clear" type="button" data-clear>Clear all</button>' : "");
+        .join("") +
+      (list.length > 1
+        ? '<button class="chip_clear" type="button" data-clear>Clear all</button>'
+        : "");
 
     const n = list.length;
     $("fBadge").textContent = n;
@@ -191,7 +265,8 @@
   }
 
   function updateHeading() {
-    const one = state.categories.length === 1 ? nameOf(state.categories[0]) : null;
+    const one =
+      state.categories.length === 1 ? nameOf(state.categories[0]) : null;
     $("sTitle").textContent = one || "Advanced Search";
     $("sSub").textContent = one
       ? `Browse our ${one} collection, or narrow it down with the filters.`
@@ -208,7 +283,10 @@
   }
 
   /* ---------- Results ---------- */
-  const SKELETON = Array.from({ length: 8 }, () => '<div class="skel" aria-hidden="true"></div>').join("");
+  const SKELETON = Array.from(
+    { length: 8 },
+    () => '<div class="skel" aria-hidden="true"></div>',
+  ).join("");
 
   async function run(append = false) {
     const my = ++reqId;
@@ -238,7 +316,9 @@
 
     const wished = store.get(KEYS.wish, []);
     data.items.forEach((b) => BOOKS.set(String(b.id), b));
-    const html = data.items.map((b) => bookCard(b, wished.includes(String(b.id)))).join("");
+    const html = data.items
+      .map((b) => bookCard(b, wished.includes(String(b.id))))
+      .join("");
     const before = grid.children.length;
     if (append) grid.insertAdjacentHTML("beforeend", html);
     else grid.innerHTML = html;
@@ -248,15 +328,21 @@
     $("rError").hidden = true;
     grid.hidden = total === 0;
     $("rMore").hidden = shown >= total;
-    $("rShown").textContent = shown < total ? `Showing ${shown} of ${total}` : "";
-    $("rCount").textContent = `${total} ${total === 1 ? "book" : "books"}${state.q ? ` for “${state.q}”` : ""}`;
-    $("fApply").textContent = total ? `Show ${total} ${total === 1 ? "book" : "books"}` : "No results";
+    $("rShown").textContent =
+      shown < total ? `Showing ${shown} of ${total}` : "";
+    $("rCount").textContent =
+      `${total} ${total === 1 ? "book" : "books"}${state.q ? ` for “${state.q}”` : ""}`;
+    $("fApply").textContent = total
+      ? `Show ${total} ${total === 1 ? "book" : "books"}`
+      : "No results";
 
     const note = $("rNote");
     note.hidden = !data.fuzzy;
-    if (data.fuzzy) note.textContent = `No exact match for “${state.q}”. These are the closest results.`;
+    if (data.fuzzy)
+      note.textContent = `No exact match for “${state.q}”. These are the closest results.`;
 
-    if (append && html) grid.children[before]?.querySelector("a")?.focus({ preventScroll: true });
+    if (append && html)
+      grid.children[before]?.querySelector("a")?.focus({ preventScroll: true });
     grid.setAttribute("aria-busy", "false");
     $("results").classList.remove("is-loading");
   }
@@ -322,7 +408,10 @@
     });
     el.addEventListener("change", () => {
       /* "from" bigger than "to": swap them */
-      const [lo, hi] = key.startsWith("min") || key.startsWith("max") ? ["minPrice", "maxPrice"] : ["yearFrom", "yearTo"];
+      const [lo, hi] =
+        key.startsWith("min") || key.startsWith("max")
+          ? ["minPrice", "maxPrice"]
+          : ["yearFrom", "yearTo"];
       if (state[lo] !== null && state[hi] !== null && state[lo] > state[hi]) {
         [state[lo], state[hi]] = [state[hi], state[lo]];
         syncControls();
@@ -333,11 +422,15 @@
   const syncPresets = () =>
     document.querySelectorAll(".f_preset").forEach((b) => {
       const p = PRICE_PRESETS[b.dataset.i];
-      b.setAttribute("aria-pressed", p.min === state.minPrice && p.max === state.maxPrice);
+      b.setAttribute(
+        "aria-pressed",
+        p.min === state.minPrice && p.max === state.maxPrice,
+      );
     });
 
   $("fPresets").innerHTML = PRICE_PRESETS.map(
-    (p, i) => `<button class="f_preset" type="button" data-i="${i}" aria-pressed="false">${esc(p.label)}</button>`,
+    (p, i) =>
+      `<button class="f_preset" type="button" data-i="${i}" aria-pressed="false">${esc(p.label)}</button>`,
   ).join("");
   $("fPresets").addEventListener("click", (e) => {
     const b = e.target.closest(".f_preset");
@@ -371,7 +464,9 @@
     changed({ now: true });
   });
 
-  $("rSort").innerHTML = Object.entries(SORTS).map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join("");
+  $("rSort").innerHTML = Object.entries(SORTS)
+    .map(([v, l]) => `<option value="${v}">${esc(l)}</option>`)
+    .join("");
   $("rSort").addEventListener("change", (e) => {
     state.sort = e.target.value;
     changed({ now: true });
@@ -386,7 +481,9 @@
   /* ---------- Search box + suggestions ---------- */
   const phone = matchMedia("(max-width: 560px)");
   const setPlaceholder = () =>
-    (input.placeholder = phone.matches ? "Search books…" : "Search by title, author, publisher…");
+    (input.placeholder = phone.matches
+      ? "Search books…"
+      : "Search by title, author, publisher…");
   setPlaceholder();
   phone.addEventListener("change", setPlaceholder);
 
@@ -405,8 +502,12 @@
 
   function setActive(i) {
     active = i;
-    list.querySelectorAll("[role=option]").forEach((li, k) => li.classList.toggle("is-active", k === i));
-    i >= 0 ? input.setAttribute("aria-activedescendant", "sug" + i) : input.removeAttribute("aria-activedescendant");
+    list
+      .querySelectorAll("[role=option]")
+      .forEach((li, k) => li.classList.toggle("is-active", k === i));
+    i >= 0
+      ? input.setAttribute("aria-activedescendant", "sug" + i)
+      : input.removeAttribute("aria-activedescendant");
   }
 
   async function suggest() {
@@ -423,8 +524,18 @@
 
     /* categories first: typing "fiction" usually means the whole category */
     items = [
-      ...r.categories.map((c) => ({ type: "Category", label: c.name, value: c.slug })),
-      ...r.books.map((b) => ({ type: "Book", label: b.title, sub: b.author, img: b.cover, value: b.title })),
+      ...r.categories.map((c) => ({
+        type: "Category",
+        label: c.name,
+        value: c.slug,
+      })),
+      ...r.books.map((b) => ({
+        type: "Book",
+        label: b.title,
+        sub: b.author,
+        img: b.cover,
+        value: b.title,
+      })),
       ...r.authors.map((a) => ({ type: "Author", label: a, value: a })),
     ];
     if (!items.length) return closeSuggest();
@@ -508,7 +619,12 @@
 
   /* "/" jumps to the search box */
   document.addEventListener("keydown", (e) => {
-    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !/^(input|textarea|select)$/i.test(document.activeElement?.tagName)) {
+    if (
+      e.key === "/" &&
+      !e.ctrlKey &&
+      !e.metaKey &&
+      !/^(input|textarea|select)$/i.test(document.activeElement?.tagName)
+    ) {
       e.preventDefault();
       input.focus();
     }
@@ -542,19 +658,26 @@
   $("fClose").addEventListener("click", () => closeDrawer());
   $("fApply").addEventListener("click", () => closeDrawer());
   backdrop.addEventListener("click", () => closeDrawer());
-  narrow.addEventListener("change", () => !narrow.matches && closeDrawer(false));
+  narrow.addEventListener(
+    "change",
+    () => !narrow.matches && closeDrawer(false),
+  );
 
   filters.addEventListener("keydown", (e) => {
     if (!filters.classList.contains("is-open")) return;
     if (e.key === "Escape") return closeDrawer();
     if (e.key !== "Tab") return;
     /* keep Tab inside the drawer */
-    const focusable = [...filters.querySelectorAll("button, input, a[href]")].filter((el) => !el.disabled && el.offsetParent !== null);
+    const focusable = [
+      ...filters.querySelectorAll("button, input, a[href]"),
+    ].filter((el) => !el.disabled && el.offsetParent !== null);
     const first = focusable[0];
     const last = focusable[focusable.length - 1];
     if (!first) return;
-    if (e.shiftKey && document.activeElement === first) (e.preventDefault(), last.focus());
-    else if (!e.shiftKey && document.activeElement === last) (e.preventDefault(), first.focus());
+    if (e.shiftKey && document.activeElement === first)
+      (e.preventDefault(), last.focus());
+    else if (!e.shiftKey && document.activeElement === last)
+      (e.preventDefault(), first.focus());
   });
 
   /* ---------- Start ---------- */

@@ -1,3 +1,6 @@
+<!-- Offers bar: filled by promo.js (hidden when there is no offer) -->
+<div class="promo-bar" id="promoBar" hidden></div>
+
 <nav class="site-nav">
   <div class="navbar__inner">
     <a href="index.html" class="navbar__logo gradiant"> UniBooks </a>
@@ -12,26 +15,28 @@
 
         <ul class="category-dropdown">
           <li>
-            <a href="search.html?category=fiction-novels">Fiction & Novels</a>
+            <a href="search.html?category=fiction-novels"
+              >Fiction &amp; Novels</a
+            >
           </li>
           <li>
             <a href="search.html?category=self-development">Self-Development</a>
           </li>
           <li>
             <a href="search.html?category=business-finance"
-              >Business & Finance</a
+              >Business &amp; Finance</a
             >
           </li>
           <li><a href="search.html?category=religion">Religion</a></li>
           <li>
             <a href="search.html?category=history-politics"
-              >History & Politics</a
+              >History &amp; Politics</a
             >
           </li>
           <li>
-            <a href="search.html?category=science-tech">Science & Tech</a>
+            <a href="search.html?category=science-tech">Science &amp; Tech</a>
           </li>
-          <li><a href="search.html?category=kids-ya">Kids & YA</a></li>
+          <li><a href="search.html?category=kids-ya">Kids &amp; YA</a></li>
           <li><a href="search.html?category=notebook">Notebook</a></li>
         </ul>
       </li>
@@ -44,11 +49,36 @@
       <a href="search.html" aria-label="Search">
         <i class="fa-solid fa-magnifying-glass"></i>
       </a>
-      <a href="account.html" aria-label="Account">
-        <i class="fa-regular fa-user"></i>
-      </a>
+
+      <!-- Account: nav.js swaps this for the signed-in version (avatar + menu) -->
+      <div class="nav-user" id="navUser">
+        <a
+          class="nav-user__btn nav-user__btn--guest"
+          href="account.html"
+          aria-label="Sign in"
+        >
+          <i class="fa-solid fa-right-to-bracket"></i><span>Sign in</span>
+        </a>
+      </div>
+
       <a href="account.html#cart" aria-label="Cart" class="navbar__cart">
-        <span class="i-cart"></span>
+        <span class="i-cart"
+          ><svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="9" cy="21" r="1" />
+            <circle cx="20" cy="21" r="1" />
+            <path
+              d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"
+            /></svg
+        ></span>
+        <span class="nav-badge" id="navCartBadge" hidden></span>
       </a>
 
       <button

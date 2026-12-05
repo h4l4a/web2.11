@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create account | UniBooks</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/account.css" />
+  </head>
+  <body>
+    <div data-include="components/nav.html"></div>
+
+    <main class="acc">
+      <section class="auth">
+        <div class="auth-card">
+          <div class="auth-side">
+            <h2>Join UniBooks</h2>
+            <p>
+              One account for your favorites, your orders and the rare book
+              auctions.
+            </p>
+            <ul>
+              <li>
+                <i class="fa-solid fa-heart"></i> Save your favorite books
+              </li>
+              <li><i class="fa-solid fa-truck"></i> Track every order</li>
+              <li>
+                <i class="fa-solid fa-bolt"></i> Check out faster next time
+              </li>
+            </ul>
+          </div>
+
+          <div class="auth-main">
+            <h1 class="auth-title">Create your account</h1>
+
+            <form class="f" id="signupForm" action="#" novalidate>
+              <label class="fld"
+                >Full name<input
+                  type="text"
+                  id="signupName"
+                  placeholder="Your name"
+                  autocomplete="name"
+              /></label>
+              <label class="fld"
+                >Email<input
+                  type="email"
+                  id="signupEmail"
+                  placeholder="you@email.com"
+                  autocomplete="email"
+                  required
+              /></label>
+              <label class="fld"
+                >Password<input
+                  type="password"
+                  id="signupPass"
+                  placeholder="At least 8 characters"
+                  autocomplete="new-password"
+              /></label>
+              <label class="chk"
+                ><input type="checkbox" id="signupTerms" /> I agree to the Terms
+                and Privacy Policy</label
+              >
+              <p class="msg" id="signupMsg" role="alert"></p>
+              <button type="submit" class="btn">Create account</button>
+            </form>
+
+            <p class="auth-switch">
+              Already have an account?
+              <a id="signinLink" href="account.html">Sign in</a>
+            </p>
+
+            <div class="auth-or"><span>or sign up with</span></div>
+            <div class="auth-social" id="socialBox">
+              <button type="button" class="soc" data-provider="google">
+                <i class="fa-brands fa-google"></i> Google
+              </button>
+              <button type="button" class="soc" data-provider="apple">
+                <i class="fa-brands fa-apple"></i> Apple
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div data-include="components/footer.html"></div>
+
+    <script src="../JS/config.js"></script>
+    <script src="../JS/api.js"></script>
+    <script src="../JS/core.js"></script>
+    <script src="../JS/include.js"></script>
+    <script src="../JS/nav.js"></script>
+    <script src="../JS/promo.js"></script>
+    <script src="../JS/rate.js"></script>
+    <script src="../JS/register.js"></script>
+  </body>
+</html>
