@@ -151,7 +151,7 @@
       $("fPublishers"),
       "publishers",
       f.publishers,
-      FACET_LIMIT,
+      Infinity, // show every publisher (the list has its own scroll)
       true,
     );
     $("fStockCount").textContent = f.inStock;

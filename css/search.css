@@ -253,11 +253,9 @@
    Filters
    ========================================================= */
 .filters {
-  position: sticky;
-  top: calc(var(--nav-h) + 1rem);
+  position: relative; /* not sticky any more: the panel is always shown in full, even with few results */
   display: flex;
   flex-direction: column;
-  max-height: calc(100svh - var(--nav-h) - 2rem);
   overflow: hidden;
   border-radius: 1.2rem;
   background: #fff;
@@ -290,6 +288,28 @@
   padding: 0.8rem 1.3rem 0.4rem;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scroll-behavior: smooth;
+
+  /* nicer scrollbar: thin, green, rounded (Firefox) */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(138, 174, 90, 0.55) transparent;
+}
+/* same scrollbar for Chrome / Edge / Safari */
+.filters_body::-webkit-scrollbar {
+  width: 10px;
+}
+.filters_body::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 0.6rem 0;
+}
+.filters_body::-webkit-scrollbar-thumb {
+  background: rgba(138, 174, 90, 0.45);
+  border: 3px solid #fff; /* makes the thumb look thin and floating */
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+.filters_body::-webkit-scrollbar-thumb:hover {
+  background: var(--green-deep);
 }
 .filters_foot {
   display: flex;
@@ -692,4 +712,28 @@ html.lock .search {
   .filters_body {
     min-height: 760px;
   }
+}
+
+/* ---------- Publisher list: its own small scroll, so ALL publishers are there (no "Show all" button) ---------- */
+#fPublishers {
+  max-height: 15rem; /* about 8 rows; make it bigger to show more rows before scrolling */
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: 0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(138, 174, 90, 0.55) transparent;
+}
+#fPublishers::-webkit-scrollbar {
+  width: 10px;
+}
+#fPublishers::-webkit-scrollbar-track {
+  background: transparent;
+}
+#fPublishers::-webkit-scrollbar-thumb {
+  background: rgba(138, 174, 90, 0.45);
+  border: 3px solid #fff;
+  border-radius: 999px;
+}
+#fPublishers::-webkit-scrollbar-thumb:hover {
+  background: var(--green-deep);
 }
