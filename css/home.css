@@ -497,23 +497,20 @@ transform: none;
   transform: none;
 }
 
-/* ---------- Shelf ----------
-   Built WITHOUT "zoom" (Safari on iPhone handled it differently and shifted the shelf).
-   Every size below is  (number) * --u , where --u is the size of one design pixel.
-   --u grows with the screen width: 0.15px on a small phone up to 0.5px on a wide screen. */
+/* ---------- Shelf ---------- */
 .shelf {
   --u: clamp(0.15px, calc(0.15px + (100vw - 320px) * 0.35 / 1180), 0.5px);
 
   position: relative;
   direction: ltr;
-  width: calc(2128 * var(--u)); /* the visible wood of the shelf */
-  height: calc(1139 * var(--u)); /* books (828) + wood (400) - the part where books sink in (89) */
-  padding-top: calc(100 * var(--u)); /* room for a book to lift on hover */
+  width: calc(2128 * var(--u));
+  height: calc(1139 * var(--u)); 
+  padding-top: calc(100 * var(--u)); 
   box-sizing: content-box;
   margin-inline: calc(3vw - var(--pad-x)) auto;
-  margin-top: calc(clamp(3rem, 5vw, 4.5rem) - 100 * var(--u)); /* minus the padding-top, so the books stay where they were */
-  overflow: hidden; /* fallback for old browsers */
-  overflow-x: clip; /* crops the empty sides of the platform image, lets books lift up */
+  margin-top: calc(clamp(3rem, 5vw, 4.5rem) - 100 * var(--u)); 
+  overflow: hidden; 
+  overflow-x: clip; 
 }
 
 .image-container {
