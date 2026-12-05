@@ -498,6 +498,7 @@ footer {
 .gradiant {
   display: inline-block;
   padding: 0;
+  margin: 0; 
   font-family: "Poppins", sans-serif;
   font-size: clamp(38px, 4.5vw, 60px);
   font-weight: 780;
