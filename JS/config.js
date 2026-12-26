@@ -4,7 +4,7 @@
    Everything that is "the store's own information" lives here, in one place.
    ========================================================= */
 window.UB_CONFIG = {
-  apiBase: "../api/", // folder of the PHP endpoints (used only by later-database/JS/api.live.js; the mock api.js ignores it)
+  apiBase: "api/", // folder of the PHP endpoints (used only by later-database/JS/api.live.js; the mock api.js ignores it)
 
   /* Contact. Both numbers are on WhatsApp. */
   phones: ["0785158548", "0789949794"],

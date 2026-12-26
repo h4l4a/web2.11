@@ -1,44 +1,78 @@
 /* =========================================================
-   UniBooks - API layer  (MOCK version: no server, no database)
+   UniBooks - API layer  (LIVE version: talks to the PHP endpoints / the database)
 
-   Every page talks to the "server" ONLY through the functions in this file.
-   In this version the answers come from JS/mock/ (sample data kept in the browser), so the whole
-   site can be reviewed before the backend exists.
+   Use this file INSTEAD of JS/api.js when the backend is ready (and delete JS/mock/).
+   It has exactly the same functions as the mock api.js, so no page has to change.
 
-   Going live later = two steps, nothing else changes in the pages:
-     1. replace this file with  later-database/JS/api.live.js  (same functions, same names, but it calls the PHP endpoints)
-     2. delete the JS/mock/ folder
-   The endpoints, their fields and the database tables are in later-database/API.md and schema.sql.
+   Every page talks to the server ONLY through the functions in this file.
+   Each function = one PHP endpoint under UB_CONFIG.apiBase (the full list with the
+   exact fields is in README.md, and the tables in database/schema.sql).
 
-   Names: the pages use camelCase (categorySlug, currentBid, endsAt ...). The database/PHP side uses
-   snake_case (category_slug, current_bid, ends_at ...); api.live.js converts both ways.
+   NAMES: the server speaks the database's language, snake_case (category_slug, current_bid,
+   ends_at ...). This file turns the answers into camelCase for the pages (categorySlug,
+   currentBid, endsAt ...) and turns what the pages send back into snake_case. The comments
+   below use the camelCase names the pages see.
 
    Errors: every function throws an Error with
-     err.status  the HTTP-like status          err.code   a short code (e.g. "LOW_BID")
+     err.status  the HTTP status          err.code   a short code from the server (e.g. "LOW_BID")
    ========================================================= */
 
-/* The sample "server" lives in JS/mock/. Load it from here so the HTML pages stay identical to the live ones. */
-(() => {
-  const base = new URL("mock/", document.currentScript.src).href;
-  ["mock-data", "mock-search", "mock-server"].forEach((n) =>
-    document.write('<script src="' + base + n + '.js"><\/script>'),
-  );
-})();
+const toCamel = (v) =>
+  Array.isArray(v)
+    ? v.map(toCamel)
+    : v && typeof v === "object"
+      ? Object.fromEntries(
+          Object.entries(v).map(([k, x]) => [
+            k.replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase()),
+            toCamel(x),
+          ]),
+        )
+      : v;
+const toSnake = (v) =>
+  Array.isArray(v)
+    ? v.map(toSnake)
+    : v && typeof v === "object"
+      ? Object.fromEntries(
+          Object.entries(v).map(([k, x]) => [
+            k.replace(/[A-Z]/g, (c) => "_" + c.toLowerCase()),
+            toSnake(x),
+          ]),
+        )
+      : v;
 
-/* ---------- One place that talks to the "server" ----------
-   Live version: fetch() to the PHP endpoints. Mock version: UBMock.handle() answers from the sample data. */
+/* ---------- One place that talks to the network ---------- */
 async function request(endpoint, { method = "GET", params, body } = {}) {
-  /* the query string, exactly as the browser would send it (every value arrives as text) */
-  const query = {};
+  const url = new URL(UB_CONFIG.apiBase + endpoint, location.href);
   for (const [key, value] of Object.entries(params || {})) {
     if (value === undefined || value === null || value === "") continue;
-    const name = key.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
-    query[name] = Array.isArray(value) ? value.map(String) : String(value);
+    /* lists are sent the PHP way: category[]=a&category[]=b */
+    if (Array.isArray(value))
+      value.forEach((v) => url.searchParams.append(key + "[]", v));
+    else url.searchParams.set(key, value);
   }
-  return UBMock.handle(method, endpoint, {
-    params: query,
-    body: body ? JSON.parse(JSON.stringify(body)) : {},
+
+  const res = await fetch(url, {
+    method,
+    credentials: "same-origin", // the PHP session cookie
+    headers: body ? { "Content-Type": "application/json" } : undefined,
+    body: body ? JSON.stringify(toSnake(body)) : undefined,
   });
+
+  let data = null;
+  try {
+    data = toCamel(await res.json());
+  } catch {} // an empty or non-JSON answer
+  if (!res.ok) {
+    throw Object.assign(
+      new Error(data?.message || "Request failed (" + res.status + ")"),
+      {
+        ...(data || {}),
+        status: res.status,
+        code: data?.code || "HTTP_" + res.status,
+      },
+    );
+  }
+  return data;
 }
 
 const notFound = (err) => err.status === 404;
@@ -189,9 +223,19 @@ const registerUser = ({ name, email, password }) =>
   request("register.php", { method: "POST", body: { name, email, password } });
 
 /* "Continue with Google / Apple". provider = "google" | "apple".
-   Mock: signs a sample user in and returns it. (Live: the browser leaves for api/auth/<provider>.php.) */
-const socialLogin = (provider, next = "") =>
-  request("social-login.php", { method: "POST", body: { provider } });
+   The browser leaves for api/auth/<provider>.php (OAuth), which signs the user in and sends
+   them back to `next`, so this never returns. */
+function socialLogin(provider, next = "") {
+  location.href = new URL(
+    UB_CONFIG.apiBase +
+      "auth/" +
+      provider +
+      ".php?next=" +
+      encodeURIComponent(next),
+    location.href,
+  ).href;
+  return new Promise(() => {}); // the page is leaving
+}
 
 /* POST logout.php */
 const logoutUser = () => request("logout.php", { method: "POST" });
