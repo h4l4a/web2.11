@@ -111,9 +111,9 @@ function syncBuy() {
 
 async function openBook(id) {
   if (!modal) return;
-  let b = null;
+  let b = BOOKS.get(id) || null; // use the book already on the page
   try {
-    b = await getBook(id);
+    b = b || (await getBook(id));
   } catch {}
   if (!b) return;
 

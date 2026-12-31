@@ -35,7 +35,7 @@
   if (!ribbon || !modal || !grid) return;
 
   initBookGrid(grid);
-  let loaded = false;
+  let loaded = grid.children.length > 0; // PHP may have printed the books
 
   ribbon.addEventListener("click", async () => {
     modal.showModal();

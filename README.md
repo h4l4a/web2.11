@@ -1,7 +1,7 @@
 # UniBooks - front end (v2.11)
 
 Plain HTML / CSS / JavaScript, **no backend and no database needed**.
-Serve the folder with any web server (e.g. VS Code Live Server) and open `html/index.html`.
+Serve the folder with any web server (e.g. VS Code Live Server) and open `html/index.php`.
 
 All the data comes through `JS/api.js`. In this version the answers come from sample data in `JS/mock/`
 (saved in the browser), so every screen can be reviewed. A small "MOCK DATA" tag with a **Reset** button

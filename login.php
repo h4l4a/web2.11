@@ -1,9 +1,32 @@
+<?php
+session_start();
+require __DIR__ . "/database/db.php";
+$msg = isset($_GET["new"]) ? "Account created, you can sign in" : "";
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $email = trim($_POST["email"]);
+    $stmt = mysqli_prepare($conn, "select * from users where email = ?");
+    mysqli_stmt_bind_param($stmt, "s", $email);
+    mysqli_stmt_execute($stmt);
+    $user = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+    if ($user && password_verify($_POST["password"], $user["password"])) {
+        session_regenerate_id(true);
+        $_SESSION["user_id"] = $user["id"];
+        $_SESSION["name"] = $user["name"];
+        $_SESSION["role"] = $user["role"];
+        header("Location: " . ($user["role"] == "admin" ? "admin.php" : "index.php"));
+        exit;
+    }
+    $msg = "Wrong email or password";
+}
+?>
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Create account | UniBooks</title>
+    <title>Sign in | UniBooks</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -55,53 +78,16 @@
           </div>
 
           <div class="auth-main">
-            <h1 class="auth-title">Create your account</h1>
+            <h1 class="auth-title">Sign in</h1>
 
-            <form class="f" id="signupForm" action="#" novalidate>
-              <label class="fld"
-                >Full name<input
-                  type="text"
-                  id="signupName"
-                  placeholder="Your name"
-                  autocomplete="name"
-              /></label>
-              <label class="fld"
-                >Email<input
-                  type="email"
-                  id="signupEmail"
-                  placeholder="you@email.com"
-                  autocomplete="email"
-                  required
-              /></label>
-              <label class="fld"
-                >Password<input
-                  type="password"
-                  id="signupPass"
-                  placeholder="At least 8 characters"
-                  autocomplete="new-password"
-              /></label>
-              <label class="chk"
-                ><input type="checkbox" id="signupTerms" /> I agree to the Terms
-                and Privacy Policy</label
-              >
-              <p class="msg" id="signupMsg" role="alert"></p>
-              <button type="submit" class="btn">Create account</button>
+            <form class="f" method="post" action="login.php">
+              <label class="fld">Email<input type="email" name="email" required /></label>
+              <label class="fld">Password<input type="password" name="password" required /></label>
+              <p class="msg error" role="alert"><?php echo $msg; ?></p>
+              <button type="submit" class="btn">Sign in</button>
             </form>
 
-            <p class="auth-switch">
-              Already have an account?
-              <a id="signinLink" href="account.html">Sign in</a>
-            </p>
-
-            <div class="auth-or"><span>or sign up with</span></div>
-            <div class="auth-social" id="socialBox">
-              <button type="button" class="soc" data-provider="google">
-                <i class="fa-brands fa-google"></i> Google
-              </button>
-              <button type="button" class="soc" data-provider="apple">
-                <i class="fa-brands fa-apple"></i> Apple
-              </button>
-            </div>
+            <p class="auth-switch">New here? <a href="register.php">Create an account</a></p>
           </div>
         </div>
       </section>
@@ -109,13 +95,10 @@
 
     <div data-include="components/footer.html"></div>
 
-    <script src="JS/config.js"></script>
+        <script src="JS/config.js"></script>
     <script src="JS/api.js"></script>
     <script src="JS/core.js"></script>
     <script src="JS/include.js"></script>
     <script src="JS/nav.js"></script>
-    <script src="JS/promo.js"></script>
-    <script src="JS/rate.js"></script>
-    <script src="JS/register.js"></script>
   </body>
 </html>

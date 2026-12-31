@@ -1,11 +1,19 @@
 <?php
-$current_bid = 15;
-$now = date("c");
-
-echo '{"id": 1, "book_id": 101, "title": "The Harvard Classics",';
-echo '"cover": "assets/image/home/live-book.jpg",';
-echo '"start_bid": 10, "current_bid": ' . $current_bid . ', "min_increment": 1,';
-echo '"bids": 12, "bidders": 7,';
-echo '"ends_at": "2027-01-02T20:00:00+03:00",';
-echo '"server_now": "' . $now . '"}';
-?>
+require "db.php";
+date_default_timezone_set("Asia/Amman");
+$now = date("Y-m-d H:i:s");
+$a = mysqli_fetch_assoc(mysqli_query($conn, "select * from auctions where ends_at > '$now' order by ends_at desc limit 1"));
+if (!$a) {
+    echo "null";
+    exit;
+}
+$id = (int)$a["id"];
+$b = mysqli_fetch_assoc(mysqli_query($conn, "select max(amount) as top, count(*) as total,
+    count(distinct user_id) as people from bids where auction_id = $id"));
+echo json_encode(array(
+    "id" => $id, "book_id" => 0, "title" => $a["title"], "cover" => $a["cover"],
+    "start_bid" => (float)$a["start_price"],
+    "current_bid" => (float)($b["top"] ?? $a["start_price"]),
+    "min_increment" => (float)$a["min_step"],
+    "bids" => (int)$b["total"], "bidders" => (int)$b["people"],
+    "ends_at" => date("c", strtotime($a["ends_at"])), "server_now" => date("c")));

@@ -238,7 +238,19 @@ function socialLogin(provider, next = "") {
 }
 
 /* POST logout.php */
-const logoutUser = () => request("logout.php", { method: "POST" });
+const logoutUser = async () => {
+  const url = new URL("logout.php", location.origin + "/unibooks/");
+  const res = await fetch(url, {
+    method: "POST",
+    credentials: "same-origin",
+  });
+  if (!res.ok) {
+    throw Object.assign(new Error("Logout failed (" + res.status + ")"), {
+      status: res.status,
+    });
+  }
+  return { ok: true };
+};
 
 /* POST profile.php  fields = { name, phone, governorate, address, newsletter }  ->  the updated user */
 const updateUser = (fields) =>

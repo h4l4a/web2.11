@@ -10,7 +10,7 @@
 /* ---------- Helpers ---------- */
 const esc = (s) =>
   String(s ?? "").replace(
-    /[&</html>"']/g,
+    /[&<>"']/g,
     (c) =>
       ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
         c
@@ -43,7 +43,7 @@ function safeNext(raw) {
   return /^[\w\-./]+\.html(\?[^#\s]*)?(#[\w\-]*)?$/i.test(raw) ? raw : "";
 }
 const thisPage = () =>
-  (location.pathname.split("/").pop() || "index.html") +
+  (location.pathname.split("/").pop() || "index.php") +
   location.search +
   location.hash;
 
@@ -93,7 +93,7 @@ const Session = {
 
   async load() {
     try {
-      this.user = await getCurrentUser();
+      this.user = window.PHP_USER || (await getCurrentUser()); // PHP login first
     } catch (err) {
       console.error(err);
       this.user = null;
@@ -142,8 +142,8 @@ function openGate(reason = "Sign in to continue.") {
         <span class="gate__icon" aria-hidden="true"><i class="fa-regular fa-user"></i></span>
         <h2 id="gateTitle">Sign in to continue</h2>
         <p class="gate__text" id="gateText"></p>
-        <a class="gate__btn" id="gateIn" href="account.html">Sign in</a>
-        <a class="gate__link" id="gateUp" href="register.html">New here? Create an account</a>
+        <a class="gate__btn" id="gateIn" href="account.php">Sign in</a>
+        <a class="gate__link" id="gateUp" href="register.php">New here? Create an account</a>
         <button class="gate__later" type="button" data-gate-close>Not now</button>
       </div>`;
     box.addEventListener("click", (e) => {
@@ -154,8 +154,8 @@ function openGate(reason = "Sign in to continue.") {
   }
   const next = encodeURIComponent(thisPage());
   $("gateText").textContent = reason;
-  $("gateIn").href = "account.html?next=" + next;
-  $("gateUp").href = "register.html?next=" + next;
+  $("gateIn").href = "account.php?next=" + next;
+  $("gateUp").href = "register.php?next=" + next;
   if (!box.open) box.showModal();
 }
 

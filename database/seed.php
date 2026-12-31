@@ -345,4 +345,29 @@ if (mysqli_query($conn, $q)) {
     echo "<br>book 28 is saved";
 }
 
+// normal account
+$name = "rena";
+$email = "rena@unibooks.jo";
+$hash = password_hash("rena@12345", PASSWORD_DEFAULT);
+$role = "customer";
+
+$stmt = mysqli_prepare($conn, "insert into users (name, email, password, role)
+      values (?, ?, ?, ?)
+      on duplicate key update password = values(password), role = values(role)");
+mysqli_stmt_bind_param($stmt, "ssss", $name, $email, $hash, $role);
+if (mysqli_stmt_execute($stmt)) {
+    echo "<br>customer account is saved";}
+
+// admin account
+$name = "Admin";
+$email = "admin@unibooks.jo";
+$hash = password_hash("Admin@12345", PASSWORD_DEFAULT);
+$role = "admin";
+
+$stmt = mysqli_prepare($conn, "insert into users (name, email, password, role)
+      values (?, ?, ?, ?)
+      on duplicate key update password = values(password), role = values(role)");
+mysqli_stmt_bind_param($stmt, "ssss", $name, $email, $hash, $role);
+if (mysqli_stmt_execute($stmt)) {
+    echo "<br>admin account is saved";}
 ?>

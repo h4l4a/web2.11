@@ -1,4 +1,3 @@
 <?php
-$conn = mysqli_connect("localhost", "root", "", "unibooks");
-mysqli_set_charset($conn, "utf8mb4");
+require __DIR__ . "/../database/db.php";
 header("Content-Type: application/json; charset=utf-8");

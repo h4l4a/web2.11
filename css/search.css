@@ -737,3 +737,22 @@ html.lock .search {
 #fPublishers::-webkit-scrollbar-thumb:hover {
   background: var(--green-deep);
 }
+/* no underline on hover */
+.f_check:hover .f_label {
+  text-decoration: none;
+  color: var(--green-deep);
+}
+
+/* long lists scroll inside their own box */
+.f_list {
+  max-height: 11rem;
+  overflow-y: auto;
+  padding-right: 0.4rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(138, 174, 90, 0.55) transparent;
+}
+.filters_foot a,
+.filters_foot a:hover {
+  text-decoration: none;
+  text-align: center;
+}

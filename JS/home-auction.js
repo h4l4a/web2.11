@@ -231,7 +231,7 @@
           </div>`,
             )
             .join("") +
-          '<a class="auction_more past_all" href="auction.html#past">See every sold book</a>'
+          '<a class="auction_more past_all" href="auction.php#past">See every sold book</a>'
         : '<p class="mini_info">No past auctions yet.</p>';
       list.dataset.done = "1";
     } catch {

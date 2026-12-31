@@ -2043,3 +2043,119 @@ html {
 .promo-bar[hidden] {
   display: none;
 }
+
+/* ---------- admin ---------- */
+
+.admin {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 30px;
+  background: url("assets/image/pattern.png");
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  overflow-x: auto;
+}
+.admin h2 {
+  font-family: var(--font-display);
+  font-size: 40px;
+  margin: 0 0 15px;
+}
+.admin input,
+.admin select {
+  padding: 10px;
+  margin: 4px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  font-family: var(--font-body), var(--font-arabic);
+}
+.admin button {
+  padding: 8px 18px;
+  margin: 4px 0;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  font-family: var(--font-btn);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.admin button:hover {
+  background-color: #85ad55;
+  
+}
+.admin button[name="delete"] {
+  background: var(--heart);
+  color: #fff;
+}
+.admin button:hover[name="delete"] {
+  background-color: #dd2a42;
+}
+.admin a {
+  display: inline-block;
+  padding: 8px 18px;
+  margin: 4px 0;
+  border: 0;
+  border-radius: 8px;
+  background: #d8e8c3; /* lighter green than --green (#9fc16f) */
+  color: #24361a;
+  font-family: var(--font-btn);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.admin a:hover {
+  background: #c7dda9;
+}
+.admin table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: #fff;
+}
+.admin th {
+  background: var(--green);
+  text-align: left;
+}
+.admin th,
+.admin td {
+  padding: 10px;
+  border-bottom: 1px solid #eee;
+}
+.admin tbody tr,
+.admin td {
+  background: #fff;
+}
+
+
+
+
+
+
+
+.admin a.btn-light,
+.account a.out,
+a.btn-light {
+  display: inline-block;
+  padding: 8px 18px;
+  margin: 4px 0;
+  border: 0;
+  border-radius: 8px;
+  background: #d8e8c3;
+  color: #24361a;
+  font-family: var(--font-btn);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.admin a.btn-light:hover,
+.account a.out:hover,
+a.btn-light:hover {
+  background: #c7dda9;
+}

@@ -1,3 +1,8 @@
+<?php
+session_start();
+require __DIR__ . "/database/db.php";
+?> 
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -36,6 +41,12 @@
   </head>
 
   <body>
+      <body>
+<?php if (isset($_SESSION["role"]) && $_SESSION["role"] == "admin") { ?>
+  <a href="admin.php" style="position:fixed; bottom:20px; right:20px; z-index:2000;
+     background:#9fc16f; color:#000; padding:12px 20px; border-radius:30px;
+     text-decoration:none; font-weight:bold">Manage books</a>
+<?php } ?>
     <div data-include="components/nav.html"></div>
     <main class="home">
       <!-- Hero -->
@@ -65,7 +76,7 @@
               <span>At UniBooks, we curate a diverse collection of books.</span>
             </p>
 
-            <a class="hero_cta" href="search.html">Explore Now</a>
+            <a class="hero_cta" href="search.php">Explore Now</a>
           </div>
         </div>
       </section>
@@ -73,7 +84,7 @@
         <div class="best_head">
           <h2 class="best_title soft-white">Best Sellers</h2>
           <span class="best_rule"></span>
-          <a class="best_all soft-white" href="search.html?sort=bestsellers">
+          <a class="best_all soft-white" href="search.php?sort=bestsellers">
             <span class="best_all_text">View all</span>
             <span class="best_all_arrow">→</span>
           </a>
@@ -83,7 +94,30 @@
           Explore the most loved and read digital books this month!
         </p>
 
-        <div class="book_grid book_grid--row" id="bestGrid"></div>
+        <div class="book_grid book_grid--row">
+<?php
+$q = "select * from books order by sold_count desc limit 8";
+$result = mysqli_query($conn, $q);
+while ($row = mysqli_fetch_assoc($result)) {
+?>
+          <article class="book">
+            <div class="book_cover">
+              <img src="<?php echo htmlspecialchars($row["cover"]); ?>" alt="">
+            </div>
+            <div class="book_info" dir="rtl">
+              <div class="book_row">
+                <h3 class="book_name"><?php echo htmlspecialchars($row["title"]); ?></h3>
+              </div>
+              <div class="book_row">
+                <span class="book_author"><?php echo htmlspecialchars($row["author"]); ?></span>
+                <span class="book_price">د.أ <?php echo number_format($row["price"], 2); ?></span>
+              </div>
+            </div>
+          </article>
+<?php
+}
+?>
+        </div>
       </section>
       <section class="cats" id="categories">
         <button
@@ -103,49 +137,49 @@
         </div>
         <div class="shelf">
           <div class="image-container">
-            <a href="search.html?category=science-tech" class="b1"
+            <a href="search.php?category=science-tech" class="b1"
               ><img
                 src="assets/image/home/categories/science.png"
                 alt="Science"
                 class="lift-img"
             /></a>
-            <a href="search.html?category=self-development" class="b2"
+            <a href="search.php?category=self-development" class="b2"
               ><img
                 src="assets/image/home/categories/self.png"
                 alt="Self development"
                 class="lift-img"
             /></a>
-            <a href="search.html?category=business-finance" class="b3"
+            <a href="search.php?category=business-finance" class="b3"
               ><img
                 src="assets/image/home/categories/business.png"
                 alt="Business"
                 class="lift-img"
             /></a>
-            <a href="search.html?category=religion" class="b4"
+            <a href="search.php?category=religion" class="b4"
               ><img
                 src="assets/image/home/categories/religion.png"
                 alt="Religion"
                 class="lift-img"
             /></a>
-            <a href="search.html?category=history-politics" class="b5"
+            <a href="search.php?category=history-politics" class="b5"
               ><img
                 src="assets/image/home/categories/history.png"
                 alt="History"
                 class="lift-img"
             /></a>
-            <a href="search.html?category=fiction-novels" class="b6"
+            <a href="search.php?category=fiction-novels" class="b6"
               ><img
                 src="assets/image/home/categories/fiction.png"
                 alt="Fiction"
                 class="lift-img"
             /></a>
-            <a href="search.html?category=kids-ya" class="b7"
+            <a href="search.php?category=kids-ya" class="b7"
               ><img
                 src="assets/image/home/categories/kids.png"
                 alt="Kids"
                 class="lift-img"
             /></a>
-            <a href="search.html?category=notebook" class="b8"
+            <a href="search.php?category=notebook" class="b8"
               ><img
                 src="assets/image/home/categories/notebook.png"
                 alt="Notebooks"
@@ -181,7 +215,7 @@
               src="assets/image/home/past-auctions.jpg"
               alt="Antique collector's editions on a shelf"
             />
-            <a class="auction_more" id="pastLink" href="auction.html#past"
+            <a class="auction_more" id="pastLink" href="auction.php#past"
               >View Past Auction Results <span aria-hidden="true">→</span></a
             >
           </div>
@@ -410,13 +444,66 @@
     <dialog class="newmodal" id="newModal" aria-labelledby="newTitle">
       <div class="new_body">
         <h2 class="new_title">
-          <a id="newTitle" href="arrivials.html">New Releases</a>
+          <a id="newTitle" href="arrivials.php">New Releases</a>
         </h2>
         <p class="new_sub">
           Fresh off the digital press! Explore the latest addition to our
           library.
         </p>
-        <div class="book_grid book_grid--row" id="newGrid"></div>
+        <div class="book_grid book_grid--row" id="newGrid">
+<?php
+$output = mysqli_query($conn, "SELECT books.*, categories.name AS category_name FROM books
+    JOIN categories ON books.category_id = categories.id ORDER BY books.created_at DESC LIMIT 8");
+$shown = 0;
+while ($output && $result = mysqli_fetch_assoc($output)) {
+    $shown++;
+    $out = $result["stock"] <= 0;
+    $title = htmlspecialchars($result["title"]);
+    $author = htmlspecialchars($result["author"]);
+    $cover = htmlspecialchars($result["cover"] ?? "");
+?>
+            <article class="book<?php if ($out) echo " book--out"; ?>"
+              data-id="<?php echo $result["id"]; ?>"
+              data-title="<?php echo $title; ?>"
+              data-author="<?php echo $author; ?>"
+              data-cover="<?php echo $cover; ?>"
+              data-price="<?php echo $result["price"]; ?>"
+              data-stock="<?php echo $result["stock"]; ?>"
+              data-description="<?php echo htmlspecialchars($result["description"] ?? ""); ?>"
+              data-pages="<?php echo $result["pages"]; ?>"
+              data-year="<?php echo $result["year"]; ?>"
+              data-publisher="<?php echo htmlspecialchars($result["publisher"] ?? ""); ?>"
+              data-language="<?php echo htmlspecialchars($result["language"] ?? ""); ?>"
+              data-category-name="<?php echo htmlspecialchars($result["category_name"]); ?>">
+              <div class="book_cover">
+                <img src="<?php echo $cover; ?>" alt="" loading="lazy">
+<?php if ($out) { ?>
+                <span class="book_badge">Unavailable</span>
+<?php } else { ?>
+                <button class="book_add" type="button" aria-label="Add to cart: <?php echo $title; ?>">
+                  <span class="i-cart"></span>
+                  <span class="i-check"></span>
+                </button>
+<?php } ?>
+<?php if (strtotime($result["created_at"]) > strtotime("-7 days")) { ?>
+                <span class="book_new">New</span>
+<?php } ?>
+              </div>
+              <div class="book_info" dir="rtl">
+                <div class="book_row">
+                  <h3 class="book_name"><a href="#book-<?php echo $result["id"]; ?>"><?php echo $title; ?></a></h3>
+                  <button class="book_fav" type="button" aria-pressed="false" aria-label="Add to wishlist"></button>
+                </div>
+                <div class="book_row">
+                  <span class="book_author"><?php echo $author; ?></span>
+                  <span class="book_price">د.أ <?php echo number_format($result["price"], 2); ?></span>
+                </div>
+              </div>
+            </article>
+<?php
+}
+?>
+        </div>
       </div>
       <button
         class="new_ribbon new_ribbon--close"
@@ -480,6 +567,9 @@
         <div class="past_list" id="pastList"></div>
       </div>
     </dialog>
+<?php if (isset($_SESSION["user_id"])) { ?>
+    <script>window.PHP_USER = { id: <?php echo (int) $_SESSION["user_id"]; ?>, name: <?php echo "'" . addslashes(htmlspecialchars($_SESSION["name"])) . "'"; ?> };</script>
+<?php } ?>
     <script src="JS/config.js"></script>
     <script src="JS/api.js"></script>
     <script src="JS/core.js"></script>
@@ -489,6 +579,21 @@
     <script src="JS/rate.js"></script>
     <script src="JS/books.js"></script>
     <script src="JS/home.js"></script>
+    <script>
+      // give the popup, cart and hearts the new books that PHP printed
+      const wished = store.get(KEYS.wish, []);
+      document.querySelectorAll("#newGrid .book").forEach((card) => {
+        BOOKS.set(card.dataset.id, { ...card.dataset });
+        const add = card.querySelector(".book_add");
+        if (add) {
+          add.querySelector(".i-cart").innerHTML = ICON.cart;
+          add.querySelector(".i-check").innerHTML = ICON.check;
+        }
+        const fav = card.querySelector(".book_fav");
+        fav.innerHTML = ICON.heart;
+        setFav(fav, wished.includes(card.dataset.id));
+      });
+    </script>
     <script src="JS/home-auction.js"></script>
     <script src="JS/reviews.js"></script>
   </body>

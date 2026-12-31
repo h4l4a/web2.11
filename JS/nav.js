@@ -11,7 +11,7 @@
     const nav = document.querySelector(".site-nav");
     if (!nav) return;
     const fileOf = (u) =>
-      (u.pathname.split("/").pop() || "index.html").toLowerCase();
+      (u.pathname.split("/").pop() || "index.php").toLowerCase();
     const here = fileOf(location);
     const links = [
       ...nav.querySelectorAll(
@@ -73,21 +73,21 @@
     }
     const u = Session.loaded ? Session.user : hint(); // before the server answers, trust the last known state
     if (!u) {
-      host.innerHTML = `<a class="nav-user__btn nav-user__btn--guest" href="account.html" aria-label="Sign in">
+      host.innerHTML = `<a class="nav-user__btn nav-user__btn--guest" href="account.php" aria-label="Sign in">
         <i class="fa-solid fa-right-to-bracket"></i><span>Sign in</span></a>`;
     } else {
       const first = u.name.trim().split(/\s+/)[0] || "Account";
       host.innerHTML = `
-        <a class="nav-user__btn nav-user__btn--in" href="account.html" aria-label="My account: ${esc(u.name)}" aria-haspopup="true">
+        <a class="nav-user__btn nav-user__btn--in" href="account.php" aria-label="My account: ${esc(u.name)}" aria-haspopup="true">
           <span class="nav-user__avatar">${esc(initialsOf(u.name))}</span>
           ${u.diamond ? '<i class="fa-solid fa-gem nav-user__gem" title="Diamond member"></i>' : ""}
         </a>
         <div class="nav-user__menu" role="menu">
           <div class="nav-user__who"><b>${esc(first)}</b><small>${esc(u.email)}</small></div>
-          <a role="menuitem" href="account.html#orders"><i class="fa-solid fa-box"></i> My orders</a>
-          <a role="menuitem" href="account.html#favorites"><i class="fa-solid fa-heart"></i> Favorites</a>
-          <a role="menuitem" href="account.html#cart"><i class="fa-solid fa-cart-shopping"></i> My cart</a>
-          <a role="menuitem" href="account.html#settings"><i class="fa-solid fa-gear"></i> Settings</a>
+          <a role="menuitem" href="account.php#orders"><i class="fa-solid fa-box"></i> My orders</a>
+          <a role="menuitem" href="account.php#favorites"><i class="fa-solid fa-heart"></i> Favorites</a>
+          <a role="menuitem" href="order.php"><i class="fa-solid fa-cart-shopping"></i> My cart</a>
+          <a role="menuitem" href="account.php#settings"><i class="fa-solid fa-gear"></i> Settings</a>
           <button role="menuitem" type="button" data-logout><i class="fa-solid fa-right-from-bracket"></i> Log out</button>
         </div>`;
     }
@@ -189,7 +189,7 @@
           await logoutUser();
         } catch {}
         Session.set(null);
-        location.href = "index.html";
+        location.href = "index.php";
       });
     }
     renderUser();
@@ -231,7 +231,7 @@ window.addEventListener("load", () => {
   );
 });
 
-/* index.html#new opens the New Releases popup */
+/* index.php#new opens the New Releases popup */
 function openNewReleases() {
   if (location.hash !== "#new") return;
   $("newRibbon")?.click();

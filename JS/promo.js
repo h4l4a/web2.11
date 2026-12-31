@@ -219,7 +219,7 @@ const UBPricing = {
       <ul class="dm__rules" id="dmRules"></ul>
       <div class="dm__foot">
         <button class="dm__buy" id="dmBuy" type="button"></button>
-        <a class="dm__link" id="dmCart" href="account.html#cart" hidden>View cart</a>
+        <a class="dm__link" id="dmCart" href="order.php" hidden>View cart</a>
       </div>`;
     d.addEventListener("click", (e) => {
       if (e.target === d) return d.close();
