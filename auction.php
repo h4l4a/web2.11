@@ -139,7 +139,24 @@ if (isset($_GET["ok"])) {
       </section>
 <?php } ?>
     </main>
-
+<section id="past" style="max-width:900px; margin:40px auto; padding:0 20px;">
+  <h2>Past auctions</h2>
+<?php
+$past = mysqli_query($conn, "select a.title, a.cover, a.ends_at,
+    coalesce(max(b.amount), a.start_price) as final_bid, count(b.id) as total
+    from auctions a left join bids b on b.auction_id = a.id
+    where a.ends_at <= '" . date("Y-m-d H:i:s") . "' group by a.id order by a.ends_at desc");
+while ($p = mysqli_fetch_assoc($past)) {
+?>
+  <div style="display:flex; gap:16px; align-items:center; background:#fff; padding:12px; margin:10px 0; border-radius:12px;">
+    <img src="<?php echo htmlspecialchars($p["cover"] ?? ""); ?>" alt="" width="70">
+    <div>
+      <h3 dir="auto"><?php echo htmlspecialchars($p["title"]); ?></h3>
+      <p>Ended <?php echo date("d M Y", strtotime($p["ends_at"])); ?> · <?php echo number_format($p["final_bid"], 2); ?> JOD · <?php echo $p["total"]; ?> bids</p>
+    </div>
+  </div>
+<?php } ?>
+</section>
     <div data-include="components/footer.html"></div>
 
 <?php if (isset($_SESSION["user_id"])) { ?>

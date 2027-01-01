@@ -2,10 +2,10 @@
 session_start();
 // only the admin can open this page
 if (!isset($_SESSION["role"]) || $_SESSION["role"] != "admin") {
-    header("Location: login.php");
+    header("Location: ../login.php");
     exit;
 }
-require __DIR__ . "/database/db.php";
+require __DIR__ . "/../database/db.php";
 $msg = "";
 $book = array("id" => "", "category_id" => "", "title" => "", "author" => "", "price" => "", "stock" => "", "cover" => "");
 
@@ -83,11 +83,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["order_id"])) {
             $msg = "picture must be jpg, png or webp, up to 2 MB";
         } else {
             if ($ext != "") { // save the picture in the project
-                if (!is_dir("assets/image/covers")) {
-                    mkdir("assets/image/covers", 0755, true);
+                if (!is_dir(__DIR__ . "/../assets/image/covers")) {
+                    mkdir(__DIR__ . "/../assets/image/covers", 0755, true);
                 }
                 $path = "assets/image/covers/" . uniqid("book_") . "." . $ext;
-                if (move_uploaded_file($file["tmp_name"], $path)) {
+                if (move_uploaded_file($file["tmp_name"], __DIR__ . "/../" . $path)) {
                     $book["cover"] = $path;
                 }
             }
@@ -122,6 +122,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["order_id"])) {
 <html>
 <head>
     <meta charset="utf-8">
+    <base href="../"> <!-- css, JS and pictures are one folder up -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin - Books</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
@@ -136,10 +137,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["order_id"])) {
     <div data-include="components/nav.html"></div>
     <main class="admin">
     <h2>Manage Books</h2>
-    <p><a href="admin-auction.php">Manage auctions</a></p>
+    <p><a href="admin/auctions.php">Manage auctions</a></p>
     <p><?php echo $msg; ?></p>
 
-    <form method="post" action="admin.php" enctype="multipart/form-data">
+    <form method="post" action="admin/index.php" enctype="multipart/form-data">
         <input type="hidden" name="id" value="<?php echo $book["id"]; ?>">
         <input type="text" name="title" placeholder="title" required value="<?php echo htmlspecialchars($book["title"]); ?>">
         <input type="text" name="author" placeholder="author" required value="<?php echo htmlspecialchars($book["author"]); ?>">
@@ -156,7 +157,7 @@ while ($c = mysqli_fetch_assoc($result)) {
 ?>
         </select>
         <button type="submit">Save</button>
-        <a href="admin.php">clear</a>
+        <a href="admin/index.php">clear</a>
     </form>
 
     <table>
@@ -170,8 +171,8 @@ while ($row = mysqli_fetch_assoc($result)) {
     echo "<td>" . htmlspecialchars($row["author"]) . "</td>";
     echo "<td>" . $row["price"] . "</td>";
     echo "<td>" . $row["stock"] . "</td>";
-    echo "<td><a href='admin.php?edit=" . $row["id"] . "'>edit</a>
-          <form method='post' action='admin.php' onsubmit=\"return confirm('delete this book?')\">
+    echo "<td><a href='admin/index.php?edit=" . $row["id"] . "'>edit</a>
+          <form method='post' action='admin/index.php' onsubmit=\"return confirm('delete this book?')\">
           <button name='delete' value='" . $row["id"] . "'>delete</button></form></td></tr>";
 }
 ?>
@@ -191,7 +192,7 @@ while ($o = mysqli_fetch_assoc($result)) {
         <td dir="auto"><?php echo htmlspecialchars($o["items"]); ?></td>
         <td><?php echo $o["total"] . " (" . htmlspecialchars($o["payment_method"]) . ")"; ?></td>
         <td>
-            <form method="post" action="admin.php">
+            <form method="post" action="admin/index.php">
                 <input type="hidden" name="order_id" value="<?php echo $o["id"]; ?>">
 <?php if ($o["status"] == "cancelled") { ?>
                 cancelled <button name="order_delete" value="1">remove</button>

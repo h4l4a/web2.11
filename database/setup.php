@@ -90,16 +90,30 @@ if (mysqli_query($conn, $q)) {
     echo "<br>table order_items is created";
 }
 
-// sample data
-$q = "insert ignore into categories (id, slug, name)
-      values (1, 'fiction-novels', 'Fiction & Novels')";
+// table: auctions
+$q = "create table if not exists auctions (
+        id int auto_increment primary key,
+        title varchar(200) not null,
+        cover varchar(255),
+        start_price decimal(8,2) not null,
+        min_step decimal(8,2) not null default 1,
+        ends_at datetime not null )";
 if (mysqli_query($conn, $q)) {
-    echo "<br>category is inserted";
+    echo "<br>table auctions is created";
 }
 
-$q = "insert ignore into books (id, category_id, title, author, price, stock, cover)
-      values (1, 1, 'سر الأسرار', 'دان براون', 12, 50, 'assets/image/home/book1.jpg')";
+// table: bids
+$q = "create table if not exists bids (
+        id int auto_increment primary key,
+        auction_id int not null,
+        user_id int not null,
+        amount decimal(8,2) not null check (amount > 0),
+        created_at datetime default current_timestamp,
+        foreign key (auction_id) references auctions(id),
+        foreign key (user_id) references users(id) )";
 if (mysqli_query($conn, $q)) {
-    echo "<br>book is inserted";
+    echo "<br>table bids is created";
 }
+
+echo "<br><a href='seed.php'>next: add the data</a>";
 ?>

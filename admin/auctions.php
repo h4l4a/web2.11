@@ -1,11 +1,11 @@
 <?php
 session_start();
 if (($_SESSION["role"] ?? "") != "admin") {
-    header("Location: login.php");
+    header("Location: ../login.php");
     exit;
 }
 date_default_timezone_set("Asia/Amman");
-require __DIR__ . "/database/db.php";
+require __DIR__ . "/../database/db.php";
 $msg = "";
 $a = array("id" => 0, "title" => "", "cover" => "", "start_price" => "", "min_step" => 1, "ends_at" => "");
 
@@ -36,11 +36,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["delete"])) {
         $msg = "Picture must be jpg, png or webp, up to 2 MB";
     } else {
         if ($file && $file["error"] == UPLOAD_ERR_OK) {
-            if (!is_dir("assets/image/covers")) {
-                mkdir("assets/image/covers", 0755, true);
+            if (!is_dir(__DIR__ . "/../assets/image/covers")) {
+                mkdir(__DIR__ . "/../assets/image/covers", 0755, true);
             }
             $path = "assets/image/covers/" . uniqid("auction_") . "." . $types[$info["mime"]];
-            if (move_uploaded_file($file["tmp_name"], $path)) {
+            if (move_uploaded_file($file["tmp_name"], __DIR__ . "/../" . $path)) {
                 $cover = $path;
             }
         }
@@ -66,6 +66,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["delete"])) {
 <html lang="en">
 <head>
      <meta charset="utf-8">
+    <base href="../"> <!-- css, JS and pictures are one folder up -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin - Books</title>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Lato:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
@@ -79,9 +80,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["delete"])) {
     <div data-include="components/nav.html"></div>
     <main class="admin">
         <h2>Manage Auctions</h2>
-        <p><a href="admin.php">Manage books</a></p>
+        <p><a href="admin/index.php">Manage books</a></p>
         <p><?php echo $msg; ?></p>
-        <form method="post" action="admin-auction.php" enctype="multipart/form-data">
+        <form method="post" action="admin/auctions.php" enctype="multipart/form-data">
             <input type="hidden" name="id" value="<?php echo (int)$a["id"]; ?>">
             <input type="text" name="title" placeholder="book title" maxlength="200" required value="<?php echo htmlspecialchars($a["title"]); ?>">
             <input type="number" name="start_price" placeholder="start price" step="0.01" min="0.01" required value="<?php echo $a["start_price"]; ?>">
@@ -89,7 +90,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["delete"])) {
             <input type="datetime-local" name="ends_at" required value="<?php echo $a["ends_at"] ? date("Y-m-d\TH:i", strtotime($a["ends_at"])) : ""; ?>">
             <input type="file" name="picture" accept="image/jpeg,image/png,image/webp">
             <button type="submit">Save</button>
-            <a href="admin-auction.php">clear</a>
+            <a href="admin/auctions.php">clear</a>
         </form>
         <table>
             <tr><th>title</th><th>start</th><th>ends</th><th>actions</th></tr>
@@ -102,8 +103,8 @@ while ($row = mysqli_fetch_assoc($result)) {
                 <td><?php echo $row["start_price"]; ?></td>
                 <td><?php echo $row["ends_at"]; ?></td>
                 <td>
-                    <a href="admin-auction.php?edit=<?php echo $row["id"]; ?>">edit</a>
-                    <form method="post" action="admin-auction.php" onsubmit="return confirm('delete this auction?')">
+                    <a href="admin/auctions.php?edit=<?php echo $row["id"]; ?>">edit</a>
+                    <form method="post" action="admin/auctions.php" onsubmit="return confirm('delete this auction?')">
                         <button name="delete" value="<?php echo $row["id"]; ?>">delete</button>
                     </form>
                 </td>

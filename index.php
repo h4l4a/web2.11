@@ -43,7 +43,7 @@ require __DIR__ . "/database/db.php";
   <body>
       <body>
 <?php if (isset($_SESSION["role"]) && $_SESSION["role"] == "admin") { ?>
-  <a href="admin.php" style="position:fixed; bottom:20px; right:20px; z-index:2000;
+  <a href="admin/index.php" style="position:fixed; bottom:20px; right:20px; z-index:2000;
      background:#9fc16f; color:#000; padding:12px 20px; border-radius:30px;
      text-decoration:none; font-weight:bold">Manage books</a>
 <?php } ?>

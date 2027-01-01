@@ -204,7 +204,7 @@ const UBPricing = {
     d.innerHTML = `
       <button class="dm__x" type="button" aria-label="Close" data-close>×</button>
       <div class="dm__head">
-        <img src="../assets/image/diamond.svg" alt="" width="96" height="144" />
+        <img src="assets/image/diamond.svg" alt="" width="96" height="144" />
         <div>
           <div class="dm__lang" role="group" aria-label="Language">
             <button type="button" data-lang="en">EN</button><button type="button" data-lang="ar">عربي</button>

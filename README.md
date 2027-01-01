@@ -1,29 +1,18 @@
-# UniBooks - front end (v2.11)
+# UniBooks (PHP + MySQL)
 
-Plain HTML / CSS / JavaScript, **no backend and no database needed**.
-Serve the folder with any web server (e.g. VS Code Live Server) and open `html/index.php`.
+## Run (XAMPP)
+1. Put the `unibooks` folder in `htdocs`, start Apache and MySQL.
+2. Old `unibooks` database? Drop it in phpMyAdmin first.
+3. Open `http://localhost/unibooks/database/setup.php` then `database/seed.php`.
+4. Open `http://localhost/unibooks/index.php`.
 
-All the data comes through `JS/api.js`. In this version the answers come from sample data in `JS/mock/`
-(saved in the browser), so every screen can be reviewed. A small "MOCK DATA" tag with a **Reset** button
-shows in the corner of every page.
+Admin: admin@unibooks.jo / Admin@12345
 
-```
-html/  css/  JS/  assets/         the site
-JS/config.js                      phones, social links, delivery rules, governorates, categories
-JS/api.js                         the ONLY file the pages use to get data (mock version)
-JS/mock/                          sample data + the pretend server (delete when going live)
-```
-
-Test account: **lina@email.com / 12345678** (or create your own).
-Handy while testing (add to the page address): `?promo=p15 | p30 | ship | diamond | none`, `?auction=none | live`.
-
-## Going live later (the backend phase)
-
-Everything for it is in `../later-database/` (outside this folder on purpose):
-
-1. copy `later-database/JS/api.live.js` over `JS/api.js`
-2. delete `JS/mock/`
-3. set `apiBase` in `JS/config.js`
-
-No page changes: both files have the same functions. The endpoints, field names and business rules are in
-`later-database/API.md`, and the tables are in `later-database/database/schema.sql`.
+## Folders
+- `*.php`, `about.html`: the site pages
+- `admin/`: manage books, orders and auctions
+- `api/`: PHP endpoints used by the JavaScript
+- `database/`: connection, tables (setup.php), data (seed.php)
+- `components/`, `css/`, `JS/`: shared nav and footer, styles, scripts
+- `assets/image/covers/`: book covers
+- `_unused/`: pictures no page uses (safe to delete)

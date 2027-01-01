@@ -15,7 +15,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $_SESSION["user_id"] = $user["id"];
         $_SESSION["name"] = $user["name"];
         $_SESSION["role"] = $user["role"];
-        header("Location: " . ($user["role"] == "admin" ? "admin.php" : "index.php"));
+        header("Location: " . ($user["role"] == "admin" ? "admin/index.php" : "index.php"));
         exit;
     }
     $msg = "Wrong email or password";

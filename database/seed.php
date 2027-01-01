@@ -1,373 +1,188 @@
 <?php
-// put the sample books into the database (run setup.php first)
+// my data (run setup.php first, then open this page once)
+// running it again only adds the missing rows, it does not change the saved ones
 $conn = mysqli_connect("localhost", "root", "", "unibooks");
-if ($conn) {
-    echo "connected";
+if (!$conn) {
+    die("Start MySQL and run setup.php first");
 }
 mysqli_set_charset($conn, "utf8mb4");
+date_default_timezone_set("Asia/Amman");
 
-// categories
-$q = "insert ignore into categories (slug, name)
-      values ('fiction-novels', 'Fiction & Novels')";
-if (mysqli_query($conn, $q)) {
-    echo "<br>category fiction-novels is saved";
+// stop if the database still has other data with the same ids
+$result = mysqli_query($conn, "select title from books where id = 1");
+$first = $result ? mysqli_fetch_assoc($result) : null;
+if ($first && $first["title"] != 'الأماكن الضيّقة') {
+    die("Old data found: drop the unibooks database in phpMyAdmin, then run setup.php and seed.php again");
 }
 
-$q = "insert ignore into categories (slug, name)
-      values ('self-development', 'Self-Development')";
-if (mysqli_query($conn, $q)) {
-    echo "<br>category self-development is saved";
+// insert the rows of one table
+function save($conn, $q, $types, $rows) {
+    $stmt = mysqli_prepare($conn, $q);
+    if (!$stmt) {
+        die("Error: " . mysqli_error($conn) . " (drop the unibooks database and run setup.php again)");
+    }
+    foreach ($rows as $r) {
+        mysqli_stmt_bind_param($stmt, $types, ...$r);
+        if (!mysqli_stmt_execute($stmt)) {
+            die("Error: " . mysqli_stmt_error($stmt));
+        }
+    }
+    echo "<br>" . count($rows) . " rows checked";
 }
 
-$q = "insert ignore into categories (slug, name)
-      values ('business-finance', 'Business & Finance')";
-if (mysqli_query($conn, $q)) {
-    echo "<br>category business-finance is saved";
+// "-5 days" or a normal date -> database date
+function when($text) {
+    return date("Y-m-d H:i:s", strtotime($text));
 }
 
-$q = "insert ignore into categories (slug, name)
-      values ('religion', 'Religion')";
-if (mysqli_query($conn, $q)) {
-    echo "<br>category religion is saved";
+// ================= categories =================
+// id, slug, name
+$categories = [
+    [1, 'fiction-novels', 'Fiction & Novels'],
+    [2, 'self-development', 'Self-Development'],
+    [3, 'business-finance', 'Business & Finance'],
+    [4, 'religion', 'Religion'],
+    [5, 'history-politics', 'History & Politics'],
+    [6, 'science-tech', 'Science & Tech'],
+    [7, 'kids-ya', 'Kids & YA'],
+    [8, 'notebook', 'Notebook'],
+];
+save($conn, "insert ignore into categories (id, slug, name) values (?, ?, ?)", "iss", $categories);
+
+// ================= books =================
+// id, category_id, title, author, price, stock, sold_count, cover, description, language, publisher, year, pages, created_at
+$books = [
+    [1, 7, 'الأماكن الضيّقة', 'كاثرين أردن', 9.0, 50, 20, 'assets/image/covers/book-1.jpg', 'ترجمة: رضوى منصور
+لا يأتي الخوف دائمًا من الوحوش التي تختبئ في الظلام، بل قد ينشأ من الحزن والوحدة والشعور بأن العالم لم يعد آمنًا كما كان. تستكشف رواية «الأماكن الضيقة» لكاثرين أردن قدرة الصداقة والشجاعة على مواجهة المخاوف التي تكبر حين نهرب منها، في أجواء تجمع بين رعب الناشئة والفانتازيا وقصص الأشباح. وبأسلوب مشوق يحافظ على حس المغامرة، تقدّم الرواية تجربة مخيفة ودافئة في آن واحد عن الفقد والثقة والنضج. وهي الجزء الأول من رباعية «Small Spaces»،وحصلت على عدة جوائز، منها Vermont Golden Dome وWilliam Allen White وHawaiian Nene لأدب الأطفال.', 'Arabic', 'واحة الكتب للنشر والتوزيع', 2026, 336, '2026-12-30'],
+    [2, 7, 'ما حدث لميراندا ذات يوم', 'ريبيكا ستيد', 8.0, 60, 15, 'assets/image/covers/book-2.jpg', 'ترجمة: إيمان السعودي
+تعيش ميراندا أيامًا عادية في أحد أحياء نيويورك، قبل أن تنقلب حياتها حين يبتعد عنها صديقها المقرّب سال بصورة مفاجئة، ويختفي مفتاح منزلها الاحتياطي، ثم تبدأ في تلقي رسائل غامضة من شخص يعرف تفاصيل لم تقع بعد. ومع تحقق نبوءات الرسائل واحدة تلو الأخرى، تجد نفسها أمام لغز معقّد قد يتوقف على حله إنقاذ حياة إنسان. تمزج رواية ما حدث لميرندا ذات يوم للكاتبة ريبيكا ستيد بين الغموض والخيال العلمي والسفر عبر الزمن، وتقدّم حكاية مشوّقة عن الصداقة والنضج والشجاعة والفرص الثانية، في حبكة ذكية تتكشف أسرارها تدريجيًّا من دون أن تفقد دفئها الإنساني.', 'Arabic', 'واحة الكتب للنشر والتوزيع', 2026, 232, '2026-12-30'],
+    [3, 3, 'المليونير الصغير: دليل الصغار لإدارة الأموال', 'سام بيكبيسينجر', 4.5, 38, 14, 'assets/image/covers/book-3.jpg', 'ترجمة: آية سلامة
+هل تريد امتلاك ما يكفي من الأموال لشراء كل ما تريد؟ هل تعلم أن العديدَ من الناس يجنون الملايين على مدار حياتهم ولكن القليل منهم يصبحون مليونيرات؟ لا يتوقف الأمر على جَنْي المال فقط، بل لا بد أن تكون لديك المهارات اللازمة لإنفاق جزءٍ منه بذكاءٍ وادخار جزءٍ آخر. يتناول هذا الكتاب كلَّ ما يتعلق بإدارة الأموال بأسلوب مشوِّق وبسيط. ستتعرف في هذا الكتاب على المصادر المختلفة للدخل ووسائل الادخار والاستثمار، كما ستتعرف على بعض الأعمال الجانبية التي يمكنك ممارستها لجَنْي المزيد من المال. يحتوي الكتاب أيضًا على نصائح عملية يمكنك استغلالها لتحديد الأعمال الجانبية التي تناسبك وكيفية تسعير المنتجات أو الخدمات التي تقدمها، بالإضافة إلى خطوات سهلة وبسيطة لحساب الأرباح التي ستحصل عليها واستثمارها لتوفر لك المزيد من المال دون أن تبذل أيَّ جهد إضافي. قراءة هذا الكتاب طريقة رائعة لتعليم الشباب الصغار كيفية التحكم بأموالهم منذ الصغر.', 'Arabic', 'عصير الكتب للترجمة والنشر والتوزيع', 2024, 216, '2026-12-29'],
+    [4, 1, 'وحي القلم (3 مجلدات)', 'مصطفى صادق الرافعي', 10.0, 22, 9, 'assets/image/covers/book-4.jpg', 'يُعد وحي القلم بهذه الطبعة المميزة التي تأتي في 3 مجلدات من أبرز الأعمال الأدبية في الأدب العربي الحديث، وهي من تأليف الأديب الكبير مصطفى صادق الرافعي، الذي يُعد أحد أعلام الأدب العربي في القرن العشرين، ويتميز هذا الكتاب بأسلوبه الأدبي الرفيع الذي يجمع بين البلاغة العالية، والتأملات الفكرية، والنظرات الإنسانية العميقة، مما جعله من أهم نصوص الرافعي وأكثرها تأثيرًا في الأدب العربي. ويطرح الكثير من القراء سؤال ما هو كتاب وحي القلم؟ وهو مجموعة مقالات أدبية وفكرية متنوعة تعكس رؤية الرافعي للحياة واللغة والإنسان، كما يحتوي على موضوعات مشهورة مثل ورقة ورد وحي القلم ومقالة الربيع للرافعي التي تُظهر قوة أسلوبه البلاغي، ويهتم الباحثون أيضًا بملخصات مثل تلخيص كتاب إعجاز القرآن للرافعي وملخص كتاب تاريخ آداب العرب للرافعي لفهم مشروعه الأدبي والفكري.', 'Arabic', 'دار ابن حزم', 2017, 1165, '2026-12-29'],
+    [5, 1, 'ليالي ألف ليلة', 'نجيب محفوظ', 9.5, 45, 32, 'assets/image/covers/book-5.jpg', 'هذه رواية عن العطر كيف يتحول سطور من عجائب الفانتازيا مسك عربي مضمخ بعنبر وعود تشتم رائحة التاريخ كله فيها ثم تتهادى على موسيقى إيقاعها الذي لا مثيل له. ليالي ألف ليلة وليلة معاصرة... ومملكة شهريار مدائن معاني تضج في خيال نجيب محفوظ... وشهرزاد رمزاً ينسحب... يتسلل من الماضي كاسم ليكون شهرزادات وليكون شهريار شهريارات ولتأتي الحكاية حكاية كل زمان وكل مكان... تحدث بالقهر... بالتسلط والمعاناة.... ويقف نجيب محفوظ خلف سطوره... وبين ثنايا معانيه يحركها وكأنه الواقف خلف ستار مسرح الدمى... يحرك عرائسه... يبدل أثوابها... يزخرفها... يلونها بألف لون ولون... ليغدو القارئ المشاهد أسير عالمه ويعود بذاكرته إلى الوراء... ليدنو إلى ما يسفر عنه الحاضر.', 'Arabic', 'ديوان للنشر والتوزيع', 2022, 288, '2026-12-29'],
+    [6, 4, 'إن ربي قريب', 'مشاري بودريد', 5.0, 42, 19, 'assets/image/covers/book-6.jpg', 'كتاب إن ربي قريب يأتي بمثابة جرعة إيمانية مكثفة تسعى إلى تجديد اليقين في القلوب الباحثة عن السكينة وسط صخب الحياة وهمومها اليومية. يعتمد الكاتب في أسلوبه على لغة عاطفية رقيقة تلامس الوجدان مباشرة، حيث يتنقل بين معاني القرب الإلهي مستنداً إلى الآية الكريمة “وإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ”. كما صمم الكتاب ليكون رفيقاً لكل من أثقلته الأيام، أو تأخرت أمانيه، ليذكره بأن الله مطلع على خفايا الصدور ولم يتركه وحيداً. بالإضافة إلى ذلك يركز محتوى الكتاب على تعزيز مشاعر الأمل والطمأنينة، ويدعو القارئ إلى تدبر حكمة الله في المنع والعطاء. في النهاية يضم مواقف وقصصاً روحانية تسلط الضوء على عمق الصلة بين العبد وربه، وكيف يمكن لليقين الصادق أن يحول لحظات الضيق واليأس إلى آفاق واسعة من الرضا والانشراح والاستسلام الجميل للأقدار.', 'Arabic', 'دار آفاق للنشر والتوزيع', 2026, 204, '2026-12-28'],
+    [7, 1, 'الخامس من ديسمبر', 'جيمس كريستال', 6.0, 31, 16, 'assets/image/covers/book-7.jpg', 'ترجمة: رشيد عناية
+ديسمبر 1941، بينما تقف أمريكا على شفا الحرب، يُكلف المحقق جو ماكجريدي بالتحقيق في جريمة قتل ستغير حياته إلى الأبد. لأنَّ خيوط الجريمة التي سيكشفها ستقوده عبر المحيط الهادئ، بعيدا عن وطنه وعن حبيبته؛ وفي الوقت نفسه كان هناك أسطولاً يابانياً يتجه بالفعل نحو بيرل هاربر. هذه الرواية الاستثنائية أكثر بكثير من مجرد قصة جريمة آسرة، إنها قصة نجاة رغم كل الصعاب، قصة حب وخسارة، وثمن بشري للحرب. “الخامس من ديسمبر” رواية جميلة، بارعة، وقوية، ستبقى في ذاكرة القارئ إلى الأبد.', 'Arabic', 'منشورات وسم للنشر والتوزيع', 2025, 490, '2026-12-28'],
+    [8, 1, 'كُدُمبُل ج2: مذبحة شعب البحر', 'فهد العودة', 10.0, 55, 28, 'assets/image/covers/book-8.jpg', 'يولد الفجر عند شعب البحر من جوف الصخر؛ خيط – ضوء ينسل عبر شقوق عالية في سقف الجبل، ويهبط إلى الممرات السبعة التي تشق قلبه. کدمبل من الأعلى كتلة صخر مطلة على البحر، ومن الأسفل عالم كامل منحوت في الأرض. ومع ارتفاع الضوء تبدأ الممرات في الاستيقاظ يصعد الحراس من ممر البحر إلى أعلى الجبل، وتتردّد حول عين الماء أصوات النساء ..وتنتقل كتل الملح البيضاء بين أيدي الرجال، فيما تتعالى – من ممر النار أصوات الحديد فوق الحجر , ويبقى ممر الظل بعيدا عن أعين الناس؛ طريقًا ضيقًا يلتف بين الصخور، لا يعرفه سوى حافظ الممر وحاجبه. ..هنا يعيش شعب البحر حياة كاملة في جوف الجبل.', 'Arabic', 'دار كلمات للنشر والتوزيع', 2026, 310, '2026-12-28'],
+    [9, 7, 'ألغاز كلامية: خفيفة ومسلية (الجزء الأول)', 'وفاء يوسف', 5.0, 48, 23, 'assets/image/covers/book-9.jpg', 'صُممت هذه المجموعة الاستثنائية بأسلوب مبتكر يدمج بين المتعة العميقة والتحدي الذكي، لتقود القراء من مختلف الأعمار في رحلة بصرية وعقلية مذهلة نحو تنشيط الذهن وتطوير مهارات التفكير السريع والمنطقي. في هذا الجزء الأول من السلسلة، والمخصص للألغاز الكلامية والطرائف، يجد القارئ نفسه أمام توليفة ساحرة من التحديات الذكية والأحاجي التي تتطلب دقة الملاحظة وسرعة البديهة، حيث تجمع بين طياتها الكلمات المتقاطعة التقليدية وتحديات المتاهات وأحاجي التفكير الجانبي التي تضمن قضاء أوقات مسلية ومفيدة في آن واحد.', 'Arabic', 'دار الكتاب العربي', 2019, 112, '2026-12-28'],
+    [10, 1, 'الشبيه', 'جوزيه ساراماغو', 9.0, 36, 19, 'assets/image/covers/book-10.jpg', 'ترجمة: سعيد بنعبد الواحد
+الحديث عن الماضي هو من أسهل ما يُمكنُ فعله، كلّ شيء مكتوب، يكفي أن نكرّر، أن نتكلّم كالببغاوات، نتأكّد من خلال الكتب ممّا يكتبه التلاميذ في التمارين أو ما يقولونه في الاختبارات الشفوية، بينما نحن نتحدّث عن حاضر ينفجر في وجوهنا في كلّ دقيقة، نتحدّث عنه في كل يوم من أيام السنة، ونبحر في نهر التاريخ باتجاه العالية حتى المنبع، أو بالقرب منه. رجلٌ وقع في فخ نفسه، أو ربما فخ الآخر. يجلس آدم في منتصف حياته الهادئة يوما ما لمشاهدة فيلم، فيتفاجأ بالشبه المتطابق بينه و بين أحد الممثلين. يصبح بعدها مهووسا بتـتبّع الشبيه.', 'Arabic', 'منشورات الجمل', 2022, 350, '2026-12-26'],
+    [11, 2, 'مسرات الحياة البسيطة', 'هيرمان هسه', 5.5, 34, 18, 'assets/image/covers/book-11.jpg', 'ترجمة: أحمد الزناتي
+هذه المسرات البسيطة مغمورة تحت الركام، ومتناثرة في ثنايا الحياة اليومية إلى درجة أن ضعاف العقول لا يشعرون بها البتة، لأنها لا تلفت انتباه أحد ولا ينوه بها أحد ولا تتطلب مالا من أحد». في مجموعة من التأملات والحكايات والقصائد المختارة ينقل إلينا هيرمان هسه تأملاته الهادئة الممتعة، ويروي لنا حكايات شخصية عن تجاربه مع الحب والخسارة والشباب والشيخوخة والصداقة والخيانة، كيف وجد السعادة في الكتب تارة، ثم وجدها في الإعراض عن الكتب والانغماس في نهر الحياة تارة أخرى.', 'Arabic', 'منشورات حياة للنشر والتوزيع', 2025, 204, '2026-12-26'],
+    [12, 1, 'المراسلات', 'فيرجينيا إيفانز', 9.5, 41, 24, 'assets/image/covers/book-12.jpg', 'ترجمة: زهراء زيان
+حين تتحول الرسائل إلى حياة كاملة، وحين يصبح الأدب هو عزاءَك الوحيد ! طوال سبعين عاماً، عاشت “سيبيل فان أنتورب” حيوات متعددة؛ محامية بارعة، أمّاً، وجدةً، وزوجةً، ومطلقةً.. لكنها لم تجد سلوتها إلا في الورق. كل صباح، تنسج عالمها عبر رسائل لا تنتهي؛ لأصدقائها، لخصومها، ولأشهر الكتّاب الذين تهوى كتبهم، حتى إنَّ بعضهم يرد عليها بالفعل. هذه الرواية، المُسردة ببراعة عبر المراسلات، تأخذك في رحلة دافئة وموجعة في آنٍ واحد؛ بين أخطاء الماضي، حكمة الكبر، هشاشة الفقد، ولحظات اللطف العابرة. وحين يطرق الماضي بابها برسائل مباغتة، تجد نفسها مجبرة على مواجهة أشد فترات حياتها إيلاماً، لتدرك أن الكلمات الحبيسة يجب أن تُحرر، وأن الغفران هو قارب النجاة الوحيد للمضي قدماً. إنها عمل أدبي ساحر، موجّه لعشاق الأدب الإنساني والروايات القائمة على الرسائل، يتركك متأرجحاً بين دموع الحزن وابتسامات الفرح، ويذكرك بأن الوقت لم يفت أبداً لتكوين روابط جديدة أو إصلاح ما انكسر داخلنا. هذه الجوهرة الأدبية هي عناق دافئ لكل روح مثقلة بالكلمات غير المنطوقة، وتترك أثراً نفسياً بالغ الرقة يلامس أوتار القلب.', 'Arabic', 'بيت الكتب للنشر والتوزيع', 2026, 302, '2026-12-26'],
+    [13, 1, 'لو حكى يوسف', 'كوثر الحمزة', 5.0, 47, 26, 'assets/image/covers/book-13.jpg', 'أنفاسي تفر مني قبل أن أقر بجسدي الصغير الممتلئ، ككرة فرغ منها بعض الهواء، فغدت بطيئة تقيلة. تآزري الحركي الواهن يعوقني، يتربص بي، ويشدني للسقوط. غرقت في سرابيل الرمال كعادتي، لكن رهبتي هذه المرة سبقت تقلي هربت إلى شقتنا في الطابق العلوي، أرتجف كما لو أنني نزلت يبطن الجليد، وأنا أفرغ على رأسي الماء الفاتر عله يغسل ارتجافي.. عله يزيل ما قررت منه... تفتح الكاتبة السعودية كوثر الحمزة في روايتها "لو حكى يوسف" نافذة مؤلمة وشفافة على عوالم الطفولة المسلوبة والندوب النفسية الغائرة التي تخلفها التربية القاسية والإهمال الأسري. صدرت الرواية عن "مركز الأدب العربي للنشر والتوزيع"، وسرعان ما لفتت أنظار القراء والمهتمين بالأدب الاجتماعي والنفسي، لما تحمله من حس إنساني دافق.', 'Arabic', 'مركز الأدب العربي للنشر والتوزيع', 2025, 413, '2026-12-26'],
+    [14, 6, 'أيها القارئ؛ عُد إلى وطنك', 'ماريان وولف', 11.0, 29, 13, 'assets/image/covers/book-14.jpg', 'ترجمة: شوق العنزي
+كتاب يتناول تأثير القراءة وتطورها العقلي في العصر الرقمي، مع استعراض التحديات التي تواجه الأطفال والشباب في الانتباه والتحليل المعرفي.', 'Arabic', 'دار أدب للنشر والتوزيع', 2021, 391, '2026-12-29'],
+    [15, 2, 'العلاج بالقراءة: القوة الشافية للكتب', 'بيجال شاه', 9.0, 43, 22, 'assets/image/covers/book-15.jpg', 'ترجمة: إيمان السعودي
+«من أروع ما قرأت منذ سنوات! مكتوب بأسلوب ساحر زاخر بالرؤى العميقة، يكشف لك عن القوة الشافية للقصص، وكيف يمكن للقراءة أن تغيِّر حياتك» – سايمون ألكسندر أونج، مؤلف الكتاب الأكثر مبيعًا «تنشَّط» في هذا الدليل الاستثنائي، تُحدثنا المعالِجة النفسية بيجال شاه عن مفهوم «العلاج بالقراءة» أو «الببليوثيرابي»، وكيف يمكن للقراءة أن تكون شكلًا من أشكال العلاج، مقدمةً نصائح عملية مدروسة، وقوائم كتب منتقاة بعناية لكل مزاج وحالة نفسية. تأخذنا شاه في رحلة عبر تاريخ هذا الفن العلاجي، مبيِّنة كيف واسى الأدب العظيم أرواحًا أثقلها الفقد والألم والتعقيدات العاطفية. وتشاركنا قصصًا حقيقية لمسترشديها الذين وجدوا في الكتب عزاءً وسط المِحن. هذا الكتاب احتفاء كبير بسحر الكتب، وتذكير رقيق بقدرتها الفريدة على مواساتنا وإعادة تشكيل حياتنا. إنه دعوة صادقة إلى إعادة اكتشاف القراءة، ليس كمهرب من الواقع فحسب، بل كأحد أصدق أشكال العناية بالذات.', 'Arabic', 'دار الكرمة للنشر والتوزيع', 2026, 296, '2026-12-29'],
+    [16, 4, 'ماذا وراء بوّابة الموت؟', 'د. مصطفى محمود', 6.5, 39, 25, 'assets/image/covers/book-16.jpg', 'عشرات من الأسئلة الأزلية التي ما زالت تلح على الأذهان دون إجابات شافية.. مثل ما هو عذاب القبر..؟ وهل الإنسان مخير أم مسير؟ وما هي حقيقة النفس الإنسانية؟ وإذا كان الله يعرف حقيقة النفس وما سوف تفعله فلماذا يعذبها؟ وهل يمكن للمجتمع أن يغير من إنسان صالح إلى إنسان مجرم؟ وما هو الفرق بين عذاب القبر والعذاب بعد البعث؟ وما هي صورة الحياة والعذاب داخل الجنة والنار؟ أسئلة أزلية وعويصة.. استطاع د. مصطفى محمود في هذا الكتاب أن يجيب عليها إجابات حاسمة وقاطعة.', 'Arabic', 'ديوان للنشر والتوزيع', 2024, 176, '2026-12-29'],
+    [17, 2, 'اليقظة الذهنية: دليلك خطوة-خطوة نحو حياة أكثر سعادة', 'تيسا وات', 9.5, 33, 17, 'assets/image/covers/book-17.jpg', 'ترجمة: د. سامي صالح العرجان، فاطمة عبد الله الشيخي
+دليل عملي ونظري مبسط في اليقظة الذهنية يناسب المتخصصين وغير المتخصصين، ويقدم تطبيقات مفيدة لعلاج التوتر والضغوط النفسية.', 'Arabic', 'دار الفكر ناشرون وموزعون', 2021, 224, '2026-12-29'],
+    [18, 5, 'مذكرات أدريان', 'مرغريت يورسنار', 9.0, 37, 18, 'assets/image/covers/book-18.jpg', 'ترجمة: عفيف دمشقية
+كتب الإمبراطور الرُّومانيّ أدريان (في القرن الثاني ميلادي)، وهو على فراش الموت، رسالةً طويلةً إلى حفيده مارك. وحدَّثه فيها عن طفولته، وتجاربه في الحرب والسلم، وأسفاره، وحبِّه للعلوم والجمال. وراء شخصيَّة أدريان القياديَّة والجذَّابة، تتوغَّل مرغريت يورسنار داخل مواضيعها المفضَّلة: الموت، وازدواجيَّة الجسد والرُّوح، والمقدَّس، والحبّ والفنّ والزمن. وتتطرَّق إلى أكثر الأماكن الحميمة في حياة هذا الإمبراطور الحكيم، الذي كان أحدَ أهمّ العقول الحرّة في القرون القديمة. لم تتوقَّف هذه الرواية، منذ صدورها سنة 1951، عن جذب القرَّاء من جميع أنحاء العالم. وقد لاقت ترحيبًا عظيمًا من قِبل النقَّاد. كما أُدرجتْ ضمن لائحة "أفضل 100 رواية عالميَّة عبر العصور".', 'Arabic', 'دار الآداب للنشر والتوزيع', 2021, 352, '2026-12-29'],
+    [19, 5, 'قصة الحروب الصليبية: من البداية حتى عهد عماد الدين زنكي', 'د. راغب السرجاني', 10.0, 35, 19, 'assets/image/covers/book-19.jpg', 'يعتبر هذا الكتاب من أبرز مؤلفات الدكتور راغب السرجاني وفيه يحدثنا عن نكبة حلت بالمسلمين وهى الحروب الصليبية ويحدثنا عن أسبابها المعلنة والخفية وكيف بدأت والأحداث التي دارت فيها، وكيف استغل رجال الدين الأوضاع السائدة في أوروبا، ويسرد علينا كل هذه التفاصيل حتى حادثة اغتيال عماد الدين زنكي، والفترة التي يسردها تزيد عن الخمسين عامًا، مليئة بالأحداث الجسام والعبر الجمة، وقد سرد لنا الدكتور راغب السرجانى هذه الأحداث دراسة تحليلية عميقة، لنصل إلى الأسباب الحقيقية وراء هوان الأُمة وضعفها أمام أعدائها في هذه الفترة، وهذه الدراسة غنية بالمصادر المتنوعة، حيث لم يعتمد فيها المؤلف على المصادر العربية لهذه الفترة فقط، ولكنه نوع بين المصادر العربية والأجنبية.', 'Arabic', 'مؤسسة إقرأ للنشر والتوزيع والترجمة', 2009, 560, '2026-12-29'],
+    [20, 4, 'أحمل في قلبي مصحفًا', 'لبنى الحو', 5.0, 46, 27, 'assets/image/covers/book-20.jpg', 'ثلاثُ سنواتٍ كانت كفيلةً بأن تُغيِّر حياتي.. بدأتُ رحلتي مع كتاب الله بخطوةٍ صغيرة، وبقلبٍ امتلأ شوقًا، لا أُدرِك إلى أين ستأخذني تلك البداية، لكنِّي كنتُ على يقينٍ أن النور لا يُخطِئ طريقه. في هذا الكتاب أشارككم رحلتي في حفظ القرآن الكريم، كيف انتقلتُ من المحاولة إلى الإتقان، ومن التردُّد إلى الثبات. ستجدون بين صفحاته خُطواتٍ عملية، وجداولَ منظمة، وأسرارًا للتكرار الفعَّال، وكيف يمكن للإنسان أن يحفظ كتاب الله حفظًا يرسخ في القلب قبل اللسان. ستجدون فيه خلاصة تجاربي: كيف نظَّمت وقتي، وتغلَّبت على الفتور، وابتكرت طُرقًا للتكرار والإتقان، واكتشفت القواعد التي تُيسِّر المتشابهات. لم تكن رحلتي مع القرآن مجرد حفظٍ لآياتٍ وكلمات، بل كانت رحلةَ اكتشافٍ للذات، وتنميةٍ للإرادة، وتوازنٍ بين الروح والعقل والوقت. يتخطى هذا الكتاب تصنيفه ودوره من سيرة إلى دليلٌ لكل مَن يحلم أن يحمل القرآن في قلبه مصحفًا.. وأن يجد في كل صفحةٍ من كتاب الله طريقًا إلى ذاته.', 'Arabic', 'دار الرواق للنشر والتوزيع', 2026, 240, '2026-12-29'],
+    [21, 5, 'رسائل من المنفى', 'سينيكا', 9.0, 32, 15, 'assets/image/covers/book-21.jpg', 'ترجمة: الطيب الحصني
+رسائل سينيكا رائعة من روائع الفلسفة الرواقية، كُتبت منذ حوالي 2000 عام في فترة اعتزال الفيلسوف السياسة مخافة بطش الإمبراطور به في السنوات الأخيرة من حياته، والتي انتهت بإعدامه فعلاً على يدي نيرون عن عمرٍ ناهز السبعين. بين دفتيّ الكتاب صورة أخلاقية للعالم الروماني القديم من عيني سينيكا، تظهر في قالب شخصي على شكل خطابٍ حميم بين الفيلسوف وصديقه، وهي صورةٌ كثيراً ما تكون مفاجئة، خصوصاً من حيث قناعات سينيكا الدينية حول الإله الواحد، ومزاوجته بين الوثنية والتوحيد خارج إطار المسيحية، وأيضاً من حيث موقفه الأخلاقي السابق لأوانه من معاملة العبيد في عصره. الرسائل تكثيفٌ لفلسفة الأخلاق الرواقية، فتعالج مفاهيم الثراء والبذخ وتأثيرهما في الفرد والمجتمع، والفقر والخوف منه، والسلطة والطغاة، والصداقة والخيانة، والحياة السعيدة والكآبة، والعلم والأدب.', 'Arabic', 'دار صفحة سبعة للنشر والتوزيع', 2019, 304, '2026-12-29'],
+    [22, 3, 'عقيدة الصدمة: صعود رأسمالية الكوارث', 'نعومي كلاين', 15.0, 26, 11, 'assets/image/covers/book-22.jpg', 'ترجمة: نادين خوري
+يُعد كتاب «عقيدة الصدمة: صعود رأسمالية الكوارث» للصحفية والكاتبة الكندية نايومي كلاين، الصادر عام 2007، أحد أبرز الكتب الفكرية والسياسية التي تفكك آليات الاقتصاد العالمي المعاصر. تطرح الكاتبة في هذا المؤلف أطروحة مركزية تقوم على أن الأنظمة والحكومات الرأسمالية المتطرفة تستغل الأزمات الكبرى والصدمات الجماعية الناتجة عن الكوارث الطبيعية، الحروب، الانقلابات العسكرية، أو الأزمات الاقتصادية، لتمرير سياسات اقتصادية واجتماعية قاسية تُعرف بـ "العلاج بالصدمة" (بناءً على نظريات ميلتون فريدمان ومدرسة شيكاغو للاقتصاد)، وهي سياسات ترفضها الشعوب في الظروف الطبيعية مثل الخصخصة الشاملة، وإلغاء الدعم الحكومي، وتقليص النفقات الاجتماعية. وتشرح كلاين كيف يتم توظيف الذهول والضياع المؤقت الذي يصيب المجتمعات إثر الصدمة لإعادة هندسة اقتصاد الدول قسراً لصالح الشركات العابرة للقارات والنخب الفيدرالية، مستشهدة بالعديد من النماذج التاريخية والمعاصرة. وتتنقل الكاتبة بين عدة محطات جغرافية لتثبت فرضيتها، بدءاً من تشيلي بعد انقلاب بينوشيه عام 1973، مراراً بانهيار الاتحاد السوفيتي، وصولاً إلى غزو العراق عام 2003، وحتى الاستجابة لإعصار كاترينا في نيو أورلينز؛ حيث تظهر كيف تحولت الكوارث إلى فرص استثمارية مربحة لمن تسميهم "رأسماليي الكوارث"، مما يجعل الكتاب وثيقة نقدية تفضح كواليس السياسة والاقتصاد العالمي.', 'Arabic', 'شركة المطبوعات للتوزيع والنشر', 2009, 756, '2026-12-29'],
+    [23, 6, 'جغرافية العبقرية: دروس من أعظم أماكن العالم إبداعًا', 'إيريك واينر', 11.0, 34, 16, 'assets/image/covers/book-23.jpg', 'ترجمة: أحمد إبراهيم العيسى
+يستكشف الكتاب العلاقة بين المكان والإبداع من خلال دراسة فترات زمنية ومواقع جغرافية أنتجت عبقريات غير عادية أثرت في تاريخ البشرية. ينطلق وينر في رحلة حول العالم، متتبعًا الأماكن التي شهدت انفجارات إبداعية، مثل أثينا القديمة التي أنجبت فلاسفة عظماء مثل أفلاطون وسقراط، وهانغتشو في الصين خلال عهد أسرة سونغ، وفلورنسا عصر النهضة التي احتضنت عباقرة مثل ليوناردو دافنشي، واسكتلندا في القرن الثامن عشر، وفيينا خلال القرنين الثامن عشر والتاسع عشر، وكلكتا، وبغداد العباسية، وحتى وادي السيليكون في العصر الحديث.', 'Arabic', 'دار صفحة سبعة للنشر والتوزيع', 2025, 375, '2026-12-29'],
+    [24, 6, 'موسوعة المرأة في الحمل والولادة خطوة بخطوة', 'د. روبرت وستكوت، د. باتسي دير', 15.0, 28, 14, 'assets/image/covers/book-24.jpg', 'ترجمة: د. أمل معروف
+تُعد "موسوعة المرأة في الحمل والولادة خطوة بخطوة" دليلاً شاملاً يغطي رحلة الأمومة من التخطيط وحتى ما بعد الولادة، مقسماً الحمل إلى ثلاثة أثلاث (أسابيع 1-40) مع نصائح تغذوية، تمارين رياضية، ومراحل المخاض. يركز الكتاب على التغيرات الجسدية، التطور الجنيني، ورعاية الأم والجنين طوال 9 أشهر.', 'Arabic', 'الأهلية للنشر والتوزيع', 2004, 348, '2026-12-29'],
+    [25, 6, 'الفيزياء المسلية', 'ياكوف بيريلمان', 11.0, 31, 17, 'assets/image/covers/book-25.jpg', 'ترجمة: د. داود سليمان المنير
+كتاب يهدف إلى تعميق وإحياء المعلومات الأساسية في الفيزياء عبر الألغاز، والقصص المسلية، والظواهر اليومية، مستعيناً بروايات علمية-خيالية لمؤلفين مشهورين مثل جول فيرن ومارك توين لجعل الموضوع أكثر تشويقاً واستيعاباً.', 'Arabic', 'الأهلية للنشر والتوزيع', 2016, 575, '2026-12-29'],
+];
+save($conn, "insert ignore into books (id, category_id, title, author, price, stock, sold_count, cover, description, language, publisher, year, pages, created_at) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", "iissdiissssiis", $books);
+
+// ================= users =================
+// id, name, email, password, phone, governorate, address, role, created_at
+$users = [
+    [1, 'Store Admin', 'admin@unibooks.jo', 'Admin@12345', null, 'amman', null, 'admin', '+0 hours'],
+    [2, 'Lina Haddad', 'lina@email.com', '12345678', '0790000000', 'amman', 'Abdoun, Amman', 'customer', '+0 hours'],
+    [3, 'Sarah M.', 'reader1@example.com', 'Sample@12345', null, 'amman', null, 'customer', '+0 hours'],
+    [4, 'Ahmed K.', 'reader2@example.com', 'Sample@12345', null, 'amman', null, 'customer', '+0 hours'],
+    [5, 'Jessica L.', 'reader3@example.com', 'Sample@12345', null, 'amman', null, 'customer', '+0 hours'],
+    [6, 'Omar H.', 'reader4@example.com', 'Sample@12345', null, 'amman', null, 'customer', '+0 hours'],
+    [7, 'Rami S.', 'reader5@example.com', 'Sample@12345', null, 'amman', null, 'customer', '+0 hours'],
+    [8, 'Dana A.', 'reader6@example.com', 'Sample@12345', null, 'amman', null, 'customer', '+0 hours'],
+    [9, 'Yousef M.', 'reader7@example.com', 'Sample@12345', null, 'amman', null, 'customer', '+0 hours'],
+    [10, 'Hala N.', 'reader8@example.com', 'Sample@12345', null, 'amman', null, 'customer', '+0 hours'],
+    [11, 'Tariq B.', 'reader9@example.com', 'Sample@12345', null, 'amman', null, 'customer', '+0 hours'],
+    [12, 'Noor F.', 'reader10@example.com', 'Sample@12345', null, 'amman', null, 'customer', '+0 hours'],
+    [13, 'Sami Z.', 'reader11@example.com', 'Sample@12345', null, 'amman', null, 'customer', '+0 hours'],
+    [14, 'Rana Q.', 'reader12@example.com', 'Sample@12345', null, 'amman', null, 'customer', '+0 hours'],
+    [15, 'Fadi L.', 'reader13@example.com', 'Sample@12345', null, 'amman', null, 'customer', '+0 hours'],
+    [16, 'Maha D.', 'reader14@example.com', 'Sample@12345', null, 'amman', null, 'customer', '+0 hours'],
+];
+foreach ($users as $i => $u) {
+    $users[$i][3] = password_hash($u[3], PASSWORD_DEFAULT); // saved encrypted
+    $users[$i][8] = when($u[8]);
 }
+save($conn, "insert ignore into users (id, name, email, password, phone, governorate, address, role, created_at) values (?, ?, ?, ?, ?, ?, ?, ?, ?)", "issssssss", $users);
 
-$q = "insert ignore into categories (slug, name)
-      values ('history-politics', 'History & Politics')";
-if (mysqli_query($conn, $q)) {
-    echo "<br>category history-politics is saved";
+// ================= auctions (rare books) =================
+// id, title, cover, start_price, min_step, ends_at
+$auctions = [
+    [7, 'الجواب المسحور', 'assets/image/covers/book-100.jpg', 10.0, 1.0, '2026-03-20 23:59:59'],
+    [8, 'التسوية الشرقية للمسجد الأقصى: المصلى المرواني', 'assets/image/covers/book-101.jpg', 8.0, 1.0, '2026-04-03 23:59:59'],
+    [9, 'Twentieth Century Short Stories (قصص قصيرة من القرن العشرين)', 'assets/image/covers/book-102.jpg', 5.5, 0.5, '2027-01-02 19:55:00'],
+    [10, 'Young People’s Science Encyclopedia (20 Volumes)', 'assets/image/covers/book-103.jpg', 90.0, 5.0, '2026-08-15 23:59:59'],
+    [11, 'تطوّر المسكوكات في الأردن عبر التاريخ', 'assets/image/covers/book-104.jpg', 6.0, 1.0, '2026-05-06 23:59:59'],
+    [12, 'في سبيل موسوعة فلسفية (3 مجلدات)', 'assets/image/covers/book-105.jpg', 15.0, 1.0, '2026-05-14 23:59:59'],
+    [13, 'زاد المعاد في هدي خير العباد (5 مجلدات)', 'assets/image/covers/book-106.jpg', 20.0, 1.0, '2026-12-31 23:59:59'],
+];
+save($conn, "insert ignore into auctions (id, title, cover, start_price, min_step, ends_at) values (?, ?, ?, ?, ?, ?)", "issdds", $auctions);
+
+// ================= bids =================
+// id, auction_id, user_id, amount, created_at
+$bids = [
+    [118, 7, 3, 11.0, '2026-03-18 10:15:00'],
+    [119, 7, 4, 12.0, '2026-03-19 14:20:00'],
+    [120, 7, 5, 14.0, '2026-03-20 18:40:00'],
+    [121, 8, 6, 9.0, '2026-04-01 09:30:00'],
+    [122, 8, 7, 11.0, '2026-04-02 12:10:00'],
+    [123, 8, 8, 13.0, '2026-04-03 17:25:00'],
+    [127, 10, 12, 95.0, '2026-08-13 10:00:00'],
+    [128, 10, 13, 100.0, '2026-08-14 15:30:00'],
+    [129, 10, 14, 110.0, '2026-08-15 20:00:00'],
+    [130, 11, 15, 7.0, '2026-05-04 09:15:00'],
+    [131, 11, 3, 8.0, '2026-05-05 13:00:00'],
+    [132, 11, 4, 10.0, '2026-05-06 18:20:00'],
+    [133, 12, 5, 16.0, '2026-05-12 10:20:00'],
+    [134, 12, 6, 18.0, '2026-05-13 14:40:00'],
+    [135, 12, 7, 20.0, '2026-05-14 21:10:00'],
+    [136, 13, 8, 21.0, '2026-12-30 10:15:00'],
+    [137, 13, 9, 23.0, '2026-12-31 14:20:00'],
+    [138, 13, 10, 25.0, '2026-12-31 20:40:00'],
+];
+save($conn, "insert ignore into bids (id, auction_id, user_id, amount, created_at) values (?, ?, ?, ?, ?)", "iiids", $bids);
+
+// ================= orders =================
+// id, user_id, customer_name, phone, governorate, address, payment_method, shipping_fee, total, status, created_at
+$orders = [
+    [1, 2, 'Lina Haddad', '0790000000', 'amman', 'Abdoun, Amman', 'cod', 2.0, 16.5, 'delivered', '-15 days'],
+    [2, 3, 'Sarah M.', '0791111111', 'irbid', 'University Street, Irbid', 'cliq', 2.0, 16.5, 'shipped', '-9 days'],
+    [3, 4, 'Ahmed K.', '0792222222', 'zarqa', 'New Zarqa', 'cod', 2.0, 11.5, 'placed', '-5 days'],
+    [4, 5, 'Jessica L.', '0793333333', 'amman', 'Jabal Amman', 'cliq', 2.0, 8.0, 'packed', '-2 days'],
+];
+foreach ($orders as $i => $o) {
+    $orders[$i][10] = when($o[10]);
 }
+save($conn, "insert ignore into orders (id, user_id, customer_name, phone, governorate, address, payment_method, shipping_fee, total, status, created_at) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)", "iisssssddss", $orders);
 
-$q = "insert ignore into categories (slug, name)
-      values ('science-tech', 'Science & Tech')";
-if (mysqli_query($conn, $q)) {
-    echo "<br>category science-tech is saved";
-}
+// ================= order items =================
+// id, order_id, book_id, quantity, unit_price
+$order_items = [
+    [1, 1, 9, 1, 5.0],
+    [2, 1, 12, 1, 9.5],
+    [3, 2, 8, 1, 10.0],
+    [4, 2, 3, 1, 4.5],
+    [5, 3, 12, 1, 9.5],
+    [6, 4, 7, 1, 6.0],
+];
+save($conn, "insert ignore into order_items (id, order_id, book_id, quantity, unit_price) values (?, ?, ?, ?, ?)", "iiiid", $order_items);
 
-$q = "insert ignore into categories (slug, name)
-      values ('kids-ya', 'Kids & YA')";
-if (mysqli_query($conn, $q)) {
-    echo "<br>category kids-ya is saved";
-}
-
-$q = "insert ignore into categories (slug, name)
-      values ('notebook', 'Notebook')";
-if (mysqli_query($conn, $q)) {
-    echo "<br>category notebook is saved";
-}
-
-// books
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (1, (select id from categories where slug = 'fiction-novels'),
-      'سر الأسرار', 'دان براون', 12, 50, 320, 'assets/image/home/book1.jpg', 'خلال رحلة إلى براغ لإلقاء محاضرة، يجد روبرت لانغدون نفسه متورطًا في دوامة من الغموض عندما تختفي العالمة المرموقة كاثرين سولومون من غرفتهما في الفندق بشكل غامض، بعيدًا عن وطنه وعن محيطه المألوف. المدينة العريقة، براغ، التي امتزجت تاريخها بالأساطير والأسرار على مدى ألفي عام، تصبح مسرحًا لأحداث مشوقة تحركها مؤامرات خفية وطيف من ماضي المدينة المظلم يراقب كل خطوة.
-بين شوارعها الضيقة وقصورها القديمة، يكتشف لانغدون شبكة من الرموز والألغاز التي تقوده إلى مدينة سرية مخفية في وضح النهار، مدينة احتفظت بأسرارها قرونًا طويلة ولن تفصح عنها بسهولة. في مواجهة تهدد فيها كل المعارف التي يعتز بها، سيضطر لانغدون إلى استثمار كل خبراته ومعارفه الغامضة لفك شفرة المؤامرة وإنقاذ كاثرين قبل أن تُبتلع في دوامة الخيانة والخطر، وليكون صراعهم في قلب هذه المدينة القديمة اختبارًا حقيقيًا لعبقريته وشجاعته، في مغامرة تشهد صراعًا بين التاريخ والحداثة، بين المعرفة والقوة، وبين الخداع والحقيقة.
-\"انغمس في مغامرة دان براون الجديدة، حيث الرموز القديمة والخيانة الغامضة تصنع سباقًا مثيرًا لإنقاذ ما هو أعز على قلبك… هل تجرؤ على كشف الأسرار؟\"', 'Arabic', 'الدار العربية للعلوم الناشرون', 2025, 584)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 1 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (2, (select id from categories where slug = 'fiction-novels'),
-      'كل أزرق السماء', 'ميليسا دا كوستا', 6.5, 0, 180, 'assets/image/home/book2.jpg', 'إميل شاب بلغ 26 عامًا، تم تشخيصه بمرض الزهايمر المبكر. قدّر الأطباء أن ذاكرته لن تصمد أكثر من سنتين، فيقرر إميل الإبحار في رحلة أخيرة، فرارًا من المستشفى، ومن شفقة عائلته وأصدقائه.
-نشر إعلانًا عن البحث عن رفيق لمشاركة هذه الرحلة الأخيرة. ولدهشته، تلقى ردًا من فتاة اسمها جوان، أمتعتها الوحيدة هي حقيبة ظهر، وقبعة سوداء كبيرة، ولا يوجد تفسير لوجودها.
-وهكذا تبدأ رحلة مذهلة من الجمال. في كل منعطف من هذه الرحلة، من خلال لقاء الآخرين واكتشاف الذات، يولد الفرح والخوف والصداقة والحب الذي يخترق قشرة الألم لدى إميل شيئًا فشيئًا.
-كتابة مفعمة بالحيوية واليقظة، وحوارات لا تشوبها شائبة، وشخصيات صادقة ومحبوبة، تحملنا إلى نهاية غير متوقعة، مليئة بالمشاعر.
-لا نخرج كما كنا من هذه القصة الرائعة المؤثرة، التي كتبتها ميليسا دا كوستا ببراعة.', 'Arabic', 'منشورات وسم', 2025, 674)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 2 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (3, (select id from categories where slug = 'self-development'),
-      'أبي الذي أكره', 'د. عماد رشاد عثمان', 7, 20, 260, 'assets/image/home/book3.jpg', 'كانت أصواتهم تطل من وراء قضبان السجن.. جميعهم أبرياء في حقيقة الأمر، وسجنهم هو جرم لم يرتكبوه لكنهم تشربوه فصار يقيدهم عن تحقيق ذواتهم.
-لم يكونوا يدركون أن الأبواب مفتوحة وبإمكانهم الفرار، فقد ألفوا هذه الزنازين وصنعها لهم أحباؤهم (آباء، أمهات، أو رموز مجتمعية) باسم الحب أو المصلحة.
-حتى تجاسر أحدهم يوماً ودفع الباب لينفرج ودخل نور التعافي، ثم خرج للممر وصاح في المحبوسين أن الحياة خارج الأقفاص ممكنة وليست محرّمة عليهم.
-حينها فُتحت الأبواب وخرج الحبيسون ليلتقوا في رحلة الهروب من \"السجن الناعم\"، ونقشوا حكايات تشافيهم على الجدران لتكون دليلاً للهروب لكل من يلقي به القدر في سجن كهذا، ومن تلك النقوش وُلد هذا الكتاب.', 'Arabic', 'الرواق للنشر والتوزيع', 2020, 312)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 3 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (4, (select id from categories where slug = 'fiction-novels'),
-      'ثلاثية غرناطة', 'رضوى عاشور', 9.5, 12, 410, 'assets/image/cov.jpg', 'وصف تجريبي للكتاب. سيأتي النص الحقيقي من قاعدة البيانات.', 'Arabic', 'دار الشروق', 1994, 520)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 4 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (5, (select id from categories where slug = 'fiction-novels'),
-      'موسم الهجرة إلى الشمال', 'الطيب صالح', 5, 30, 520, 'assets/image/cov.jpg', 'وصف تجريبي للكتاب. سيأتي النص الحقيقي من قاعدة البيانات.', 'Arabic', 'دار العودة', 1966, 160)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 5 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (6, (select id from categories where slug = 'fiction-novels'),
-      'The Alchemist', 'Paulo Coelho', 8, 25, 610, 'assets/image/cov.jpg', 'Sample description. The real text will come from the database.', 'English', 'HarperOne', 1988, 208)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 6 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (7, (select id from categories where slug = 'fiction-novels'),
-      '1984', 'George Orwell', 7.5, 0, 480, 'assets/image/cov.jpg', 'Sample description. The real text will come from the database.', 'English', 'Penguin Books', 1949, 328)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 7 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (8, (select id from categories where slug = 'fiction-novels'),
-      'ساق البامبو', 'سعود السنعوسي', 8.5, 18, 350, 'assets/image/cov.jpg', 'وصف تجريبي للكتاب. سيأتي النص الحقيقي من قاعدة البيانات.', 'Arabic', 'الدار العربية للعلوم ناشرون', 2012, 392)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 8 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (9, (select id from categories where slug = 'self-development'),
-      'Atomic Habits', 'James Clear', 14, 40, 700, 'assets/image/cov.jpg', 'Sample description. The real text will come from the database.', 'English', 'Penguin Random House', 2018, 320)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 9 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (10, (select id from categories where slug = 'self-development'),
-      'العادات السبع للناس الأكثر فعالية', 'ستيفن كوفي', 11, 15, 300, 'assets/image/cov.jpg', 'وصف تجريبي للكتاب. سيأتي النص الحقيقي من قاعدة البيانات.', 'Arabic', 'مكتبة جرير', 2004, 440)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 10 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (11, (select id from categories where slug = 'self-development'),
-      'قوة العقل الباطن', 'جوزيف ميرفي', 6, 0, 280, 'assets/image/cov.jpg', 'وصف تجريبي للكتاب. سيأتي النص الحقيقي من قاعدة البيانات.', 'Arabic', 'دار المعرفة', 2015, 224)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 11 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (12, (select id from categories where slug = 'business-finance'),
-      'Rich Dad Poor Dad', 'Robert T. Kiyosaki', 10, 22, 520, 'assets/image/cov.jpg', 'Sample description. The real text will come from the database.', 'English', 'Plata Publishing', 1997, 336)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 12 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (13, (select id from categories where slug = 'business-finance'),
-      'من الصفر إلى الواحد', 'بيتر ثيل', 9, 9, 210, 'assets/image/cov.jpg', 'وصف تجريبي للكتاب. سيأتي النص الحقيقي من قاعدة البيانات.', 'Arabic', 'مكتبة جرير', 2014, 224)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 13 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (14, (select id from categories where slug = 'business-finance'),
-      'The Intelligent Investor', 'Benjamin Graham', 15, 7, 260, 'assets/image/cov.jpg', 'Sample description. The real text will come from the database.', 'English', 'HarperBusiness', 1949, 640)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 14 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (15, (select id from categories where slug = 'religion'),
-      'مختصر تفسير ابن كثير', 'ابن كثير', 18, 14, 330, 'assets/image/cov.jpg', 'وصف تجريبي للكتاب. سيأتي النص الحقيقي من قاعدة البيانات.', 'Arabic', 'دار الفكر', 2010, 1100)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 15 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (16, (select id from categories where slug = 'religion'),
-      'رياض الصالحين', 'الإمام النووي', 6, 60, 450, 'assets/image/cov.jpg', 'وصف تجريبي للكتاب. سيأتي النص الحقيقي من قاعدة البيانات.', 'Arabic', 'دار ابن حزم', 2008, 700)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 16 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (17, (select id from categories where slug = 'history-politics'),
-      'مقدمة ابن خلدون', 'ابن خلدون', 13, 11, 310, 'assets/image/cov.jpg', 'وصف تجريبي للكتاب. سيأتي النص الحقيقي من قاعدة البيانات.', 'Arabic', 'دار الفكر', 2005, 880)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 17 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (18, (select id from categories where slug = 'history-politics'),
-      'Sapiens', 'Yuval Noah Harari', 13, 35, 590, 'assets/image/cov.jpg', 'Sample description. The real text will come from the database.', 'English', 'Harper', 2015, 512)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 18 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (19, (select id from categories where slug = 'history-politics'),
-      'The Prince', 'Niccolò Machiavelli', 5.5, 20, 190, 'assets/image/cov.jpg', 'Sample description. The real text will come from the database.', 'English', 'Penguin Classics', 1532, 140)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 19 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (20, (select id from categories where slug = 'science-tech'),
-      'A Brief History of Time', 'Stephen Hawking', 11, 16, 340, 'assets/image/cov.jpg', 'Sample description. The real text will come from the database.', 'English', 'Bantam Books', 1988, 256)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 20 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (21, (select id from categories where slug = 'science-tech'),
-      'Clean Code', 'Robert C. Martin', 24, 6, 250, 'assets/image/cov.jpg', 'Sample description. The real text will come from the database.', 'English', 'Prentice Hall', 2008, 464)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 21 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (22, (select id from categories where slug = 'science-tech'),
-      'الكون في قشرة جوز', 'ستيفن هوكينغ', 9, 8, 120, 'assets/image/cov.jpg', 'وصف تجريبي للكتاب. سيأتي النص الحقيقي من قاعدة البيانات.', 'Arabic', 'دار الشروق', 2001, 216)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 22 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (23, (select id from categories where slug = 'kids-ya'),
-      'الأمير الصغير', 'أنطوان دو سانت إكزوبيري', 4.5, 45, 640, 'assets/image/cov.jpg', 'وصف تجريبي للكتاب. سيأتي النص الحقيقي من قاعدة البيانات.', 'Arabic', 'دار الشروق', 1943, 96)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 23 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (24, (select id from categories where slug = 'kids-ya'),
-      'Harry Potter and the Philosopher''s Stone', 'J.K. Rowling', 12, 28, 800, 'assets/image/cov.jpg', 'Sample description. The real text will come from the database.', 'English', 'Bloomsbury', 1997, 336)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 24 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (25, (select id from categories where slug = 'kids-ya'),
-      'The Hunger Games', 'Suzanne Collins', 9, 0, 430, 'assets/image/cov.jpg', 'Sample description. The real text will come from the database.', 'English', 'Scholastic', 2008, 374)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 25 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (26, (select id from categories where slug = 'notebook'),
-      'دفتر ملاحظات أنيق (A5)', 'UniBooks', 3.5, 100, 220, 'assets/image/cov.jpg', 'وصف تجريبي للكتاب. سيأتي النص الحقيقي من قاعدة البيانات.', 'Arabic', 'UniBooks Stationery', 2026, 120)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 26 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (27, (select id from categories where slug = 'notebook'),
-      'Dotted Journal', 'UniBooks', 5, 60, 180, 'assets/image/cov.jpg', 'Sample description. The real text will come from the database.', 'English', 'UniBooks Stationery', 2026, 160)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 27 is saved";
-}
-
-$q = "insert into books (id, category_id, title, author, price, stock, sold_count,
-      cover, description, language, publisher, year, pages)
-      values (28, (select id from categories where slug = 'notebook'),
-      'Planner 2027', 'UniBooks', 6.5, 40, 90, 'assets/image/cov.jpg', 'Sample description. The real text will come from the database.', 'English', 'UniBooks Stationery', 2026, 200)
-      on duplicate key update description = values(description), sold_count = values(sold_count),
-      language = values(language), publisher = values(publisher), year = values(year), pages = values(pages)";
-if (mysqli_query($conn, $q)) {
-    echo "<br>book 28 is saved";
-}
-
-// normal account
-$name = "rena";
-$email = "rena@unibooks.jo";
-$hash = password_hash("rena@12345", PASSWORD_DEFAULT);
-$role = "customer";
-
-$stmt = mysqli_prepare($conn, "insert into users (name, email, password, role)
-      values (?, ?, ?, ?)
-      on duplicate key update password = values(password), role = values(role)");
-mysqli_stmt_bind_param($stmt, "ssss", $name, $email, $hash, $role);
-if (mysqli_stmt_execute($stmt)) {
-    echo "<br>customer account is saved";}
-
-// admin account
-$name = "Admin";
-$email = "admin@unibooks.jo";
-$hash = password_hash("Admin@12345", PASSWORD_DEFAULT);
-$role = "admin";
-
-$stmt = mysqli_prepare($conn, "insert into users (name, email, password, role)
-      values (?, ?, ?, ?)
-      on duplicate key update password = values(password), role = values(role)");
-mysqli_stmt_bind_param($stmt, "ssss", $name, $email, $hash, $role);
-if (mysqli_stmt_execute($stmt)) {
-    echo "<br>admin account is saved";}
+echo "<br>done. <a href='../index.php'>open the site</a>";
 ?>
